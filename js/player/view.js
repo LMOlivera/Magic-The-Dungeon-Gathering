@@ -3,9 +3,10 @@
  * A browser can keep several cards. With none, the page starts a new one; with
  * some, it opens on the menu of cards ("Your cards") to play, delete or make one.
  * Flow of a new card: name it, pick its art, then the finished sheet, where the
- * player picks their first card from every card in data/akashicos.json. Once the
- * card has absorbed something the page shows only the card, and boosters come
- * from data/level1.json.
+ * player picks their first card from every card in data/akashicos.json, then spends
+ * the starting points left on spells from data/akashicos_spells.json. Once the card
+ * has absorbed something the page is the character sheet, and boosters come with
+ * each level (player/level.js): spells on even levels, creatures on odd ones.
  *
  * Everything stays in this browser, under the keys of player/roster.js: the list
  * of cards and each card's sheet in localStorage, the photos in the image store.
@@ -608,11 +609,19 @@ export async function initPlayerView() {
   function loadCardIndex() {
     if (cardIndexLoading) return;
     cardIndexLoading = Promise.all(DATA_POOL_URLS.map((url) => loadPool(url).catch(() => null))).then((pools) => {
+      if (pools.every((pool) => !pool)) {
+        // Offline: try again on the next render, or when the connection is back. Not by
+        // rendering now: render() loads the index, so that would retry in a loop.
+        cardIndexLoading = null;
+        return;
+      }
       for (const pool of pools) for (const poolCard of pool || []) if (!cardById.has(poolCard.id)) cardById.set(poolCard.id, poolCard);
-      if (pools.every((pool) => !pool)) cardIndexLoading = null; // offline: try again on the next render
       if (player) render();
     });
   }
+  window.addEventListener('online', () => {
+    if (player && !cardById.size) loadCardIndex();
+  });
 
   /** A card image from Scryfall, or nothing when it's not known or doesn't load. size: 'small', 'normal' or 'artCrop'. */
   function cardImage(poolCard, size) {

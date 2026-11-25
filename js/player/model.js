@@ -24,9 +24,7 @@ export function cleanName(raw) {
 export function newPlayer(name, now = new Date()) {
   return {
     version: SAVE_VERSION,
-    name,
-    // No longer used: the name can change each time the card absorbs one (withName).
-    nameLocked: true,
+    name,                 // the player can rename it each time the card absorbs one (withName)
     artChosen: false,     // false until the player uploads, takes or skips a photo
     hasArt: false,        // a cropped photo is in the image store
     hasArtSource: false,  // so is the uncropped original, so the crop can be redone
