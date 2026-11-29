@@ -73,7 +73,7 @@
           <label for="pc-name">Name your card</label>
           <input class="input" id="pc-name" autocomplete="off" spellcheck="false" placeholder="Human" required>
         </div>
-        <p class="note">You can rename your card each time it absorbs a card.</p>
+        <p class="note">You can rename your card anytime: click its name on the card.</p>
         <div class="actions">
           <button class="action action--primary" type="submit">Save the name</button>
           <button class="action action--quiet" type="button" id="pc-name-cancel" hidden>Back to your cards</button>
@@ -283,20 +283,21 @@
   </dialog>
 
   <!-- The other face of a card that transforms: its own name and art, both optional. -->
-  <!-- After absorbing a card, the player may rename theirs. Filled in by player/view.js. -->
+  <!-- The card's names: opened by clicking the name on the card (every name), or after absorbing
+       a card that transforms (only its other face). Filled in by player/view.js. -->
   <dialog class="camera" id="pc-rename" aria-labelledby="pc-rename-title">
-    <h3 id="pc-rename-title">Rename your card?</h3>
+    <h3 id="pc-rename-title">Rename your card</h3>
     <p class="note" id="pc-rename-intro"></p>
     <form id="pc-rename-form" class="transform-form">
-      <div class="field">
+      <div class="field" id="pc-rename-main">
         <label for="pc-rename-name">Your card's name</label>
         <input class="input" id="pc-rename-name" autocomplete="off" spellcheck="false" required>
       </div>
       <!-- The other faces of cards that transform: a name and art for each. -->
       <div class="rename-faces" id="pc-rename-faces" hidden></div>
       <div class="actions">
-        <button class="action action--primary" type="submit" id="pc-rename-go">Rename</button>
-        <button class="action action--quiet" type="button" id="pc-rename-keep">Keep the name</button>
+        <button class="action action--primary" type="submit" id="pc-rename-go">Save</button>
+        <button class="action action--quiet" type="button" id="pc-rename-keep">Cancel</button>
       </div>
     </form>
   </dialog>

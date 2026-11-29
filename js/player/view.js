@@ -187,6 +187,7 @@ export async function initPlayerView() {
   function drawCard() {
     const data = toCardData(player || newPlayer(cleanName(nameInput.value)), artUrl, transformArtUrls);
     renderCard(card, data);
+    makeNameEditable();
     renderCardText(data);
   }
 
@@ -918,7 +919,8 @@ export async function initPlayerView() {
   /**
    * One row per card that transforms. With more than one, each button names its card,
    * "Transform (Cecil)", so the player knows which one turns over. Its other face is
-   * named, and given art, on the rename screen after absorbing a card.
+   * named, and given art, on the rename screen (clicking the card's name), and named
+   * right after absorbing the card.
    */
   function renderTransforms() {
     const transforms = player.transforms || [];
@@ -941,17 +943,20 @@ export async function initPlayerView() {
     return short.map((name, i) => (short.filter((other) => other === name).length > 1 ? transforms[i].front : name));
   }
 
-  /* ----- Renaming: each time the card absorbs one ----- */
+  /* ----- Renaming: clicking the card's name, or absorbing a card that transforms ----- */
   // The card's name, and the name and art of each other face (cards that transform).
   const renameDialog = $('pc-rename');
   const renameInput = $('pc-rename-name');
   const faceInput = (index) => $(`pc-rename-face-${index}`);
+  let renameOnly = null; // the index of the one other face being named, or null for every name
 
   /** One section per other face: its name, and its art. Typed names survive a redraw (after new art). */
   function renderRenameFaces() {
     const transforms = (player && player.transforms) || [];
     const typed = transforms.map((entry, index) => (faceInput(index) ? faceInput(index).value : entry.name || ''));
-    const sections = transforms.map((entry, index) => {
+    const sections = [];
+    transforms.forEach((entry, index) => {
+      if (renameOnly !== null && index !== renameOnly) return;
       const section = el('fieldset', 'rename-face');
       const legend = el('legend', null, `When transformed into ${entry.back}`);
       const field = el('div', 'field');
@@ -988,28 +993,41 @@ export async function initPlayerView() {
           setTransformArtUrl(index, null);
           save();
           renderRenameFaces();
+          if (!animating) render();
         });
         actions.append(same);
       }
       section.append(legend, field, art, actions);
-      return section;
+      sections.push(section);
     });
     $('pc-rename-faces').replaceChildren(...sections);
     $('pc-rename-faces').hidden = !sections.length;
-    $('pc-rename-go').textContent = sections.length ? 'Save the names' : 'Rename';
-    $('pc-rename-keep').textContent = sections.length ? 'Keep the names' : 'Keep the name';
   }
 
-  /** Asks whether to rename the card after absorbing `absorbedName`; resolves once the dialog is closed. */
-  function askRename(absorbedName) {
-    $('pc-rename-intro').textContent = `${player.name} absorbed ${absorbedName}. You can give your card a new name, or keep the one it has.`;
+  /**
+   * Opens the rename screen; resolves once it's closed. only: the index of the one other
+   * face to name (just after absorbing its card), or null for every name at once.
+   */
+  function openRename(only = null) {
+    renameOnly = only;
+    const entry = only === null ? null : player.transforms[only];
+    $('pc-rename-title').textContent = entry ? `Name your other face?` : 'Rename your card';
+    $('pc-rename-intro').textContent = entry
+      ? `${entry.front} transforms into ${entry.back}. You can give that face a name of its own, or keep your usual one. You can change it later by clicking your card's name.`
+      : (player.transforms || []).length
+        ? 'Your card\'s name, and a name for each face it can transform into.'
+        : '';
+    $('pc-rename-intro').hidden = !$('pc-rename-intro').textContent;
+    // Naming only the other face: the card's own name isn't asked (nor required).
+    $('pc-rename-main').hidden = only !== null;
+    renameInput.disabled = only !== null;
     renameInput.value = player.name;
     $('pc-rename-faces').replaceChildren(); // fresh fields from the save
     renderRenameFaces();
     return new Promise((resolve) => {
       renameDialog.addEventListener('close', resolve, { once: true });
       renameDialog.showModal();
-      renameInput.select();
+      (only === null ? renameInput : faceInput(only)).select();
     });
   }
   // The other faces show the card's name when they have none of their own.
@@ -1019,16 +1037,40 @@ export async function initPlayerView() {
   });
   $('pc-rename-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    let renamed = withName(player, renameInput.value);
+    let renamed = renameInput.disabled ? player : withName(player, renameInput.value);
     (renamed.transforms || []).forEach((_, index) => {
       if (faceInput(index)) renamed = withTransformName(renamed, index, faceInput(index).value);
     });
     player = renamed;
     save();
     renameDialog.close();
+    if (!animating) render();
   });
   // Escape keeps the names too. Art chosen for a face is already kept.
   $('pc-rename-keep').addEventListener('click', () => renameDialog.close());
+
+  /** The name on the card is a button that opens the rename screen. */
+  function makeNameEditable() {
+    const nameEl = card.querySelector('.card__name');
+    if (!nameEl || !player) return;
+    nameEl.classList.add('card__name--edit');
+    nameEl.setAttribute('role', 'button');
+    nameEl.tabIndex = 0;
+    nameEl.title = `${nameEl.title ? `${nameEl.title} — ` : ''}click to rename`;
+    nameEl.setAttribute('aria-label', `Rename ${nameEl.textContent}`);
+  }
+  const renameFromCard = () => {
+    if (!player || animating || renameDialog.open) return;
+    openRename();
+  };
+  card.addEventListener('click', (event) => {
+    if (event.target.closest('.card__name--edit')) renameFromCard();
+  });
+  card.addEventListener('keydown', (event) => {
+    if (!event.target.closest('.card__name--edit') || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    renameFromCard();
+  });
 
   /* ----- Starting points: a creature, then spells (player/start.js) ----- */
   const points = (n) => `${n} point${n === 1 ? '' : 's'}`;
@@ -1500,9 +1542,10 @@ export async function initPlayerView() {
     // From here the animation owns the card, so nothing draws the new values early.
     animating = true;
 
-    // Each card absorbed is a chance to rename the player's card, and its other faces
-    // (cards that transform). The card is already saved, so a reload now loses nothing.
-    await askRename(absorbPreview(before, creature).name);
+    // A card that transforms: the player may name its other face (and give it art) now.
+    // The card is already saved, so a reload now loses nothing.
+    const hadTransforms = (before.transforms || []).length;
+    if ((player.transforms || []).length > hadTransforms) await openRename(hadTransforms);
 
     // Switch to the card-only page, then load the new values into the card.
     render();

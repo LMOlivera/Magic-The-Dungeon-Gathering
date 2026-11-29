@@ -184,6 +184,10 @@
 .pc.is-card-only .card { width: min(250px, 64vw); transform: none; }
 /* The card takes focus after absorbing so screen readers announce it; no outline needed. */
 #pc-card:focus { outline: none; }
+/* The name on the card opens the rename screen. */
+.card__name--edit { cursor: pointer; border-radius: 3px; }
+.card__name--edit:hover { text-decoration: underline dotted; text-underline-offset: 2px; }
+.card__name--edit:focus-visible { outline: 2px solid var(--torch); outline-offset: 1px; }
 .pc__card-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 .pc.is-card-only .pc__card-foot { grid-area: foot; }
 .pc__card-foot[hidden] { display: none; }
@@ -572,6 +576,26 @@ button.token:hover .token__art { box-shadow: 0 0 0 2px rgba(165, 201, 124, 0.5),
   .trackers__clear { padding: 8px 14px; }
   .tracker__value { font-size: 1.25rem; }
   .trackers__note { font-size: 0.8125rem; }
+
+  /* The sheet fits the window, so the page never scrolls: the columns are no taller than
+     what the page's padding, the header row and the footer leave (--sheet-chrome), and
+     what doesn't fit scrolls inside its panel. Tall screens never reach the limit. */
+  .pc.is-card-only { --sheet-chrome: 270px; }
+  .pc.is-card-only .board, .pc.is-card-only .pc__side { max-height: max(420px, calc(100dvh - var(--sheet-chrome))); }
+  .board .panel { display: flex; flex-direction: column; min-height: 0; }
+  .board .attach, .board .tokens { min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+  .spellbook { min-height: 0; }
+}
+
+/* Wide but short (a laptop or desktop monitor, not a TV): less room around the sheet,
+   and the card a bit smaller, so it all fits without scrolling. */
+@media (min-width: 1000px) and (max-height: 980px) {
+  .view.pc.is-card-only { padding-top: 14px; padding-bottom: 6px; }
+  .pc.is-card-only { --sheet-chrome: 160px; row-gap: 10px; }
+  /* scale(1.1) adds 5% of the card's height above and below it (about 19px). */
+  .pc.is-card-only .card-stage { padding: 24px 0 22px; }
+  .pc.is-card-only .card { transform: scale(1.1); }
+  body:has(.pc.is-card-only:not([hidden])) .foot { padding-top: 4px; padding-bottom: 8px; }
 }
 
 /* ---------- Details of a card on the board, and the card's text ---------- */

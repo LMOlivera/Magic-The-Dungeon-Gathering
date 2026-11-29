@@ -24,7 +24,7 @@ export function cleanName(raw) {
 export function newPlayer(name, now = new Date()) {
   return {
     version: SAVE_VERSION,
-    name,                 // the player can rename it each time the card absorbs one (withName)
+    name,                 // the player can rename it anytime by clicking it on the card (withName)
     artChosen: false,     // false until the player uploads, takes or skips a photo
     hasArt: false,        // a cropped photo is in the image store
     hasArtSource: false,  // so is the uncropped original, so the crop can be redone
@@ -64,7 +64,7 @@ export function withBooster(player, cardIds, level = null) {
 }
 
 /**
- * The player renamed their card, which they can do each time it absorbs a card.
+ * The player renamed their card, which they can do anytime by clicking its name on the card.
  * An empty name keeps the one they had.
  */
 export function withName(player, raw) {
