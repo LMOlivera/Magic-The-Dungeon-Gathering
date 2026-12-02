@@ -28,6 +28,7 @@ import {
 } from './start.js';
 import {
   describeGrants, grantsOf, withoutAttachment, withDestroyed, withOff, putBackOn, withSpellCast, returnSpells,
+  spellText, recastOf, spellUses, withSpellRecast,
 } from './gear.js';
 import {
   attachmentsOf, inheritedCreatures, emptySlots, xpSegments, printedStats, MIN_ATTACHMENT_SLOTS, MIN_CREATURE_SLOTS,
@@ -705,16 +706,38 @@ export async function initPlayerView() {
     if (detailDialog.open) renderDetail();
   }
 
-  function castButton(spell, index) {
-    const cast = el('button', spell.cast ? 'action action--quiet spell__cast' : 'action spell__cast', spell.cast ? 'Take back' : 'Cast');
-    cast.type = 'button';
-    cast.addEventListener('click', () => {
+  function spellButton(label, quiet, change) {
+    const button = el('button', quiet ? 'action action--quiet spell__cast' : 'action spell__cast', label);
+    button.type = 'button';
+    button.addEventListener('click', () => {
       if (animating) return;
-      player = withSpellCast(player, index, !spell.cast);
+      player = change(player);
       save();
       render();
     });
-    return cast;
+    return button;
+  }
+
+  /**
+   * Cast, then (for a spell with Flashback...) cast it again from the graveyard; "Take back"
+   * undoes the last step, for a mistaken tap.
+   */
+  function castButtons(spell, index) {
+    const recast = recastOf(spell.name);
+    if (!spell.cast) return [spellButton('Cast', false, (p) => withSpellCast(p, index, true))];
+    if (spell.exiled) return [spellButton('Take back', true, (p) => withSpellRecast(p, index, false))];
+    const takeBack = spellButton('Take back', true, (p) => withSpellCast(p, index, false));
+    return recast ? [spellButton(recast, false, (p) => withSpellRecast(p, index, true)), takeBack] : [takeBack];
+  }
+
+  /** Where the spell is this combat, or null when it's ready. */
+  function spellNote(spell) {
+    if (spell.exiled) return 'Exiled until combat is over.';
+    if (!spell.cast) return null;
+    const recast = recastOf(spell.name);
+    return recast
+      ? `In the graveyard until combat is over. ${recast} lets you cast it once more.`
+      : 'In the graveyard until combat is over.';
   }
 
   /** One spell in the spellbook: its card, cost, text, whether it's ready, and Cast. */
@@ -730,18 +753,20 @@ export async function initPlayerView() {
     const head = el('div', 'spell__head');
     head.append(el('strong', 'spell__name', spell.name), manaCostNode(spell.manaCost));
     info.append(head, el('span', 'spell__type', spell.typeLine || ''));
-    for (const line of String(spell.text || '').split('\n')) {
+    for (const line of spellText(spell.name, spell.text).split('\n')) {
       const paragraph = el('p', 'spell__text');
       paragraph.append(...abilityNodes(line));
       info.append(paragraph);
     }
-    if (spell.cast) info.append(el('p', 'spell__note', 'In the graveyard until combat is over.'));
+    const note = spellNote(spell);
+    if (note) info.append(el('p', 'spell__note', note));
 
     const side = el('div', 'spell__side');
-    const uses = el('span', 'spell__uses', spell.cast ? '0/1' : '1/1');
-    uses.title = spell.cast ? 'Cast this combat' : 'Ready to cast';
+    const { left, total } = spellUses(spell);
+    const uses = el('span', 'spell__uses', `${left}/${total}`);
+    uses.title = left ? `Can be cast ${left === 1 ? 'once' : 'twice'} more this combat` : 'Cast this combat';
     uses.setAttribute('aria-label', uses.title);
-    side.append(uses, castButton(spell, index));
+    side.append(uses, ...castButtons(spell, index));
     row.append(thumb, info, side);
     return row;
   }
@@ -855,9 +880,12 @@ export async function initPlayerView() {
     if (!spell) return null;
     const head = el('p', 'detail__kind');
     head.append(spell.typeLine || '', ' ', manaCostNode(spell.manaCost));
-    const info = [head, ...String(spell.text || '').split('\n').map((line) => textLine(line))];
-    info.push(el('p', 'detail__note', spell.cast ? 'In the graveyard until combat is over.' : 'Ready: it can be cast once this combat.'));
-    return { title: spell.name, card: cardById.get(spell.id), info, actions: [castButton(spell, index)] };
+    const info = [head, ...spellText(spell.name, spell.text).split('\n').map((line) => textLine(line))];
+    const ready = recastOf(spell.name)
+      ? `Ready: it can be cast once this combat, and once more with ${recastOf(spell.name).toLowerCase()}.`
+      : 'Ready: it can be cast once this combat.';
+    info.push(el('p', 'detail__note', spellNote(spell) || ready));
+    return { title: spell.name, card: cardById.get(spell.id), info, actions: castButtons(spell, index) };
   }
 
   /* Phones: the spellbook and status share a sheet, one tab each. Wide screens show both. */
@@ -1433,7 +1461,12 @@ export async function initPlayerView() {
     }
     if (preview.spell) {
       const item = el('li');
-      item.append(el('strong', null, 'It joins your spell list'), ' \u2014 Cast it once per combat; after that it\u2019s in the graveyard until combat is over.');
+      const recast = recastOf(preview.spell.name);
+      item.append(
+        el('strong', null, 'It joins your spell list'),
+        ' \u2014 Cast it once per combat; after that it\u2019s in the graveyard until combat is over.',
+        recast ? ` ${recast} lets you cast it once more from there; then it\u2019s exiled until combat is over.` : '',
+      );
       items.push(item);
       for (const line of preview.spell.text.split('\n')) {
         const text = el('li');

@@ -18,14 +18,18 @@
  *   removed    on an entry of player.absorbed: an Equipment, item or Aura the player
  *              removed from their card for good ("Remove"). It's off its list too.
  *   Spells     join the spell list. Each can be cast once per combat; after that it's
- *              in the graveyard until combat is over.
- *              player.spells: [{ id, name, manaCost, typeLine, text, cast }]
+ *              in the graveyard until combat is over. A spell with a `recast` in
+ *              rules/spells.js (Flashback...) can be cast once more from the graveyard,
+ *              and then it's exiled until combat is over.
+ *              player.spells: [{ id, name, manaCost, typeLine, text, cast, exiled }]
+ *              Its text is the one in rules/spells.js, or the printed one (`text`).
  *
  * What an Equipment or an Aura grants is its `grants` entry in rules/cards.js, worked
  * out each time the card is drawn (so a bonus "for each of its colors" follows the colors).
  */
 
 import { CARD_RULES } from '../rules/cards.js';
+import { SPELL_RULES } from '../rules/spells.js';
 import { addKeywords } from '../rules/keywords.js';
 
 /**
@@ -125,15 +129,45 @@ export function putBackOn(player) {
   return { ...player, equipment: (player.equipment || []).map(on), auras: (player.auras || []).map(on) };
 }
 
-/** A spell was cast (it goes to the graveyard) or taken back. */
+/** How a spell reads in this game (rules/spells.js), or its printed text. */
+export function spellText(name, printed = '') {
+  const rules = Object.hasOwn(SPELL_RULES, name) ? SPELL_RULES[name] : null;
+  return rules && rules.text ? rules.text.join('\n') : printed;
+}
+
+/** 'Flashback', 'Escape'...: how the spell is cast again from the graveyard, or null. */
+export function recastOf(name) {
+  const rules = Object.hasOwn(SPELL_RULES, name) ? SPELL_RULES[name] : null;
+  return (rules && rules.recast) || null;
+}
+
+/** How many more times the spell can be cast this combat, out of how many: { left, total }. */
+export function spellUses(spell) {
+  const total = recastOf(spell.name) ? 2 : 1;
+  if (!spell.cast) return { left: total, total };
+  return { left: total === 2 && !spell.exiled ? 1 : 0, total };
+}
+
+/** A spell was cast (it goes to the graveyard) or taken back (it's ready again). */
 export function withSpellCast(player, index, cast) {
   return {
     ...player,
-    spells: (player.spells || []).map((spell, i) => (i === index ? { ...spell, cast: Boolean(cast) } : spell)),
+    spells: (player.spells || []).map((spell, i) => (i === index ? { ...spell, cast: Boolean(cast), exiled: false } : spell)),
   };
 }
 
-/** Combat is over: every spell comes back from the graveyard. */
+/**
+ * A spell in the graveyard was cast again with its recast (Flashback...): it's exiled until
+ * combat is over. With exiled false it's taken back to the graveyard.
+ */
+export function withSpellRecast(player, index, exiled) {
+  return {
+    ...player,
+    spells: (player.spells || []).map((spell, i) => (i === index && spell.cast ? { ...spell, exiled: Boolean(exiled) } : spell)),
+  };
+}
+
+/** Combat is over: every spell comes back from the graveyard and from exile. */
 export function returnSpells(player) {
-  return { ...player, spells: (player.spells || []).map((spell) => ({ ...spell, cast: false })) };
+  return { ...player, spells: (player.spells || []).map((spell) => ({ ...spell, cast: false, exiled: false })) };
 }

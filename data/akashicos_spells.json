@@ -2,6 +2,28 @@
  "source": "Scryfall Oracle Cards",
  "cards": [
   {
+   "id": "a27a3d4b-caa7-4c5e-b1f3-aa607d3b157d",
+   "name": "Aberrant Return",
+   "layout": "normal",
+   "manaCost": "{4}{B}{B}",
+   "manaValue": 6,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Put one, two, or three target creature cards from graveyards onto the battlefield under your control. Each of them enters with an additional -1/-1 counter on it.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Aaron Miller",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/2/a27a3d4b-caa7-4c5e-b1f3-aa607d3b157d.jpg?1783904606",
+    "normal": "https://cards.scryfall.io/normal/front/a/2/a27a3d4b-caa7-4c5e-b1f3-aa607d3b157d.jpg?1783904606",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/2/a27a3d4b-caa7-4c5e-b1f3-aa607d3b157d.jpg?1783904606"
+   },
+   "faces": []
+  },
+  {
    "id": "85e71828-095b-4729-ab11-c6c39ba29aab",
    "name": "About Face",
    "layout": "normal",
@@ -91,26 +113,50 @@
    "faces": []
   },
   {
-   "id": "a829747f-cf9b-4d81-ba66-9f0630ed4565",
-   "name": "An Offer You Can't Refuse",
+   "id": "f20a1c6d-ec6a-4bd6-b3b2-b997f71d41fc",
+   "name": "Allay",
    "layout": "normal",
-   "manaCost": "{U}",
-   "manaValue": 1,
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
    "colors": [
-    "U"
+    "W"
    ],
    "typeLine": "Instant",
-   "text": "Counter target noncreature spell. Its controller creates two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+   "text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nDestroy target enchantment.",
    "power": null,
    "toughness": null,
    "keywords": [
-    "Treasure"
+    "Buyback"
    ],
-   "artist": "Dallas Williams",
+   "artist": "Randy Gallegos",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/a/8/a829747f-cf9b-4d81-ba66-9f0630ed4565.jpg?1783909078",
-    "normal": "https://cards.scryfall.io/normal/front/a/8/a829747f-cf9b-4d81-ba66-9f0630ed4565.jpg?1783909078",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/a/8/a829747f-cf9b-4d81-ba66-9f0630ed4565.jpg?1783909078"
+    "small": "https://cards.scryfall.io/small/front/f/2/f20a1c6d-ec6a-4bd6-b3b2-b997f71d41fc.jpg?1783946533",
+    "normal": "https://cards.scryfall.io/normal/front/f/2/f20a1c6d-ec6a-4bd6-b3b2-b997f71d41fc.jpg?1783946533",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/2/f20a1c6d-ec6a-4bd6-b3b2-b997f71d41fc.jpg?1783946533"
+   },
+   "faces": []
+  },
+  {
+   "id": "79b80948-a3cd-4962-8fce-d58f2db7e68e",
+   "name": "Alms of the Vein",
+   "layout": "normal",
+   "manaCost": "{2}{B}",
+   "manaValue": 3,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target opponent loses 3 life and you gain 3 life.\nMadness {B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Madness"
+   ],
+   "artist": "David Gaillet",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/9/79b80948-a3cd-4962-8fce-d58f2db7e68e.jpg?1783937781",
+    "normal": "https://cards.scryfall.io/normal/front/7/9/79b80948-a3cd-4962-8fce-d58f2db7e68e.jpg?1783937781",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/9/79b80948-a3cd-4962-8fce-d58f2db7e68e.jpg?1783937781"
    },
    "faces": []
   },
@@ -161,24 +207,46 @@
    "faces": []
   },
   {
-   "id": "2398892d-28e9-4009-81ec-0d544af79d2b",
-   "name": "Ancestral Recall",
+   "id": "7f8ea0f4-277d-48d3-b36b-066409ddb159",
+   "name": "Angelic Edict",
    "layout": "normal",
-   "manaCost": "{U}",
-   "manaValue": 1,
+   "manaCost": "{4}{W}",
+   "manaValue": 5,
    "colors": [
-    "U"
+    "W"
    ],
-   "typeLine": "Instant",
-   "text": "Target player draws three cards.",
+   "typeLine": "Sorcery",
+   "text": "Exile target creature or enchantment.",
    "power": null,
    "toughness": null,
    "keywords": [],
-   "artist": "Ryan Pancoast",
+   "artist": "Trevor Claxton",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/2/3/2398892d-28e9-4009-81ec-0d544af79d2b.jpg?1783939333",
-    "normal": "https://cards.scryfall.io/normal/front/2/3/2398892d-28e9-4009-81ec-0d544af79d2b.jpg?1783939333",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/2/3/2398892d-28e9-4009-81ec-0d544af79d2b.jpg?1783939333"
+    "small": "https://cards.scryfall.io/small/front/7/f/7f8ea0f4-277d-48d3-b36b-066409ddb159.jpg?1783908819",
+    "normal": "https://cards.scryfall.io/normal/front/7/f/7f8ea0f4-277d-48d3-b36b-066409ddb159.jpg?1783908819",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/f/7f8ea0f4-277d-48d3-b36b-066409ddb159.jpg?1783908819"
+   },
+   "faces": []
+  },
+  {
+   "id": "c46b99f7-d388-4e1b-9fbc-8a945701b6b1",
+   "name": "Annihilate",
+   "layout": "normal",
+   "manaCost": "{3}{B}{B}",
+   "manaValue": 5,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Destroy target nonblack creature. It can't be regenerated.\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Kev Walker",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/4/c46b99f7-d388-4e1b-9fbc-8a945701b6b1.jpg?1783937603",
+    "normal": "https://cards.scryfall.io/normal/front/c/4/c46b99f7-d388-4e1b-9fbc-8a945701b6b1.jpg?1783937603",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/4/c46b99f7-d388-4e1b-9fbc-8a945701b6b1.jpg?1783937603"
    },
    "faces": []
   },
@@ -227,26 +295,46 @@
    "faces": []
   },
   {
-   "id": "e71768e7-4ef7-4fb2-838b-eb3a7f662d38",
-   "name": "Archon's Glory",
+   "id": "db1fd431-8f6d-4ca5-bc0c-53881c500da1",
+   "name": "Arms of Hadar",
    "layout": "normal",
-   "manaCost": "{W}",
-   "manaValue": 1,
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
    "colors": [
-    "W"
+    "B"
    ],
-   "typeLine": "Instant",
-   "text": "Bargain (You may sacrifice an artifact, enchantment, or token as you cast this spell.)\nTarget creature gets +2/+2 until end of turn. If this spell was bargained, that creature also gains flying and lifelink until end of turn.",
+   "typeLine": "Sorcery",
+   "text": "Creatures target player controls get -2/-2 until end of turn.",
    "power": null,
    "toughness": null,
-   "keywords": [
-    "Bargain"
-   ],
-   "artist": "Anastasia Ovchinnikova",
+   "keywords": [],
+   "artist": "Mirko Failoni",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/e/7/e71768e7-4ef7-4fb2-838b-eb3a7f662d38.jpg?1783915136",
-    "normal": "https://cards.scryfall.io/normal/front/e/7/e71768e7-4ef7-4fb2-838b-eb3a7f662d38.jpg?1783915136",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/e/7/e71768e7-4ef7-4fb2-838b-eb3a7f662d38.jpg?1783915136"
+    "small": "https://cards.scryfall.io/small/front/d/b/db1fd431-8f6d-4ca5-bc0c-53881c500da1.jpg?1783922768",
+    "normal": "https://cards.scryfall.io/normal/front/d/b/db1fd431-8f6d-4ca5-bc0c-53881c500da1.jpg?1783922768",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/b/db1fd431-8f6d-4ca5-bc0c-53881c500da1.jpg?1783922768"
+   },
+   "faces": []
+  },
+  {
+   "id": "13c41212-9f16-48e0-8c4b-985ce331164b",
+   "name": "Arterial Flow",
+   "layout": "normal",
+   "manaCost": "{1}{B}{B}",
+   "manaValue": 3,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Each opponent discards two cards. If you control a Vampire, each opponent loses 2 life and you gain 2 life.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Josh Hass",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/1/3/13c41212-9f16-48e0-8c4b-985ce331164b.jpg?1783935316",
+    "normal": "https://cards.scryfall.io/normal/front/1/3/13c41212-9f16-48e0-8c4b-985ce331164b.jpg?1783935316",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/3/13c41212-9f16-48e0-8c4b-985ce331164b.jpg?1783935316"
    },
    "faces": []
   },
@@ -297,24 +385,24 @@
    "faces": []
   },
   {
-   "id": "04c9f48d-2213-4f95-8eac-b23bd2d95e34",
-   "name": "Avoid Fate",
+   "id": "55552a2b-1861-4235-a60d-ccabb4839d54",
+   "name": "Aura Graft",
    "layout": "normal",
-   "manaCost": "{G}",
-   "manaValue": 1,
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
    "colors": [
-    "G"
+    "U"
    ],
    "typeLine": "Instant",
-   "text": "Counter target instant or Aura spell that targets a permanent you control.",
+   "text": "Gain control of target Aura that's attached to a permanent. Attach it to another permanent it can enchant.",
    "power": null,
    "toughness": null,
    "keywords": [],
-   "artist": "Phil Foglio",
+   "artist": "Ray Lago",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/0/4/04c9f48d-2213-4f95-8eac-b23bd2d95e34.jpg?1783943270",
-    "normal": "https://cards.scryfall.io/normal/front/0/4/04c9f48d-2213-4f95-8eac-b23bd2d95e34.jpg?1783943270",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/0/4/04c9f48d-2213-4f95-8eac-b23bd2d95e34.jpg?1783943270"
+    "small": "https://cards.scryfall.io/small/front/5/5/55552a2b-1861-4235-a60d-ccabb4839d54.jpg?1783943062",
+    "normal": "https://cards.scryfall.io/normal/front/5/5/55552a2b-1861-4235-a60d-ccabb4839d54.jpg?1783943062",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/5/55552a2b-1861-4235-a60d-ccabb4839d54.jpg?1783943062"
    },
    "faces": []
   },
@@ -385,24 +473,24 @@
    "faces": []
   },
   {
-   "id": "7cfc631b-49d1-4f1c-adac-5b07a2ccd06f",
-   "name": "Battle-Rage Blessing",
+   "id": "b82cbb2f-f0b4-4181-a67b-22ff06726313",
+   "name": "Battlefield Promotion",
    "layout": "normal",
-   "manaCost": "{1}{B}",
+   "manaCost": "{1}{W}",
    "manaValue": 2,
    "colors": [
-    "B"
+    "W"
    ],
    "typeLine": "Instant",
-   "text": "Target creature gains deathtouch and indestructible until end of turn. (Damage and effects that say \"destroy\" don't destroy it.)",
+   "text": "Put a +1/+1 counter on target creature. That creature gains first strike until end of turn. You gain 2 life. (A creature with first strike deals combat damage before creatures without first strike.)",
    "power": null,
    "toughness": null,
    "keywords": [],
-   "artist": "Jarel Threat",
+   "artist": "Scott Murphy",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/7/c/7cfc631b-49d1-4f1c-adac-5b07a2ccd06f.jpg?1783921339",
-    "normal": "https://cards.scryfall.io/normal/front/7/c/7cfc631b-49d1-4f1c-adac-5b07a2ccd06f.jpg?1783921339",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/7/c/7cfc631b-49d1-4f1c-adac-5b07a2ccd06f.jpg?1783921339"
+    "small": "https://cards.scryfall.io/small/front/b/8/b82cbb2f-f0b4-4181-a67b-22ff06726313.jpg?1783908815",
+    "normal": "https://cards.scryfall.io/normal/front/b/8/b82cbb2f-f0b4-4181-a67b-22ff06726313.jpg?1783908815",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/8/b82cbb2f-f0b4-4181-a67b-22ff06726313.jpg?1783908815"
    },
    "faces": []
   },
@@ -425,28 +513,6 @@
     "small": "https://cards.scryfall.io/small/front/6/2/62bc9bff-89bd-4454-a876-53822cf48546.jpg?1783937297",
     "normal": "https://cards.scryfall.io/normal/front/6/2/62bc9bff-89bd-4454-a876-53822cf48546.jpg?1783937297",
     "artCrop": "https://cards.scryfall.io/art_crop/front/6/2/62bc9bff-89bd-4454-a876-53822cf48546.jpg?1783937297"
-   },
-   "faces": []
-  },
-  {
-   "id": "e54b4fa6-65a0-48fe-97ac-2d9e6b5e206d",
-   "name": "Big Play",
-   "layout": "normal",
-   "manaCost": "{1}{G}",
-   "manaValue": 2,
-   "colors": [
-    "G"
-   ],
-   "typeLine": "Instant",
-   "text": "Target creature gets +2/+2 and gains reach until end of turn. Put a +1/+1 counter on it. (A creature with reach can block creatures with flying.)",
-   "power": null,
-   "toughness": null,
-   "keywords": [],
-   "artist": "Nicholas Gregory",
-   "images": {
-    "small": "https://cards.scryfall.io/small/front/e/5/e54b4fa6-65a0-48fe-97ac-2d9e6b5e206d.jpg?1783908654",
-    "normal": "https://cards.scryfall.io/normal/front/e/5/e54b4fa6-65a0-48fe-97ac-2d9e6b5e206d.jpg?1783908654",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/e/5/e54b4fa6-65a0-48fe-97ac-2d9e6b5e206d.jpg?1783908654"
    },
    "faces": []
   },
@@ -493,6 +559,52 @@
     "small": "https://cards.scryfall.io/small/front/9/e/9e2d8650-b8c3-4e89-9aa2-424a98715c38.jpg?1783944343",
     "normal": "https://cards.scryfall.io/normal/front/9/e/9e2d8650-b8c3-4e89-9aa2-424a98715c38.jpg?1783944343",
     "artCrop": "https://cards.scryfall.io/art_crop/front/9/e/9e2d8650-b8c3-4e89-9aa2-424a98715c38.jpg?1783944343"
+   },
+   "faces": []
+  },
+  {
+   "id": "cf166294-3359-4da4-84d0-006c75c183fd",
+   "name": "Blood Tithe",
+   "layout": "normal",
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Each opponent loses 3 life. You gain life equal to the life lost this way.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Robh Ruppel",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/f/cf166294-3359-4da4-84d0-006c75c183fd.jpg?1783941819",
+    "normal": "https://cards.scryfall.io/normal/front/c/f/cf166294-3359-4da4-84d0-006c75c183fd.jpg?1783941819",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/f/cf166294-3359-4da4-84d0-006c75c183fd.jpg?1783941819"
+   },
+   "faces": []
+  },
+  {
+   "id": "4371083b-c300-4464-a7ea-6168db4e345c",
+   "name": "Boon of Erebos",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature gets +2/+0 until end of turn. Regenerate it. You lose 2 life.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Regenerate"
+   ],
+   "artist": "James Ryman",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/3/4371083b-c300-4464-a7ea-6168db4e345c.jpg?1783939782",
+    "normal": "https://cards.scryfall.io/normal/front/4/3/4371083b-c300-4464-a7ea-6168db4e345c.jpg?1783939782",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/3/4371083b-c300-4464-a7ea-6168db4e345c.jpg?1783939782"
    },
    "faces": []
   },
@@ -565,28 +677,6 @@
    "faces": []
   },
   {
-   "id": "092cab70-c771-4c96-a5ce-22f2e32e3ea8",
-   "name": "Bull's Strength",
-   "layout": "normal",
-   "manaCost": "{1}{G}",
-   "manaValue": 2,
-   "colors": [
-    "G"
-   ],
-   "typeLine": "Instant",
-   "text": "Target creature gets +2/+2 and gains trample until end of turn. Untap it.",
-   "power": null,
-   "toughness": null,
-   "keywords": [],
-   "artist": "Gabor Szikszai",
-   "images": {
-    "small": "https://cards.scryfall.io/small/front/0/9/092cab70-c771-4c96-a5ce-22f2e32e3ea8.jpg?1783926467",
-    "normal": "https://cards.scryfall.io/normal/front/0/9/092cab70-c771-4c96-a5ce-22f2e32e3ea8.jpg?1783926467",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/0/9/092cab70-c771-4c96-a5ce-22f2e32e3ea8.jpg?1783926467"
-   },
-   "faces": []
-  },
-  {
    "id": "013bed2b-25db-4dfc-9283-e80c9ac6c841",
    "name": "Calamity's Wake",
    "layout": "normal",
@@ -633,24 +723,68 @@
    "faces": []
   },
   {
-   "id": "5d4bdbff-3284-4b5b-92b1-f24880269024",
-   "name": "Captain's Defense",
+   "id": "0c7ed7e0-0e80-44d3-a7af-b4c321239df8",
+   "name": "Captain's Call",
    "layout": "normal",
-   "manaCost": "{W}",
-   "manaValue": 1,
+   "manaCost": "{3}{W}",
+   "manaValue": 4,
    "colors": [
     "W"
    ],
-   "typeLine": "Instant",
-   "text": "Target blocking creature gets +2/+2 until end of turn.\nDraw a card.",
+   "typeLine": "Sorcery",
+   "text": "Create three 1/1 white Soldier creature tokens.",
    "power": null,
    "toughness": null,
    "keywords": [],
-   "artist": "Mark Spears",
+   "artist": "A. M. Sartor",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/5/d/5d4bdbff-3284-4b5b-92b1-f24880269024.jpg?1783902997",
-    "normal": "https://cards.scryfall.io/normal/front/5/d/5d4bdbff-3284-4b5b-92b1-f24880269024.jpg?1783902997",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/5/d/5d4bdbff-3284-4b5b-92b1-f24880269024.jpg?1783902997"
+    "small": "https://cards.scryfall.io/small/front/0/c/0c7ed7e0-0e80-44d3-a7af-b4c321239df8.jpg?1783921370",
+    "normal": "https://cards.scryfall.io/normal/front/0/c/0c7ed7e0-0e80-44d3-a7af-b4c321239df8.jpg?1783921370",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/c/0c7ed7e0-0e80-44d3-a7af-b4c321239df8.jpg?1783921370"
+   },
+   "faces": []
+  },
+  {
+   "id": "5ef987ad-a3dc-4ef5-90ec-9a8cfa95965b",
+   "name": "Caress of Phyrexia",
+   "layout": "normal",
+   "manaCost": "{3}{B}{B}",
+   "manaValue": 5,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player draws three cards, loses 3 life, and gets three poison counters.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Karl Kopinski",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/e/5ef987ad-a3dc-4ef5-90ec-9a8cfa95965b.jpg?1783941315",
+    "normal": "https://cards.scryfall.io/normal/front/5/e/5ef987ad-a3dc-4ef5-90ec-9a8cfa95965b.jpg?1783941315",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/e/5ef987ad-a3dc-4ef5-90ec-9a8cfa95965b.jpg?1783941315"
+   },
+   "faces": []
+  },
+  {
+   "id": "6bfe64f9-8b03-41f6-a47b-fade397ad9d1",
+   "name": "Chain of Smog",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player discards two cards. That player may copy this spell and may choose a new target for that copy.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Greg Staples",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/b/6bfe64f9-8b03-41f6-a47b-fade397ad9d1.jpg?1783945072",
+    "normal": "https://cards.scryfall.io/normal/front/6/b/6bfe64f9-8b03-41f6-a47b-fade397ad9d1.jpg?1783945072",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/b/6bfe64f9-8b03-41f6-a47b-fade397ad9d1.jpg?1783945072"
    },
    "faces": []
   },
@@ -747,30 +881,6 @@
    "faces": []
   },
   {
-   "id": "6fb6faa4-236c-4cae-9140-0981c44d2392",
-   "name": "Cinder Strike",
-   "layout": "normal",
-   "manaCost": "{R}",
-   "manaValue": 1,
-   "colors": [
-    "R"
-   ],
-   "typeLine": "Sorcery",
-   "text": "As an additional cost to cast this spell, you may blight 1. (You may put a -1/-1 counter on a creature you control.)\nCinder Strike deals 2 damage to target creature. It deals 4 damage to that creature instead if this spell's additional cost was paid.",
-   "power": null,
-   "toughness": null,
-   "keywords": [
-    "Blight"
-   ],
-   "artist": "Joshua Raphael",
-   "images": {
-    "small": "https://cards.scryfall.io/small/front/6/f/6fb6faa4-236c-4cae-9140-0981c44d2392.jpg?1783904450",
-    "normal": "https://cards.scryfall.io/normal/front/6/f/6fb6faa4-236c-4cae-9140-0981c44d2392.jpg?1783904450",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/6/f/6fb6faa4-236c-4cae-9140-0981c44d2392.jpg?1783904450"
-   },
-   "faces": []
-  },
-  {
    "id": "52c2de5f-e486-4cfe-9fb6-be0078ce5f93",
    "name": "Cling to Dust",
    "layout": "normal",
@@ -791,6 +901,72 @@
     "small": "https://cards.scryfall.io/small/front/5/2/52c2de5f-e486-4cfe-9fb6-be0078ce5f93.jpg?1783931570",
     "normal": "https://cards.scryfall.io/normal/front/5/2/52c2de5f-e486-4cfe-9fb6-be0078ce5f93.jpg?1783931570",
     "artCrop": "https://cards.scryfall.io/art_crop/front/5/2/52c2de5f-e486-4cfe-9fb6-be0078ce5f93.jpg?1783931570"
+   },
+   "faces": []
+  },
+  {
+   "id": "859428e7-0795-423b-b16f-fdb4335de2b8",
+   "name": "Clowning Around",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create two 1/1 white Clown Robot artifact creature tokens, then roll a six-sided die. If the result is equal to or less than the number of Robots you control, create a 1/1 white Clown Robot artifact creature token.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Ralph Horsley",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/5/859428e7-0795-423b-b16f-fdb4335de2b8.jpg?1783920617",
+    "normal": "https://cards.scryfall.io/normal/front/8/5/859428e7-0795-423b-b16f-fdb4335de2b8.jpg?1783920617",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/5/859428e7-0795-423b-b16f-fdb4335de2b8.jpg?1783920617"
+   },
+   "faces": []
+  },
+  {
+   "id": "ec195607-ac30-4931-acfd-f9d8ac8b047f",
+   "name": "Combat Tutorial",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player draws two cards. Put a +1/+1 counter on up to one target creature you control.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Fang Xinyu",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/c/ec195607-ac30-4931-acfd-f9d8ac8b047f.jpg?1783906638",
+    "normal": "https://cards.scryfall.io/normal/front/e/c/ec195607-ac30-4931-acfd-f9d8ac8b047f.jpg?1783906638",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/c/ec195607-ac30-4931-acfd-f9d8ac8b047f.jpg?1783906638"
+   },
+   "faces": []
+  },
+  {
+   "id": "d010948a-d3f8-4ce3-9c9b-6e905a3f7087",
+   "name": "Cone of Cold",
+   "layout": "normal",
+   "manaCost": "{3}{U}",
+   "manaValue": 4,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Roll a d20.\n1—9 | Tap all creatures your opponents control.\n10—19 | Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps.\n20 | Tap all creatures your opponents control. Those creatures don't untap during their controllers' next untap steps. Until your next turn, creatures your opponents control enter tapped.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Kim Sokol",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/0/d010948a-d3f8-4ce3-9c9b-6e905a3f7087.jpg?1783922795",
+    "normal": "https://cards.scryfall.io/normal/front/d/0/d010948a-d3f8-4ce3-9c9b-6e905a3f7087.jpg?1783922795",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/0/d010948a-d3f8-4ce3-9c9b-6e905a3f7087.jpg?1783922795"
    },
    "faces": []
   },
@@ -819,6 +995,100 @@
    "faces": []
   },
   {
+   "id": "8e30deb6-9e1f-4545-ae30-c30ba6c7b3a0",
+   "name": "Contentious Plan",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Proliferate. (Choose any number of permanents and/or players, then give each another counter of each kind already there.)\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Proliferate"
+   ],
+   "artist": "Eric Deschamps",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/e/8e30deb6-9e1f-4545-ae30-c30ba6c7b3a0.jpg?1783933466",
+    "normal": "https://cards.scryfall.io/normal/front/8/e/8e30deb6-9e1f-4545-ae30-c30ba6c7b3a0.jpg?1783933466",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/e/8e30deb6-9e1f-4545-ae30-c30ba6c7b3a0.jpg?1783933466"
+   },
+   "faces": []
+  },
+  {
+   "id": "b4e0debd-0157-4a7f-ac84-b322a821d88e",
+   "name": "Contract Killing",
+   "layout": "normal",
+   "manaCost": "{3}{B}{B}",
+   "manaValue": 5,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Destroy target creature. Create two Treasure tokens. (They're artifacts with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Treasure"
+   ],
+   "artist": "Winona Nelson",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/b/4/b4e0debd-0157-4a7f-ac84-b322a821d88e.jpg?1783908736",
+    "normal": "https://cards.scryfall.io/normal/front/b/4/b4e0debd-0157-4a7f-ac84-b322a821d88e.jpg?1783908736",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/4/b4e0debd-0157-4a7f-ac84-b322a821d88e.jpg?1783908736"
+   },
+   "faces": []
+  },
+  {
+   "id": "129c404b-2c1e-4f0b-bb4e-7e8e627a69a8",
+   "name": "Coordinated Charge",
+   "layout": "normal",
+   "manaCost": "{4}{W}",
+   "manaValue": 5,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Creatures you control get +2/+1 until end of turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Cycling"
+   ],
+   "artist": "Zoltan Boros",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/1/2/129c404b-2c1e-4f0b-bb4e-7e8e627a69a8.jpg?1783931092",
+    "normal": "https://cards.scryfall.io/normal/front/1/2/129c404b-2c1e-4f0b-bb4e-7e8e627a69a8.jpg?1783931092",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/2/129c404b-2c1e-4f0b-bb4e-7e8e627a69a8.jpg?1783931092"
+   },
+   "faces": []
+  },
+  {
+   "id": "c6569487-53c5-4b91-877d-e4e31bfa90c0",
+   "name": "Coordinated Maneuver",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Choose one —\n• Coordinated Maneuver deals damage equal to the number of creatures you control to target creature or planeswalker.\n• Destroy target enchantment.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Wisnu Tan",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/6/c6569487-53c5-4b91-877d-e4e31bfa90c0.jpg?1783907419",
+    "normal": "https://cards.scryfall.io/normal/front/c/6/c6569487-53c5-4b91-877d-e4e31bfa90c0.jpg?1783907419",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/6/c6569487-53c5-4b91-877d-e4e31bfa90c0.jpg?1783907419"
+   },
+   "faces": []
+  },
+  {
    "id": "013d5260-f906-4f6a-97ed-725197743b60",
    "name": "Cremate",
    "layout": "normal",
@@ -841,24 +1111,48 @@
    "faces": []
   },
   {
-   "id": "753db072-5d6a-4f37-8f7d-255572ecd3bd",
-   "name": "Cut Down",
+   "id": "f5e0713c-8358-46fc-9618-66a986d681cb",
+   "name": "Crow Storm",
    "layout": "normal",
-   "manaCost": "{B}",
-   "manaValue": 1,
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create a 1/2 blue Bird creature token with flying named Storm Crow.\nStorm (When you cast this spell, copy it for each spell cast before it this turn.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Storm"
+   ],
+   "artist": "YW Tang",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/5/f5e0713c-8358-46fc-9618-66a986d681cb.jpg?1783935451",
+    "normal": "https://cards.scryfall.io/normal/front/f/5/f5e0713c-8358-46fc-9618-66a986d681cb.jpg?1783935451",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/5/f5e0713c-8358-46fc-9618-66a986d681cb.jpg?1783935451"
+   },
+   "faces": []
+  },
+  {
+   "id": "d3c0aac5-b9f1-4446-bfea-3e1dd1cf1f2f",
+   "name": "Damnation",
+   "layout": "normal",
+   "manaCost": "{2}{B}{B}",
+   "manaValue": 4,
    "colors": [
     "B"
    ],
-   "typeLine": "Instant",
-   "text": "Destroy target creature with total power and toughness 5 or less.",
+   "typeLine": "Sorcery",
+   "text": "Destroy all creatures. They can't be regenerated.",
    "power": null,
    "toughness": null,
    "keywords": [],
-   "artist": "Dominik Mayer",
+   "artist": "Kev Walker",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/7/5/753db072-5d6a-4f37-8f7d-255572ecd3bd.jpg?1783921335",
-    "normal": "https://cards.scryfall.io/normal/front/7/5/753db072-5d6a-4f37-8f7d-255572ecd3bd.jpg?1783921335",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/7/5/753db072-5d6a-4f37-8f7d-255572ecd3bd.jpg?1783921335"
+    "small": "https://cards.scryfall.io/small/front/d/3/d3c0aac5-b9f1-4446-bfea-3e1dd1cf1f2f.jpg?1783921909",
+    "normal": "https://cards.scryfall.io/normal/front/d/3/d3c0aac5-b9f1-4446-bfea-3e1dd1cf1f2f.jpg?1783921909",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/3/d3c0aac5-b9f1-4446-bfea-3e1dd1cf1f2f.jpg?1783921909"
    },
    "faces": []
   },
@@ -888,6 +1182,50 @@
    "faces": []
   },
   {
+   "id": "94f60752-783e-4bec-b18e-ba7f87e36521",
+   "name": "Death Wind",
+   "layout": "normal",
+   "manaCost": "{X}{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature gets -X/-X until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Tomasz Jedruszek",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/4/94f60752-783e-4bec-b18e-ba7f87e36521.jpg?1783937315",
+    "normal": "https://cards.scryfall.io/normal/front/9/4/94f60752-783e-4bec-b18e-ba7f87e36521.jpg?1783937315",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/4/94f60752-783e-4bec-b18e-ba7f87e36521.jpg?1783937315"
+   },
+   "faces": []
+  },
+  {
+   "id": "baf37153-ec4c-4c2f-89f7-450f0a157311",
+   "name": "Deluge",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Tap all creatures without flying.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Wayne England",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/b/a/baf37153-ec4c-4c2f-89f7-450f0a157311.jpg?1783943058",
+    "normal": "https://cards.scryfall.io/normal/front/b/a/baf37153-ec4c-4c2f-89f7-450f0a157311.jpg?1783943058",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/a/baf37153-ec4c-4c2f-89f7-450f0a157311.jpg?1783943058"
+   },
+   "faces": []
+  },
+  {
    "id": "427c6350-af52-45f1-8024-5f31aa62a0d0",
    "name": "Disarm",
    "layout": "normal",
@@ -906,6 +1244,28 @@
     "small": "https://cards.scryfall.io/small/front/4/2/427c6350-af52-45f1-8024-5f31aa62a0d0.jpg?1783944556",
     "normal": "https://cards.scryfall.io/normal/front/4/2/427c6350-af52-45f1-8024-5f31aa62a0d0.jpg?1783944556",
     "artCrop": "https://cards.scryfall.io/art_crop/front/4/2/427c6350-af52-45f1-8024-5f31aa62a0d0.jpg?1783944556"
+   },
+   "faces": []
+  },
+  {
+   "id": "7ac43e16-8b14-46f2-877a-600ea918766b",
+   "name": "Disenchant",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Destroy target artifact or enchantment.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Richard Kane Ferguson",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/a/7ac43e16-8b14-46f2-877a-600ea918766b.jpg?1783908940",
+    "normal": "https://cards.scryfall.io/normal/front/7/a/7ac43e16-8b14-46f2-877a-600ea918766b.jpg?1783908940",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/a/7ac43e16-8b14-46f2-877a-600ea918766b.jpg?1783908940"
    },
    "faces": []
   },
@@ -932,8 +1292,30 @@
    "faces": []
   },
   {
-   "id": "bceab6b3-6b64-4964-a501-ce806a6c13ad",
-   "name": "Dispel",
+   "id": "f220afb1-8638-4b54-b6af-0043b4cc1cef",
+   "name": "Downpour",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Tap up to three target creatures.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Eytan Zana",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/2/f220afb1-8638-4b54-b6af-0043b4cc1cef.jpg?1783940508",
+    "normal": "https://cards.scryfall.io/normal/front/f/2/f220afb1-8638-4b54-b6af-0043b4cc1cef.jpg?1783940508",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/2/f220afb1-8638-4b54-b6af-0043b4cc1cef.jpg?1783940508"
+   },
+   "faces": []
+  },
+  {
+   "id": "6e90fd71-25f1-4142-adb2-decbb5ccbc16",
+   "name": "Downsize",
    "layout": "normal",
    "manaCost": "{U}",
    "manaValue": 1,
@@ -941,39 +1323,17 @@
     "U"
    ],
    "typeLine": "Instant",
-   "text": "Counter target instant spell.",
-   "power": null,
-   "toughness": null,
-   "keywords": [],
-   "artist": "Chase Stone",
-   "images": {
-    "small": "https://cards.scryfall.io/small/front/b/c/bceab6b3-6b64-4964-a501-ce806a6c13ad.jpg?1783938209",
-    "normal": "https://cards.scryfall.io/normal/front/b/c/bceab6b3-6b64-4964-a501-ce806a6c13ad.jpg?1783938209",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/b/c/bceab6b3-6b64-4964-a501-ce806a6c13ad.jpg?1783938209"
-   },
-   "faces": []
-  },
-  {
-   "id": "ad60ebb9-4acc-41a8-90d9-04d55e414ed1",
-   "name": "Djeru's Resolve",
-   "layout": "normal",
-   "manaCost": "{W}",
-   "manaValue": 1,
-   "colors": [
-    "W"
-   ],
-   "typeLine": "Instant",
-   "text": "Untap target creature. Prevent all damage that would be dealt to it this turn.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+   "text": "Target creature you don't control gets -4/-0 until end of turn.\nOverload {2}{U} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
    "power": null,
    "toughness": null,
    "keywords": [
-    "Cycling"
+    "Overload"
    ],
-   "artist": "Kieran Yanner",
+   "artist": "Ryan Pancoast",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/a/d/ad60ebb9-4acc-41a8-90d9-04d55e414ed1.jpg?1783936540",
-    "normal": "https://cards.scryfall.io/normal/front/a/d/ad60ebb9-4acc-41a8-90d9-04d55e414ed1.jpg?1783936540",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/a/d/ad60ebb9-4acc-41a8-90d9-04d55e414ed1.jpg?1783936540"
+    "small": "https://cards.scryfall.io/small/front/6/e/6e90fd71-25f1-4142-adb2-decbb5ccbc16.jpg?1783913340",
+    "normal": "https://cards.scryfall.io/normal/front/6/e/6e90fd71-25f1-4142-adb2-decbb5ccbc16.jpg?1783913340",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/e/6e90fd71-25f1-4142-adb2-decbb5ccbc16.jpg?1783913340"
    },
    "faces": []
   },
@@ -1000,6 +1360,28 @@
    "faces": []
   },
   {
+   "id": "0daac8e4-12cb-42d0-8a9b-1fbede68967b",
+   "name": "Dust to Dust",
+   "layout": "normal",
+   "manaCost": "{1}{W}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Exile two target artifacts.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Doug Keith",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/d/0daac8e4-12cb-42d0-8a9b-1fbede68967b.jpg?1787743258",
+    "normal": "https://cards.scryfall.io/normal/front/0/d/0daac8e4-12cb-42d0-8a9b-1fbede68967b.jpg?1787743258",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/d/0daac8e4-12cb-42d0-8a9b-1fbede68967b.jpg?1787743258"
+   },
+   "faces": []
+  },
+  {
    "id": "7cf2f3c7-66b2-48f6-97ef-09150903df7e",
    "name": "Earthquake",
    "layout": "normal",
@@ -1022,32 +1404,52 @@
    "faces": []
   },
   {
-   "id": "fc019ffa-4461-4f3d-ab8d-e4d20e77ca0c",
-   "name": "Faithless Looting",
+   "id": "351a6e6a-758d-417d-82c9-2c78db37d91e",
+   "name": "Elminster's Simulacrum",
    "layout": "normal",
-   "manaCost": "{R}",
-   "manaValue": 1,
+   "manaCost": "{4}{U}{U}",
+   "manaValue": 6,
    "colors": [
-    "R"
+    "U"
    ],
-   "typeLine": "Sorcery",
-   "text": "Draw two cards, then discard two cards.\nFlashback {2}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "typeLine": "Instant",
+   "text": "For each opponent, you create a token that's a copy of up to one target creature that player controls.",
    "power": null,
    "toughness": null,
-   "keywords": [
-    "Flashback"
-   ],
-   "artist": "Gabor Szikszai",
+   "keywords": [],
+   "artist": "Irina Nordsol",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/f/c/fc019ffa-4461-4f3d-ab8d-e4d20e77ca0c.jpg?1783903774",
-    "normal": "https://cards.scryfall.io/normal/front/f/c/fc019ffa-4461-4f3d-ab8d-e4d20e77ca0c.jpg?1783903774",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/f/c/fc019ffa-4461-4f3d-ab8d-e4d20e77ca0c.jpg?1783903774"
+    "small": "https://cards.scryfall.io/small/front/3/5/351a6e6a-758d-417d-82c9-2c78db37d91e.jpg?1783922790",
+    "normal": "https://cards.scryfall.io/normal/front/3/5/351a6e6a-758d-417d-82c9-2c78db37d91e.jpg?1783922790",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/5/351a6e6a-758d-417d-82c9-2c78db37d91e.jpg?1783922790"
    },
    "faces": []
   },
   {
-   "id": "32af7061-fca6-4a06-be3c-01881e6b96f7",
-   "name": "Feign Death",
+   "id": "eb98cbc3-749c-44f4-974c-00be1286d69e",
+   "name": "Evil Reawakened",
+   "layout": "normal",
+   "manaCost": "{4}{B}",
+   "manaValue": 5,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Return target creature card from your graveyard to the battlefield with two additional +1/+1 counters on it.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Nino Is",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/b/eb98cbc3-749c-44f4-974c-00be1286d69e.jpg?1783906621",
+    "normal": "https://cards.scryfall.io/normal/front/e/b/eb98cbc3-749c-44f4-974c-00be1286d69e.jpg?1783906621",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/b/eb98cbc3-749c-44f4-974c-00be1286d69e.jpg?1783906621"
+   },
+   "faces": []
+  },
+  {
+   "id": "94d4eb34-0529-48a0-ac52-b57cead7b651",
+   "name": "Eye Gouge",
    "layout": "normal",
    "manaCost": "{B}",
    "manaValue": 1,
@@ -1055,15 +1457,125 @@
     "B"
    ],
    "typeLine": "Instant",
-   "text": "Until end of turn, target creature gains \"When this creature dies, return it to the battlefield tapped under its owner's control with a +1/+1 counter on it.\"",
+   "text": "Target creature gets -1/-1 until end of turn. If it's a Cyclops, destroy it.",
    "power": null,
    "toughness": null,
    "keywords": [],
-   "artist": "Maria Zolotukhina",
+   "artist": "Tyler Jacobson",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/3/2/32af7061-fca6-4a06-be3c-01881e6b96f7.jpg?1783926495",
-    "normal": "https://cards.scryfall.io/normal/front/3/2/32af7061-fca6-4a06-be3c-01881e6b96f7.jpg?1783926495",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/3/2/32af7061-fca6-4a06-be3c-01881e6b96f7.jpg?1783926495"
+    "small": "https://cards.scryfall.io/small/front/9/4/94d4eb34-0529-48a0-ac52-b57cead7b651.jpg?1783939559",
+    "normal": "https://cards.scryfall.io/normal/front/9/4/94d4eb34-0529-48a0-ac52-b57cead7b651.jpg?1783939559",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/4/94d4eb34-0529-48a0-ac52-b57cead7b651.jpg?1783939559"
+   },
+   "faces": []
+  },
+  {
+   "id": "3f9e5402-690f-497d-ada3-aa41fa900fdd",
+   "name": "Eyes of the Beholder",
+   "layout": "normal",
+   "manaCost": "{4}{B}{B}",
+   "manaValue": 6,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature gets -11/-11 until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Kari Christensen",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/f/3f9e5402-690f-497d-ada3-aa41fa900fdd.jpg?1783926497",
+    "normal": "https://cards.scryfall.io/normal/front/3/f/3f9e5402-690f-497d-ada3-aa41fa900fdd.jpg?1783926497",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/f/3f9e5402-690f-497d-ada3-aa41fa900fdd.jpg?1783926497"
+   },
+   "faces": []
+  },
+  {
+   "id": "0c3bee8f-f5be-4404-a696-c902637799c3",
+   "name": "Faebloom Trick",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Create two 1/1 blue Faerie creature tokens with flying. When you do, tap target creature an opponent controls.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Annie Stegg",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/c/0c3bee8f-f5be-4404-a696-c902637799c3.jpg?1783909118",
+    "normal": "https://cards.scryfall.io/normal/front/0/c/0c3bee8f-f5be-4404-a696-c902637799c3.jpg?1783909118",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/c/0c3bee8f-f5be-4404-a696-c902637799c3.jpg?1783909118"
+   },
+   "faces": []
+  },
+  {
+   "id": "9b2161d9-ad52-45a6-9be9-e7ff09ec8f5a",
+   "name": "Fate Forgotten",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Exile target artifact or enchantment.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Cliff Childs",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/b/9b2161d9-ad52-45a6-9be9-e7ff09ec8f5a.jpg?1783938617",
+    "normal": "https://cards.scryfall.io/normal/front/9/b/9b2161d9-ad52-45a6-9be9-e7ff09ec8f5a.jpg?1783938617",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/b/9b2161d9-ad52-45a6-9be9-e7ff09ec8f5a.jpg?1783938617"
+   },
+   "faces": []
+  },
+  {
+   "id": "1e71b0fb-2d36-4b81-bd5b-c3fd083e3e97",
+   "name": "Finale of Glory",
+   "layout": "normal",
+   "manaCost": "{X}{W}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create X 2/2 white Soldier creature tokens with vigilance. If X is 10 or more, also create X 4/4 white Angel creature tokens with flying and vigilance.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Stanton Feng",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/1/e/1e71b0fb-2d36-4b81-bd5b-c3fd083e3e97.jpg?1783912564",
+    "normal": "https://cards.scryfall.io/normal/front/1/e/1e71b0fb-2d36-4b81-bd5b-c3fd083e3e97.jpg?1783912564",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/e/1e71b0fb-2d36-4b81-bd5b-c3fd083e3e97.jpg?1783912564"
+   },
+   "faces": []
+  },
+  {
+   "id": "a2acae67-5238-40bb-a173-6fc858264a6c",
+   "name": "Flatten",
+   "layout": "normal",
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature gets -4/-4 until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Raoul Vitale",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/2/a2acae67-5238-40bb-a173-6fc858264a6c.jpg?1783938598",
+    "normal": "https://cards.scryfall.io/normal/front/a/2/a2acae67-5238-40bb-a173-6fc858264a6c.jpg?1783938598",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/2/a2acae67-5238-40bb-a173-6fc858264a6c.jpg?1783938598"
    },
    "faces": []
   },
@@ -1112,6 +1624,54 @@
    "faces": []
   },
   {
+   "id": "8e8fd73b-942a-44f1-85e3-bb599bccb05b",
+   "name": "Foul Play",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Destroy target creature with power 2 or less. Investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Investigate"
+   ],
+   "artist": "Campbell White",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/e/8e8fd73b-942a-44f1-85e3-bb599bccb05b.jpg?1783908728",
+    "normal": "https://cards.scryfall.io/normal/front/8/e/8e8fd73b-942a-44f1-85e3-bb599bccb05b.jpg?1783908728",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/e/8e8fd73b-942a-44f1-85e3-bb599bccb05b.jpg?1783908728"
+   },
+   "faces": []
+  },
+  {
+   "id": "66e577a0-e5d7-4e6a-919c-d85c2ae819ce",
+   "name": "Fruit of Tizerus",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player loses 2 life.\nEscape—{3}{B}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Escape"
+   ],
+   "artist": "Bastien L. Deharme",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/6/66e577a0-e5d7-4e6a-919c-d85c2ae819ce.jpg?1783931567",
+    "normal": "https://cards.scryfall.io/normal/front/6/6/66e577a0-e5d7-4e6a-919c-d85c2ae819ce.jpg?1783931567",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/6/66e577a0-e5d7-4e6a-919c-d85c2ae819ce.jpg?1783931567"
+   },
+   "faces": []
+  },
+  {
    "id": "0cf8cb1e-314a-4894-82df-f9812825f52e",
    "name": "Galvanic Blast",
    "layout": "normal",
@@ -1136,48 +1696,188 @@
    "faces": []
   },
   {
-   "id": "bf059c8d-6e61-41ca-ac79-3bf82fa2d4b3",
-   "name": "Gather Courage",
+   "id": "347760a1-03f5-4cc9-87ad-e08986b1ea21",
+   "name": "Ghostform",
    "layout": "normal",
-   "manaCost": "{G}",
-   "manaValue": 1,
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
    "colors": [
-    "G"
+    "U"
    ],
-   "typeLine": "Instant",
-   "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nTarget creature gets +2/+2 until end of turn.",
+   "typeLine": "Sorcery",
+   "text": "Up to two target creatures can't be blocked this turn.",
    "power": null,
    "toughness": null,
-   "keywords": [
-    "Convoke"
-   ],
-   "artist": "Brian Despain",
+   "keywords": [],
+   "artist": "Scott Chou",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/b/f/bf059c8d-6e61-41ca-ac79-3bf82fa2d4b3.jpg?1783913302",
-    "normal": "https://cards.scryfall.io/normal/front/b/f/bf059c8d-6e61-41ca-ac79-3bf82fa2d4b3.jpg?1783913302",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/b/f/bf059c8d-6e61-41ca-ac79-3bf82fa2d4b3.jpg?1783913302"
+    "small": "https://cards.scryfall.io/small/front/3/4/347760a1-03f5-4cc9-87ad-e08986b1ea21.jpg?1783934587",
+    "normal": "https://cards.scryfall.io/normal/front/3/4/347760a1-03f5-4cc9-87ad-e08986b1ea21.jpg?1783934587",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/4/347760a1-03f5-4cc9-87ad-e08986b1ea21.jpg?1783934587"
    },
    "faces": []
   },
   {
-   "id": "eb2a0cdf-2383-469a-bd5e-56393c4ccfcc",
-   "name": "Gird for Battle",
+   "id": "5ad2fdbf-4a68-42e8-9c4f-7a075261ddf8",
+   "name": "Gisa's Bidding",
    "layout": "normal",
-   "manaCost": "{W}",
-   "manaValue": 1,
+   "manaCost": "{2}{B}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create two 2/2 black Zombie creature tokens.\nMadness {2}{B} (If you discard this card, discard it into exile. When you do, cast it for its madness cost or put it into your graveyard.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Madness"
+   ],
+   "artist": "Jason Felix",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/a/5ad2fdbf-4a68-42e8-9c4f-7a075261ddf8.jpg?1783908142",
+    "normal": "https://cards.scryfall.io/normal/front/5/a/5ad2fdbf-4a68-42e8-9c4f-7a075261ddf8.jpg?1783908142",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/a/5ad2fdbf-4a68-42e8-9c4f-7a075261ddf8.jpg?1783908142"
+   },
+   "faces": []
+  },
+  {
+   "id": "23106341-9200-4eee-93d0-d6173b0b39c4",
+   "name": "Govern the Guildless",
+   "layout": "normal",
+   "manaCost": "{5}{U}",
+   "manaValue": 6,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Gain control of target monocolored creature.\nForecast — {1}{U}, Reveal this card from your hand: Target creature becomes the color or colors of your choice until end of turn. (Activate only during your upkeep and only once each turn.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Forecast"
+   ],
+   "artist": "Alex Horley-Orlandelli",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/3/23106341-9200-4eee-93d0-d6173b0b39c4.jpg?1783943438",
+    "normal": "https://cards.scryfall.io/normal/front/2/3/23106341-9200-4eee-93d0-d6173b0b39c4.jpg?1783943438",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/3/23106341-9200-4eee-93d0-d6173b0b39c4.jpg?1783943438"
+   },
+   "faces": []
+  },
+  {
+   "id": "cfa6c57f-a193-48cc-9764-d8348548a111",
+   "name": "Gravkill",
+   "layout": "normal",
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Exile target creature or Spacecraft.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Dominik Mayer",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/f/cfa6c57f-a193-48cc-9764-d8348548a111.jpg?1783905966",
+    "normal": "https://cards.scryfall.io/normal/front/c/f/cfa6c57f-a193-48cc-9764-d8348548a111.jpg?1783905966",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/f/cfa6c57f-a193-48cc-9764-d8348548a111.jpg?1783905966"
+   },
+   "faces": []
+  },
+  {
+   "id": "0f65792a-0253-4a94-aa77-231ff886421a",
+   "name": "Grip of Phyresis",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Gain control of target Equipment, then create a 0/0 black Phyrexian Germ creature token and attach that Equipment to it.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Lake Hurwitz",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/f/0f65792a-0253-4a94-aa77-231ff886421a.jpg?1783934766",
+    "normal": "https://cards.scryfall.io/normal/front/0/f/0f65792a-0253-4a94-aa77-231ff886421a.jpg?1783934766",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/f/0f65792a-0253-4a94-aa77-231ff886421a.jpg?1783934766"
+   },
+   "faces": []
+  },
+  {
+   "id": "6cf33069-013f-43ab-9a31-e67bb6dc996d",
+   "name": "Grip of the Roil",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Surge {1}{U} (You may cast this spell for its surge cost if you or a teammate has cast another spell this turn.)\nTap target creature. It doesn't untap during its controller's next untap step.\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Surge"
+   ],
+   "artist": "Volkan Baǵa",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/c/6cf33069-013f-43ab-9a31-e67bb6dc996d.jpg?1783937918",
+    "normal": "https://cards.scryfall.io/normal/front/6/c/6cf33069-013f-43ab-9a31-e67bb6dc996d.jpg?1783937918",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/c/6cf33069-013f-43ab-9a31-e67bb6dc996d.jpg?1783937918"
+   },
+   "faces": []
+  },
+  {
+   "id": "e8abc1eb-6225-4b18-8502-b5324b818aed",
+   "name": "Group Project",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
    "colors": [
     "W"
    ],
    "typeLine": "Sorcery",
-   "text": "Put a +1/+1 counter on each of up to two target creatures.",
+   "text": "Create a 2/2 red and white Spirit creature token.\nFlashback—Tap three untapped creatures you control. (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
    "power": null,
    "toughness": null,
-   "keywords": [],
-   "artist": "Jakub Kasper",
+   "keywords": [
+    "Flashback"
+   ],
+   "artist": "Justine Cruz",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/e/b/eb2a0cdf-2383-469a-bd5e-56393c4ccfcc.jpg?1783908807",
-    "normal": "https://cards.scryfall.io/normal/front/e/b/eb2a0cdf-2383-469a-bd5e-56393c4ccfcc.jpg?1783908807",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/e/b/eb2a0cdf-2383-469a-bd5e-56393c4ccfcc.jpg?1783908807"
+    "small": "https://cards.scryfall.io/small/front/e/8/e8abc1eb-6225-4b18-8502-b5324b818aed.jpg?1783903707",
+    "normal": "https://cards.scryfall.io/normal/front/e/8/e8abc1eb-6225-4b18-8502-b5324b818aed.jpg?1783903707",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/8/e8abc1eb-6225-4b18-8502-b5324b818aed.jpg?1783903707"
+   },
+   "faces": []
+  },
+  {
+   "id": "501599d6-1072-4124-b05d-01f96de153f3",
+   "name": "Hard Evidence",
+   "layout": "normal",
+   "manaCost": "{U}",
+   "manaValue": 1,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create a 0/3 blue Crab creature token.\nInvestigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Investigate"
+   ],
+   "artist": "Yeong-Hao Han",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/0/501599d6-1072-4124-b05d-01f96de153f3.jpg?1783926878",
+    "normal": "https://cards.scryfall.io/normal/front/5/0/501599d6-1072-4124-b05d-01f96de153f3.jpg?1783926878",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/0/501599d6-1072-4124-b05d-01f96de153f3.jpg?1783926878"
    },
    "faces": []
   },
@@ -1204,6 +1904,28 @@
    "faces": []
   },
   {
+   "id": "9a26559c-0ac5-42a7-b6ac-b39938c31026",
+   "name": "Healing Hands",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player gains 4 life.\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Josu Hernaiz",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/a/9a26559c-0ac5-42a7-b6ac-b39938c31026.jpg?1783938362",
+    "normal": "https://cards.scryfall.io/normal/front/9/a/9a26559c-0ac5-42a7-b6ac-b39938c31026.jpg?1783938362",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/a/9a26559c-0ac5-42a7-b6ac-b39938c31026.jpg?1783938362"
+   },
+   "faces": []
+  },
+  {
    "id": "0ff82aba-9022-4eff-a6dc-67365360d646",
    "name": "Healing Salve",
    "layout": "normal",
@@ -1226,6 +1948,52 @@
    "faces": []
   },
   {
+   "id": "084c8b16-7aae-4d1f-87c2-6a150f11bb15",
+   "name": "Honor's Reward",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "You gain 4 life. Bolster 2. (Choose a creature with the least toughness among creatures you control and put two +1/+1 counters on it.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Bolster"
+   ],
+   "artist": "Izzy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/8/084c8b16-7aae-4d1f-87c2-6a150f11bb15.jpg?1783938712",
+    "normal": "https://cards.scryfall.io/normal/front/0/8/084c8b16-7aae-4d1f-87c2-6a150f11bb15.jpg?1783938712",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/8/084c8b16-7aae-4d1f-87c2-6a150f11bb15.jpg?1783938712"
+   },
+   "faces": []
+  },
+  {
+   "id": "ee7207f8-5daa-42af-aeea-7a489047110b",
+   "name": "Hop to It",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create three 1/1 white Rabbit creature tokens.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Eelis Kyttanen",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/e/ee7207f8-5daa-42af-aeea-7a489047110b.jpg?1783910862",
+    "normal": "https://cards.scryfall.io/normal/front/e/e/ee7207f8-5daa-42af-aeea-7a489047110b.jpg?1783910862",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/e/ee7207f8-5daa-42af-aeea-7a489047110b.jpg?1783910862"
+   },
+   "faces": []
+  },
+  {
    "id": "cfa6ed13-7bba-40c0-8e0e-4ffd3cea6241",
    "name": "Horrific Assault",
    "layout": "normal",
@@ -1244,6 +2012,98 @@
     "small": "https://cards.scryfall.io/small/front/c/f/cfa6ed13-7bba-40c0-8e0e-4ffd3cea6241.jpg?1783911259",
     "normal": "https://cards.scryfall.io/normal/front/c/f/cfa6ed13-7bba-40c0-8e0e-4ffd3cea6241.jpg?1783911259",
     "artCrop": "https://cards.scryfall.io/art_crop/front/c/f/cfa6ed13-7bba-40c0-8e0e-4ffd3cea6241.jpg?1783911259"
+   },
+   "faces": []
+  },
+  {
+   "id": "8ff0f47f-75cb-42b0-ba4d-78522cad9861",
+   "name": "Hunt for Specimens",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\"\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Learn"
+   ],
+   "artist": "Randy Vargas",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/f/8ff0f47f-75cb-42b0-ba4d-78522cad9861.jpg?1783927367",
+    "normal": "https://cards.scryfall.io/normal/front/8/f/8ff0f47f-75cb-42b0-ba4d-78522cad9861.jpg?1783927367",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/f/8ff0f47f-75cb-42b0-ba4d-78522cad9861.jpg?1783927367"
+   },
+   "faces": []
+  },
+  {
+   "id": "5aeaa757-e3b0-4606-a689-e8a20a686c3a",
+   "name": "Hysterical Blindness",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Creatures your opponents control get -4/-0 until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Wayne England",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/a/5aeaa757-e3b0-4606-a689-e8a20a686c3a.jpg?1783940973",
+    "normal": "https://cards.scryfall.io/normal/front/5/a/5aeaa757-e3b0-4606-a689-e8a20a686c3a.jpg?1783940973",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/a/5aeaa757-e3b0-4606-a689-e8a20a686c3a.jpg?1783940973"
+   },
+   "faces": []
+  },
+  {
+   "id": "259c04f7-86f2-4584-97fb-8278dca9a213",
+   "name": "Impede Momentum",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Tap target creature and put three stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nScry 1. (Look at the top card of your library. You may put that card on the bottom.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Scry"
+   ],
+   "artist": "Igor Kieryluk",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/5/259c04f7-86f2-4584-97fb-8278dca9a213.jpg?1783921349",
+    "normal": "https://cards.scryfall.io/normal/front/2/5/259c04f7-86f2-4584-97fb-8278dca9a213.jpg?1783921349",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/5/259c04f7-86f2-4584-97fb-8278dca9a213.jpg?1783921349"
+   },
+   "faces": []
+  },
+  {
+   "id": "0a10f284-b043-4307-bdc7-6dad47cc9221",
+   "name": "Infectious Inquiry",
+   "layout": "normal",
+   "manaCost": "{2}{B}",
+   "manaValue": 3,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "You draw two cards and you lose 2 life. Each opponent gets a poison counter.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Eli Minaya",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/a/0a10f284-b043-4307-bdc7-6dad47cc9221.jpg?1783918045",
+    "normal": "https://cards.scryfall.io/normal/front/0/a/0a10f284-b043-4307-bdc7-6dad47cc9221.jpg?1783918045",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/a/0a10f284-b043-4307-bdc7-6dad47cc9221.jpg?1783918045"
    },
    "faces": []
   },
@@ -1292,6 +2152,28 @@
    "faces": []
   },
   {
+   "id": "af3da2c6-29ed-4563-8bae-d1cc05df8897",
+   "name": "Lash of Malice",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature gets +2/-2 until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Slawomir Maniak",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/f/af3da2c6-29ed-4563-8bae-d1cc05df8897.jpg?1783927367",
+    "normal": "https://cards.scryfall.io/normal/front/a/f/af3da2c6-29ed-4563-8bae-d1cc05df8897.jpg?1783927367",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/f/af3da2c6-29ed-4563-8bae-d1cc05df8897.jpg?1783927367"
+   },
+   "faces": []
+  },
+  {
    "id": "2d531ba4-df99-41e4-9dd3-a27a420ad63c",
    "name": "Leaf Arrow",
    "layout": "normal",
@@ -1310,6 +2192,278 @@
     "small": "https://cards.scryfall.io/small/front/2/d/2d531ba4-df99-41e4-9dd3-a27a420ad63c.jpg?1783941962",
     "normal": "https://cards.scryfall.io/normal/front/2/d/2d531ba4-df99-41e4-9dd3-a27a420ad63c.jpg?1783941962",
     "artCrop": "https://cards.scryfall.io/art_crop/front/2/d/2d531ba4-df99-41e4-9dd3-a27a420ad63c.jpg?1783941962"
+   },
+   "faces": []
+  },
+  {
+   "id": "0841423d-7a27-4bc5-9ac2-0ba47648c6f1",
+   "name": "Leap",
+   "layout": "normal",
+   "manaCost": "{U}",
+   "manaValue": 1,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature gains flying until end of turn.\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Kev Walker",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/8/0841423d-7a27-4bc5-9ac2-0ba47648c6f1.jpg?1783946567",
+    "normal": "https://cards.scryfall.io/normal/front/0/8/0841423d-7a27-4bc5-9ac2-0ba47648c6f1.jpg?1783946567",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/8/0841423d-7a27-4bc5-9ac2-0ba47648c6f1.jpg?1783946567"
+   },
+   "faces": []
+  },
+  {
+   "id": "7d92f037-a121-428a-ac53-98437366ecfd",
+   "name": "Lens Flare",
+   "layout": "normal",
+   "manaCost": "{4}{W}",
+   "manaValue": 5,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Affinity for artifacts (This spell costs {1} less to cast for each artifact you control.)\nLens Flare deals 5 damage to target attacking or blocking creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Affinity"
+   ],
+   "artist": "Josh Hass",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/d/7d92f037-a121-428a-ac53-98437366ecfd.jpg?1783926889",
+    "normal": "https://cards.scryfall.io/normal/front/7/d/7d92f037-a121-428a-ac53-98437366ecfd.jpg?1783926889",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/d/7d92f037-a121-428a-ac53-98437366ecfd.jpg?1783926889"
+   },
+   "faces": []
+  },
+  {
+   "id": "7f8eee50-efd2-45fd-b815-051167ef4541",
+   "name": "Life Burst",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Target player gains 4 life, then gains 4 life for each card named Life Burst in each graveyard.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "John Avon",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/f/7f8eee50-efd2-45fd-b815-051167ef4541.jpg?1783945277",
+    "normal": "https://cards.scryfall.io/normal/front/7/f/7f8eee50-efd2-45fd-b815-051167ef4541.jpg?1783945277",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/f/7f8eee50-efd2-45fd-b815-051167ef4541.jpg?1783945277"
+   },
+   "faces": []
+  },
+  {
+   "id": "24bbdeb0-9165-4874-a853-d19c20c250ef",
+   "name": "Lucky Offering",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Destroy target artifact with mana value 3 or less. You gain 3 life.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Fiona Hsieh",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/4/24bbdeb0-9165-4874-a853-d19c20c250ef.jpg?1783923916",
+    "normal": "https://cards.scryfall.io/normal/front/2/4/24bbdeb0-9165-4874-a853-d19c20c250ef.jpg?1783923916",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/4/24bbdeb0-9165-4874-a853-d19c20c250ef.jpg?1783923916"
+   },
+   "faces": []
+  },
+  {
+   "id": "773cf2aa-4337-4d14-8a8e-ff8b1fdec1b5",
+   "name": "Lyev Decree",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Detain up to two target creatures your opponents control. (Until your next turn, those creatures can't attack or block and their activated abilities can't be activated.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Detain"
+   ],
+   "artist": "Kev Walker",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/7/773cf2aa-4337-4d14-8a8e-ff8b1fdec1b5.jpg?1783940045",
+    "normal": "https://cards.scryfall.io/normal/front/7/7/773cf2aa-4337-4d14-8a8e-ff8b1fdec1b5.jpg?1783940045",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/7/773cf2aa-4337-4d14-8a8e-ff8b1fdec1b5.jpg?1783940045"
+   },
+   "faces": []
+  },
+  {
+   "id": "4399dcc7-7684-4345-9f74-318c3ec9af82",
+   "name": "Midnight Haunting",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Create two 1/1 white Spirit creature tokens with flying.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Matt Stewart",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/3/4399dcc7-7684-4345-9f74-318c3ec9af82.jpg?1783938857",
+    "normal": "https://cards.scryfall.io/normal/front/4/3/4399dcc7-7684-4345-9f74-318c3ec9af82.jpg?1783938857",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/3/4399dcc7-7684-4345-9f74-318c3ec9af82.jpg?1783938857"
+   },
+   "faces": []
+  },
+  {
+   "id": "caa838a7-60a9-4791-af5b-194f7574c4c8",
+   "name": "Moogles' Valor",
+   "layout": "normal",
+   "manaCost": "{3}{W}{W}",
+   "manaValue": 5,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "For each creature you control, create a 1/2 white Moogle creature token with lifelink. Then creatures you control gain indestructible until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Kotakan",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/a/caa838a7-60a9-4791-af5b-194f7574c4c8.jpg?1783906647",
+    "normal": "https://cards.scryfall.io/normal/front/c/a/caa838a7-60a9-4791-af5b-194f7574c4c8.jpg?1783906647",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/a/caa838a7-60a9-4791-af5b-194f7574c4c8.jpg?1783906647"
+   },
+   "faces": []
+  },
+  {
+   "id": "a62e17a7-3602-45af-bdb6-fa5f2a9f1155",
+   "name": "Morningtide",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Exile all graveyards.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Tony Szczudlo",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/6/a62e17a7-3602-45af-bdb6-fa5f2a9f1155.jpg?1783945169",
+    "normal": "https://cards.scryfall.io/normal/front/a/6/a62e17a7-3602-45af-bdb6-fa5f2a9f1155.jpg?1783945169",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/6/a62e17a7-3602-45af-bdb6-fa5f2a9f1155.jpg?1783945169"
+   },
+   "faces": []
+  },
+  {
+   "id": "cac48152-81c0-4cdc-8e3c-bfbe7b068b28",
+   "name": "Morsel Theft",
+   "layout": "normal",
+   "manaCost": "{2}{B}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Kindred Sorcery — Rogue",
+   "text": "Prowl {1}{B} (You may cast this for its prowl cost if you dealt combat damage to a player this turn with a Rogue.)\nTarget player loses 3 life and you gain 3 life. If this spell's prowl cost was paid, draw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Prowl"
+   ],
+   "artist": "Darrell Riche",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/a/cac48152-81c0-4cdc-8e3c-bfbe7b068b28.jpg?1783942792",
+    "normal": "https://cards.scryfall.io/normal/front/c/a/cac48152-81c0-4cdc-8e3c-bfbe7b068b28.jpg?1783942792",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/a/cac48152-81c0-4cdc-8e3c-bfbe7b068b28.jpg?1783942792"
+   },
+   "faces": []
+  },
+  {
+   "id": "fc326b79-363e-4c14-86e4-23041f2d6b4f",
+   "name": "Neck Snap",
+   "layout": "normal",
+   "manaCost": "{3}{W}",
+   "manaValue": 4,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Destroy target attacking or blocking creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Dominick Domingo",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/c/fc326b79-363e-4c14-86e4-23041f2d6b4f.jpg?1783942911",
+    "normal": "https://cards.scryfall.io/normal/front/f/c/fc326b79-363e-4c14-86e4-23041f2d6b4f.jpg?1783942911",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/c/fc326b79-363e-4c14-86e4-23041f2d6b4f.jpg?1783942911"
+   },
+   "faces": []
+  },
+  {
+   "id": "f12efbc0-ce88-4622-ad07-2808e651ac5a",
+   "name": "Nightmare's Thirst",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "You gain 1 life. Target creature gets -X/-X until end of turn, where X is the amount of life you gained this turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Igor Kieryluk",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/1/f12efbc0-ce88-4622-ad07-2808e651ac5a.jpg?1783934564",
+    "normal": "https://cards.scryfall.io/normal/front/f/1/f12efbc0-ce88-4622-ad07-2808e651ac5a.jpg?1783934564",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/1/f12efbc0-ce88-4622-ad07-2808e651ac5a.jpg?1783934564"
+   },
+   "faces": []
+  },
+  {
+   "id": "3ff83ff7-e428-4ccc-8341-f223dab76bd1",
+   "name": "Otterball Antics",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create a 1/1 blue and red Otter creature token with prowess. If this spell was cast from anywhere other than your hand, put a +1/+1 counter on that creature. (Whenever you cast a noncreature spell, a creature with prowess gets +1/+1 until end of turn.)\nFlashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Flashback"
+   ],
+   "artist": "Rhonda Libbey",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/f/3ff83ff7-e428-4ccc-8341-f223dab76bd1.jpg?1783910845",
+    "normal": "https://cards.scryfall.io/normal/front/3/f/3ff83ff7-e428-4ccc-8341-f223dab76bd1.jpg?1783910845",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/f/3ff83ff7-e428-4ccc-8341-f223dab76bd1.jpg?1783910845"
    },
    "faces": []
   },
@@ -1336,24 +2490,908 @@
    "faces": []
   },
   {
-   "id": "8dd4374f-0301-4b2e-bc99-2cd19568cb3b",
-   "name": "Spell Pierce",
+   "id": "1f6e73a4-ad95-4c76-9aa5-94a439977204",
+   "name": "Psychic Purge",
    "layout": "normal",
    "manaCost": "{U}",
    "manaValue": 1,
    "colors": [
     "U"
    ],
-   "typeLine": "Instant",
-   "text": "Counter target noncreature spell unless its controller pays {2}.",
+   "typeLine": "Sorcery",
+   "text": "Psychic Purge deals 1 damage to any target.\nWhen a spell or ability an opponent controls causes you to discard this card, that player loses 5 life.",
    "power": null,
    "toughness": null,
    "keywords": [],
-   "artist": "Maxime Minard",
+   "artist": "Susan Van Camp",
    "images": {
-    "small": "https://cards.scryfall.io/small/front/8/d/8dd4374f-0301-4b2e-bc99-2cd19568cb3b.jpg?1783907902",
-    "normal": "https://cards.scryfall.io/normal/front/8/d/8dd4374f-0301-4b2e-bc99-2cd19568cb3b.jpg?1783907902",
-    "artCrop": "https://cards.scryfall.io/art_crop/front/8/d/8dd4374f-0301-4b2e-bc99-2cd19568cb3b.jpg?1783907902"
+    "small": "https://cards.scryfall.io/small/front/1/f/1f6e73a4-ad95-4c76-9aa5-94a439977204.jpg?1783942957",
+    "normal": "https://cards.scryfall.io/normal/front/1/f/1f6e73a4-ad95-4c76-9aa5-94a439977204.jpg?1783942957",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/f/1f6e73a4-ad95-4c76-9aa5-94a439977204.jpg?1783942957"
+   },
+   "faces": []
+  },
+  {
+   "id": "3f90c1a1-679d-45c5-a1d4-53dad05e45fa",
+   "name": "Quickchange",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature becomes the color or colors of your choice until end of turn.\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Christopher Moeller",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/f/3f90c1a1-679d-45c5-a1d4-53dad05e45fa.jpg?1783943680",
+    "normal": "https://cards.scryfall.io/normal/front/3/f/3f90c1a1-679d-45c5-a1d4-53dad05e45fa.jpg?1783943680",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/f/3f90c1a1-679d-45c5-a1d4-53dad05e45fa.jpg?1783943680"
+   },
+   "faces": []
+  },
+  {
+   "id": "7271436b-897a-4b24-a5d2-d29dbea8c1bf",
+   "name": "Raven's Crime",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player discards a card.\nRetrace (You may cast this card from your graveyard by discarding a land card in addition to paying its other costs.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Retrace"
+   ],
+   "artist": "Warren Mahy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/2/7271436b-897a-4b24-a5d2-d29dbea8c1bf.jpg?1783939987",
+    "normal": "https://cards.scryfall.io/normal/front/7/2/7271436b-897a-4b24-a5d2-d29dbea8c1bf.jpg?1783939987",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/2/7271436b-897a-4b24-a5d2-d29dbea8c1bf.jpg?1783939987"
+   },
+   "faces": []
+  },
+  {
+   "id": "fb025c0c-7fdf-4f71-afd5-ef11cd2804eb",
+   "name": "Recruit the Worthy",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Buyback {3} (You may pay an additional {3} as you cast this spell. If you do, put this card into your hand as it resolves.)\nCreate a 1/1 white Soldier creature token.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Buyback"
+   ],
+   "artist": "Joe Slucher",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/b/fb025c0c-7fdf-4f71-afd5-ef11cd2804eb.jpg?1783933157",
+    "normal": "https://cards.scryfall.io/normal/front/f/b/fb025c0c-7fdf-4f71-afd5-ef11cd2804eb.jpg?1783933157",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/b/fb025c0c-7fdf-4f71-afd5-ef11cd2804eb.jpg?1783933157"
+   },
+   "faces": []
+  },
+  {
+   "id": "afbd2822-d161-41df-9f48-abecd5da19c4",
+   "name": "Recruitment Drive",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Roll a d20.\n1—9 | Create two 1/1 white Soldier creature tokens.\n10—19 | Create two 2/2 white Knight creature tokens.\n20 | Create three 2/2 white Knight creature tokens.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Diego Gisbert",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/f/afbd2822-d161-41df-9f48-abecd5da19c4.jpg?1783922807",
+    "normal": "https://cards.scryfall.io/normal/front/a/f/afbd2822-d161-41df-9f48-abecd5da19c4.jpg?1783922807",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/f/afbd2822-d161-41df-9f48-abecd5da19c4.jpg?1783922807"
+   },
+   "faces": []
+  },
+  {
+   "id": "5443f46d-03f9-468e-a78d-a059529b1151",
+   "name": "Resculpt",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Exile target artifact or creature. Its controller creates a 4/4 blue and red Elemental creature token.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Torstein Nordstrand",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/4/5443f46d-03f9-468e-a78d-a059529b1151.jpg?1783903789",
+    "normal": "https://cards.scryfall.io/normal/front/5/4/5443f46d-03f9-468e-a78d-a059529b1151.jpg?1783903789",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/4/5443f46d-03f9-468e-a78d-a059529b1151.jpg?1783903789"
+   },
+   "faces": []
+  },
+  {
+   "id": "a5ae9732-9332-4f53-8608-52ecea32c5d2",
+   "name": "Revitalize",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "You gain 3 life.\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Mathias Kollros",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/5/a5ae9732-9332-4f53-8608-52ecea32c5d2.jpg?1783908793",
+    "normal": "https://cards.scryfall.io/normal/front/a/5/a5ae9732-9332-4f53-8608-52ecea32c5d2.jpg?1783908793",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/5/a5ae9732-9332-4f53-8608-52ecea32c5d2.jpg?1783908793"
+   },
+   "faces": []
+  },
+  {
+   "id": "7bd4fc26-8351-4371-948b-f43346c3e771",
+   "name": "Revoke Existence",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Exile target artifact or enchantment.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Adam Paquette",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/b/7bd4fc26-8351-4371-948b-f43346c3e771.jpg?1783930210",
+    "normal": "https://cards.scryfall.io/normal/front/7/b/7bd4fc26-8351-4371-948b-f43346c3e771.jpg?1783930210",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/b/7bd4fc26-8351-4371-948b-f43346c3e771.jpg?1783930210"
+   },
+   "faces": []
+  },
+  {
+   "id": "b4501520-acf4-438f-9e96-4a649875ffdd",
+   "name": "Righteous Blow",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Righteous Blow deals 2 damage to target attacking or blocking creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Izzy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/b/4/b4501520-acf4-438f-9e96-4a649875ffdd.jpg?1783934195",
+    "normal": "https://cards.scryfall.io/normal/front/b/4/b4501520-acf4-438f-9e96-4a649875ffdd.jpg?1783934195",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/4/b4501520-acf4-438f-9e96-4a649875ffdd.jpg?1783934195"
+   },
+   "faces": []
+  },
+  {
+   "id": "a9a425f4-2103-4f96-88a0-91fe554037d7",
+   "name": "Rime Chill",
+   "layout": "normal",
+   "manaCost": "{6}{U}",
+   "manaValue": 7,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Vivid — This spell costs {1} less to cast for each color among permanents you control.\nTap up to two target creatures. Put a stun counter on each of them. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Vivid"
+   ],
+   "artist": "Igor Krstic",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/9/a9a425f4-2103-4f96-88a0-91fe554037d7.jpg?1783904483",
+    "normal": "https://cards.scryfall.io/normal/front/a/9/a9a425f4-2103-4f96-88a0-91fe554037d7.jpg?1783904483",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/9/a9a425f4-2103-4f96-88a0-91fe554037d7.jpg?1783904483"
+   },
+   "faces": []
+  },
+  {
+   "id": "8645bf0c-631f-4003-bd24-3e069ae23513",
+   "name": "Rise of the Dark Realms",
+   "layout": "normal",
+   "manaCost": "{7}{B}{B}",
+   "manaValue": 9,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Put all creature cards from all graveyards onto the battlefield under your control.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Michael Komarck",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/6/8645bf0c-631f-4003-bd24-3e069ae23513.jpg?1783909071",
+    "normal": "https://cards.scryfall.io/normal/front/8/6/8645bf0c-631f-4003-bd24-3e069ae23513.jpg?1783909071",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/6/8645bf0c-631f-4003-bd24-3e069ae23513.jpg?1783909071"
+   },
+   "faces": []
+  },
+  {
+   "id": "d7a84781-b40c-41e0-a0b9-86e466c9b12d",
+   "name": "Rooftop Nuisance",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Casualty 1 (As you cast this spell, you may sacrifice a creature with power 1 or greater. When you do, copy this spell and you may choose a new target for the copy.)\nTap target creature. It doesn't untap during its controller's next untap step.\nDraw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Casualty"
+   ],
+   "artist": "Svetlin Velinov",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/7/d7a84781-b40c-41e0-a0b9-86e466c9b12d.jpg?1783923139",
+    "normal": "https://cards.scryfall.io/normal/front/d/7/d7a84781-b40c-41e0-a0b9-86e466c9b12d.jpg?1783923139",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/7/d7a84781-b40c-41e0-a0b9-86e466c9b12d.jpg?1783923139"
+   },
+   "faces": []
+  },
+  {
+   "id": "8f529a2e-5102-492e-84ab-68541d83b5a3",
+   "name": "Salt Road Skirmish",
+   "layout": "normal",
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Destroy target creature. Create two 1/1 red Warrior creature tokens. They gain haste until end of turn. Sacrifice them at the beginning of the next end step.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Arif Wijaya",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/f/8f529a2e-5102-492e-84ab-68541d83b5a3.jpg?1783907371",
+    "normal": "https://cards.scryfall.io/normal/front/8/f/8f529a2e-5102-492e-84ab-68541d83b5a3.jpg?1783907371",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/f/8f529a2e-5102-492e-84ab-68541d83b5a3.jpg?1783907371"
+   },
+   "faces": []
+  },
+  {
+   "id": "0f3c501c-4e23-4e56-ad99-1803c8a877ca",
+   "name": "Sandblast",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Sandblast deals 5 damage to target attacking or blocking creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Seb McKinnon",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/f/0f3c501c-4e23-4e56-ad99-1803c8a877ca.jpg?1783936059",
+    "normal": "https://cards.scryfall.io/normal/front/0/f/0f3c501c-4e23-4e56-ad99-1803c8a877ca.jpg?1783936059",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/f/0f3c501c-4e23-4e56-ad99-1803c8a877ca.jpg?1783936059"
+   },
+   "faces": []
+  },
+  {
+   "id": "9bb928ae-f636-4aee-9146-a7885e6a8976",
+   "name": "Secret of Bloodbending",
+   "layout": "normal",
+   "manaCost": "{U}{U}{U}{U}",
+   "manaValue": 4,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery — Lesson",
+   "text": "As an additional cost to cast this spell, you may waterbend {10}.\nYou control target opponent during their next combat phase. If this spell's additional cost was paid, you control that player during their next turn instead. (You see all cards that player could see and make all decisions for them.)\nExile Secret of Bloodbending.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Waterbend"
+   ],
+   "artist": "Olena Richards",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/b/9bb928ae-f636-4aee-9146-a7885e6a8976.jpg?1783904982",
+    "normal": "https://cards.scryfall.io/normal/front/9/b/9bb928ae-f636-4aee-9146-a7885e6a8976.jpg?1783904982",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/b/9bb928ae-f636-4aee-9146-a7885e6a8976.jpg?1783904982"
+   },
+   "faces": []
+  },
+  {
+   "id": "83a01121-e5cd-45ba-97c2-7bd7d50158e6",
+   "name": "Secure the Wastes",
+   "layout": "normal",
+   "manaCost": "{X}{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Create X 1/1 white Warrior creature tokens.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Scott Murphy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/3/83a01121-e5cd-45ba-97c2-7bd7d50158e6.jpg?1789599800",
+    "normal": "https://cards.scryfall.io/normal/front/8/3/83a01121-e5cd-45ba-97c2-7bd7d50158e6.jpg?1789599800",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/3/83a01121-e5cd-45ba-97c2-7bd7d50158e6.jpg?1789599800"
+   },
+   "faces": []
+  },
+  {
+   "id": "e1e6abc9-25b2-4d51-b519-2525079eab51",
+   "name": "Self-Reflection",
+   "layout": "normal",
+   "manaCost": "{4}{U}{U}",
+   "manaValue": 6,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create a token that's a copy of target creature you control.\nFlashback {3}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Flashback"
+   ],
+   "artist": "Henry Peters",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/1/e1e6abc9-25b2-4d51-b519-2525079eab51.jpg?1783909078",
+    "normal": "https://cards.scryfall.io/normal/front/e/1/e1e6abc9-25b2-4d51-b519-2525079eab51.jpg?1783909078",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/1/e1e6abc9-25b2-4d51-b519-2525079eab51.jpg?1783909078"
+   },
+   "faces": []
+  },
+  {
+   "id": "283b508b-89f0-4c23-9686-b049e402b73c",
+   "name": "Send in the Pest",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Each opponent discards a card. You create a 1/1 black and green Pest creature token with \"Whenever this token attacks, you gain 1 life.\"",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Raluca Marinescu",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/8/283b508b-89f0-4c23-9686-b049e402b73c.jpg?1783903674",
+    "normal": "https://cards.scryfall.io/normal/front/2/8/283b508b-89f0-4c23-9686-b049e402b73c.jpg?1783903674",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/8/283b508b-89f0-4c23-9686-b049e402b73c.jpg?1783903674"
+   },
+   "faces": []
+  },
+  {
+   "id": "a2d4152d-c128-453c-86f5-f2ebcfd48b98",
+   "name": "Sever the Bloodline",
+   "layout": "normal",
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Exile target creature and all other creatures with the same name as that creature.\nFlashback {5}{B}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Flashback"
+   ],
+   "artist": "Clint Cearley",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/2/a2d4152d-c128-453c-86f5-f2ebcfd48b98.jpg?1783908134",
+    "normal": "https://cards.scryfall.io/normal/front/a/2/a2d4152d-c128-453c-86f5-f2ebcfd48b98.jpg?1783908134",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/2/a2d4152d-c128-453c-86f5-f2ebcfd48b98.jpg?1783908134"
+   },
+   "faces": []
+  },
+  {
+   "id": "f6913dce-05f5-4e1b-9dd9-67eb347b5be8",
+   "name": "Shamble Back",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Exile target creature card from a graveyard. Create a 2/2 black Zombie creature token. You gain 2 life.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Izzy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/6/f6913dce-05f5-4e1b-9dd9-67eb347b5be8.jpg?1783937766",
+    "normal": "https://cards.scryfall.io/normal/front/f/6/f6913dce-05f5-4e1b-9dd9-67eb347b5be8.jpg?1783937766",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/6/f6913dce-05f5-4e1b-9dd9-67eb347b5be8.jpg?1783937766"
+   },
+   "faces": []
+  },
+  {
+   "id": "da6d9529-3cb0-4adc-8209-b9b02db3bf54",
+   "name": "Slash of Light",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Slash of Light deals damage equal to the number of creatures you control plus the number of Equipment you control to target creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Nathaniel Himawan",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/a/da6d9529-3cb0-4adc-8209-b9b02db3bf54.jpg?1783906645",
+    "normal": "https://cards.scryfall.io/normal/front/d/a/da6d9529-3cb0-4adc-8209-b9b02db3bf54.jpg?1783906645",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/a/da6d9529-3cb0-4adc-8209-b9b02db3bf54.jpg?1783906645"
+   },
+   "faces": []
+  },
+  {
+   "id": "e0c53e64-69cf-4296-8a1e-f8817f25c0b4",
+   "name": "Sleep",
+   "layout": "normal",
+   "manaCost": "{2}{U}{U}",
+   "manaValue": 4,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Tap all creatures target player controls. Those creatures don't untap during that player's next untap step.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Chris Rahn",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/0/e0c53e64-69cf-4296-8a1e-f8817f25c0b4.jpg?1783934580",
+    "normal": "https://cards.scryfall.io/normal/front/e/0/e0c53e64-69cf-4296-8a1e-f8817f25c0b4.jpg?1783934580",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/0/e0c53e64-69cf-4296-8a1e-f8817f25c0b4.jpg?1783934580"
+   },
+   "faces": []
+  },
+  {
+   "id": "a24a6309-0e69-45f0-a9ff-44d4997e7e4d",
+   "name": "Spectacular Pileup",
+   "layout": "normal",
+   "manaCost": "{3}{W}{W}",
+   "manaValue": 5,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "All creatures and Vehicles lose indestructible until end of turn, then destroy all creatures and Vehicles.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Cycling"
+   ],
+   "artist": "Zezhou Chen",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/2/a24a6309-0e69-45f0-a9ff-44d4997e7e4d.jpg?1783907914",
+    "normal": "https://cards.scryfall.io/normal/front/a/2/a24a6309-0e69-45f0-a9ff-44d4997e7e4d.jpg?1783907914",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/2/a24a6309-0e69-45f0-a9ff-44d4997e7e4d.jpg?1783907914"
+   },
+   "faces": []
+  },
+  {
+   "id": "c59dfb0f-45c7-431f-b5a3-d9b429fc6dde",
+   "name": "Splicer's Skill",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create a 3/3 colorless Phyrexian Golem artifact creature token.\nSplice onto instant or sorcery {3}{W} (As you cast an instant or sorcery spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Splice"
+   ],
+   "artist": "Jason Felix",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/5/c59dfb0f-45c7-431f-b5a3-d9b429fc6dde.jpg?1783933154",
+    "normal": "https://cards.scryfall.io/normal/front/c/5/c59dfb0f-45c7-431f-b5a3-d9b429fc6dde.jpg?1783933154",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/5/c59dfb0f-45c7-431f-b5a3-d9b429fc6dde.jpg?1783933154"
+   },
+   "faces": []
+  },
+  {
+   "id": "a12680db-957f-48c1-9062-2edd9115ba26",
+   "name": "Startling Development",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Until end of turn, target creature becomes a blue Serpent with base power and toughness 4/4.\nCycling {1} ({1}, Discard this card: Draw a card.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Cycling"
+   ],
+   "artist": "Simon Dominic",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/1/a12680db-957f-48c1-9062-2edd9115ba26.jpg?1783931069",
+    "normal": "https://cards.scryfall.io/normal/front/a/1/a12680db-957f-48c1-9062-2edd9115ba26.jpg?1783931069",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/1/a12680db-957f-48c1-9062-2edd9115ba26.jpg?1783931069"
+   },
+   "faces": []
+  },
+  {
+   "id": "638a0504-2357-4137-a738-11ff7f11d24f",
+   "name": "Subtle Strike",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Choose one or both —\n• Target creature gets -1/-1 until end of turn.\n• Put a +1/+1 counter on target creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Brian Valeza",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/3/638a0504-2357-4137-a738-11ff7f11d24f.jpg?1783908710",
+    "normal": "https://cards.scryfall.io/normal/front/6/3/638a0504-2357-4137-a738-11ff7f11d24f.jpg?1783908710",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/3/638a0504-2357-4137-a738-11ff7f11d24f.jpg?1783908710"
+   },
+   "faces": []
+  },
+  {
+   "id": "82ab72c3-1f76-45ff-84b4-05f403866d44",
+   "name": "Sunlance",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Sunlance deals 3 damage to target nonwhite creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Volkan Baǵa",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/2/82ab72c3-1f76-45ff-84b4-05f403866d44.jpg?1783927858",
+    "normal": "https://cards.scryfall.io/normal/front/8/2/82ab72c3-1f76-45ff-84b4-05f403866d44.jpg?1783927858",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/2/82ab72c3-1f76-45ff-84b4-05f403866d44.jpg?1783927858"
+   },
+   "faces": []
+  },
+  {
+   "id": "88f43c2c-fee4-4df2-b326-a1d9840f64b0",
+   "name": "Talrand's Invocation",
+   "layout": "normal",
+   "manaCost": "{2}{U}{U}",
+   "manaValue": 4,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Create two 2/2 blue Drake creature tokens with flying.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Svetlin Velinov",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/8/88f43c2c-fee4-4df2-b326-a1d9840f64b0.jpg?1783923275",
+    "normal": "https://cards.scryfall.io/normal/front/8/8/88f43c2c-fee4-4df2-b326-a1d9840f64b0.jpg?1783923275",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/8/88f43c2c-fee4-4df2-b326-a1d9840f64b0.jpg?1783923275"
+   },
+   "faces": []
+  },
+  {
+   "id": "dd28a646-f38f-4cdf-948c-969cd979e5e6",
+   "name": "Thraben Charm",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Choose one —\n• Thraben Charm deals damage equal to twice the number of creatures you control to target creature.\n• Destroy target enchantment.\n• Exile any number of target players' graveyards.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Carlos Palma Cruchaga",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/d/dd28a646-f38f-4cdf-948c-969cd979e5e6.jpg?1783911295",
+    "normal": "https://cards.scryfall.io/normal/front/d/d/dd28a646-f38f-4cdf-948c-969cd979e5e6.jpg?1783911295",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/d/dd28a646-f38f-4cdf-948c-969cd979e5e6.jpg?1783911295"
+   },
+   "faces": []
+  },
+  {
+   "id": "d938603b-0f1e-44c4-b86e-38e15f4a0d27",
+   "name": "Time Stop",
+   "layout": "normal",
+   "manaCost": "{4}{U}{U}",
+   "manaValue": 6,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "End the turn. (Exile all spells and abilities, including this spell. The player whose turn it is discards down to their maximum hand size. Damage heals and \"this turn\" and \"until end of turn\" effects end.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Scott M. Fischer",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/9/d938603b-0f1e-44c4-b86e-38e15f4a0d27.jpg?1783909077",
+    "normal": "https://cards.scryfall.io/normal/front/d/9/d938603b-0f1e-44c4-b86e-38e15f4a0d27.jpg?1783909077",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/9/d938603b-0f1e-44c4-b86e-38e15f4a0d27.jpg?1783909077"
+   },
+   "faces": []
+  },
+  {
+   "id": "7c46dd99-8af8-4cf2-9f98-734f73d9c456",
+   "name": "Time Warp",
+   "layout": "normal",
+   "manaCost": "{3}{U}{U}",
+   "manaValue": 5,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player takes an extra turn after this one.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Gintas Galvanauskas",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/c/7c46dd99-8af8-4cf2-9f98-734f73d9c456.jpg?1783903014",
+    "normal": "https://cards.scryfall.io/normal/front/7/c/7c46dd99-8af8-4cf2-9f98-734f73d9c456.jpg?1783903014",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/c/7c46dd99-8af8-4cf2-9f98-734f73d9c456.jpg?1783903014"
+   },
+   "faces": []
+  },
+  {
+   "id": "0c9dfda7-c034-478e-a52a-e4a272c7d160",
+   "name": "Trapfinder's Trick",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player reveals their hand and discards all Trap cards.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Philip Straub",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/c/0c9dfda7-c034-478e-a52a-e4a272c7d160.jpg?1783942159",
+    "normal": "https://cards.scryfall.io/normal/front/0/c/0c9dfda7-c034-478e-a52a-e4a272c7d160.jpg?1783942159",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/c/0c9dfda7-c034-478e-a52a-e4a272c7d160.jpg?1783942159"
+   },
+   "faces": []
+  },
+  {
+   "id": "f1d4d408-df74-45f7-925b-3cbff9a0304c",
+   "name": "Twisted Reflection",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Instant",
+   "text": "Choose one —\n• Target creature gets -6/-0 until end of turn.\n• Switch target creature's power and toughness until end of turn.\nEntwine {B} (Choose both if you pay the entwine cost.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Entwine"
+   ],
+   "artist": "Jason Felix",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/1/f1d4d408-df74-45f7-925b-3cbff9a0304c.jpg?1783933135",
+    "normal": "https://cards.scryfall.io/normal/front/f/1/f1d4d408-df74-45f7-925b-3cbff9a0304c.jpg?1783933135",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/1/f1d4d408-df74-45f7-925b-3cbff9a0304c.jpg?1783933135"
+   },
+   "faces": []
+  },
+  {
+   "id": "cb987986-b53b-4441-a2c6-e70c23b2ed7f",
+   "name": "Ulcerate",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Instant",
+   "text": "Target creature gets -3/-3 until end of turn. You lose 3 life.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Johann Bodin",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/b/cb987986-b53b-4441-a2c6-e70c23b2ed7f.jpg?1783908707",
+    "normal": "https://cards.scryfall.io/normal/front/c/b/cb987986-b53b-4441-a2c6-e70c23b2ed7f.jpg?1783908707",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/b/cb987986-b53b-4441-a2c6-e70c23b2ed7f.jpg?1783908707"
+   },
+   "faces": []
+  },
+  {
+   "id": "486a0745-7360-4cc9-9cc2-30c0eda6e00c",
+   "name": "Union of the Third Path",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Instant",
+   "text": "Draw a card, then you gain life equal to the number of cards in your hand.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Robin Olausson",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/8/486a0745-7360-4cc9-9cc2-30c0eda6e00c.jpg?1783920120",
+    "normal": "https://cards.scryfall.io/normal/front/4/8/486a0745-7360-4cc9-9cc2-30c0eda6e00c.jpg?1783920120",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/8/486a0745-7360-4cc9-9cc2-30c0eda6e00c.jpg?1783920120"
+   },
+   "faces": []
+  },
+  {
+   "id": "974bf8cc-4259-48cc-8e7f-1580bb010d3f",
+   "name": "Vampire's Kiss",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Target player loses 2 life and you gain 2 life. Create two Blood tokens. (They're artifacts with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Ilse Gort",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/7/974bf8cc-4259-48cc-8e7f-1580bb010d3f.jpg?1783924846",
+    "normal": "https://cards.scryfall.io/normal/front/9/7/974bf8cc-4259-48cc-8e7f-1580bb010d3f.jpg?1783924846",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/7/974bf8cc-4259-48cc-8e7f-1580bb010d3f.jpg?1783924846"
+   },
+   "faces": []
+  },
+  {
+   "id": "b1939952-608e-4786-beeb-a6ff0fa36624",
+   "name": "Vicious Rumors",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Vicious Rumors deals 1 damage to each opponent. Each opponent discards a card, then mills a card. You gain 1 life.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Mill"
+   ],
+   "artist": "David Palumbo",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/b/1/b1939952-608e-4786-beeb-a6ff0fa36624.jpg?1783934168",
+    "normal": "https://cards.scryfall.io/normal/front/b/1/b1939952-608e-4786-beeb-a6ff0fa36624.jpg?1783934168",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/1/b1939952-608e-4786-beeb-a6ff0fa36624.jpg?1783934168"
+   },
+   "faces": []
+  },
+  {
+   "id": "4f50bb47-cc4d-4b81-b5f1-817ca8744d12",
+   "name": "Vote Out",
+   "layout": "normal",
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Convoke (Your creatures can help cast this spell. Each creature you tap while casting this spell pays for {1} or one mana of that creature's color.)\nDestroy target creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Convoke"
+   ],
+   "artist": "David Álvarez",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/f/4f50bb47-cc4d-4b81-b5f1-817ca8744d12.jpg?1783905958",
+    "normal": "https://cards.scryfall.io/normal/front/4/f/4f50bb47-cc4d-4b81-b5f1-817ca8744d12.jpg?1783905958",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/f/4f50bb47-cc4d-4b81-b5f1-817ca8744d12.jpg?1783905958"
+   },
+   "faces": []
+  },
+  {
+   "id": "3f72976b-c0c5-490d-a792-9104a78b0e8a",
+   "name": "Wind Sail",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Sorcery",
+   "text": "One or two target creatures gain flying until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Matt Stawicki",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/f/3f72976b-c0c5-490d-a792-9104a78b0e8a.jpg?1783946038",
+    "normal": "https://cards.scryfall.io/normal/front/3/f/3f72976b-c0c5-490d-a792-9104a78b0e8a.jpg?1783946038",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/f/3f72976b-c0c5-490d-a792-9104a78b0e8a.jpg?1783946038"
+   },
+   "faces": []
+  },
+  {
+   "id": "1eac116d-bc78-4585-8b97-2775c3d0bdb4",
+   "name": "Wrath of God",
+   "layout": "normal",
+   "manaCost": "{2}{W}{W}",
+   "manaValue": 4,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Sorcery",
+   "text": "Destroy all creatures. They can't be regenerated.",
+   "power": null,
+   "toughness": null,
+   "keywords": [],
+   "artist": "Pablo Mendoza",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg?1793281330",
+    "normal": "https://cards.scryfall.io/normal/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg?1793281330",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/e/1eac116d-bc78-4585-8b97-2775c3d0bdb4.jpg?1793281330"
    },
    "faces": []
   }

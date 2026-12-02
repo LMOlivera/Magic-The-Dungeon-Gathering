@@ -19,7 +19,7 @@ import { combineManaCosts, devotion } from '../shared/mana.js';
 import { CARD_RULES } from '../rules/cards.js';
 import { addKeywords } from '../rules/keywords.js';
 import { newTransform } from './transform.js';
-import { kindOf, grantsOf } from './gear.js';
+import { kindOf, grantsOf, spellText } from './gear.js';
 
 export const COLOR_ORDER = ['W', 'U', 'B', 'R', 'G'];
 export const COLOR_NAMES = { W: 'white', U: 'blue', B: 'black', R: 'red', G: 'green' };
@@ -238,12 +238,12 @@ function gearPreview(player, card, face, kind) {
     chooseX: false,
     x: 0,
     hasText: Boolean(face.text.trim()),
-    // A spell is cast as printed; an Equipment or Aura needs its entry in rules/cards.js.
+    // A spell reads as in rules/spells.js or as printed; an Equipment or Aura needs its entry in rules/cards.js.
     textReviewed: kind === 'spell' || Boolean(grants),
     kind,
     grants,
     spell: kind === 'spell'
-      ? { id: card.id, name: face.name, manaCost: face.manaCost, typeLine: face.typeLine, text: face.text, cast: false }
+      ? { id: card.id, name: face.name, manaCost: face.manaCost, typeLine: face.typeLine, text: spellText(face.name, face.text), cast: false, exiled: false }
       : null,
   };
 }

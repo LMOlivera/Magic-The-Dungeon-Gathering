@@ -50,6 +50,18 @@ export const TERMS = [
     title: 'Can\'t block',
     tip: 'WIP',
   },
+  // There's no blocking in this game yet (Flying and Reach are about defending).
+  {
+    pattern: /\b(?:un)?block(?:s|ed|ing|ers?|able)?\b/i,
+    title: 'Block',
+    tip: 'WIP: there\'s no blocking in this game yet.',
+  },
+  // Spells are cast on your own turn, so their "until end of turn" lasts the round.
+  {
+    pattern: /\buntil end of round\b|\bthis round\b/i,
+    title: 'Round',
+    tip: 'A round goes from your turn until your next one starts: every player and monster takes a turn in it.',
+  },
   {
     pattern: /\bprepared\b/i,
     title: 'Prepared',

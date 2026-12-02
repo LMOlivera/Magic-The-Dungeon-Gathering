@@ -52,6 +52,7 @@ The players apply these rules. The app doesn't run them; at most it offers count
 - [PENDING] Mana curve. At 1 per turn, a cost-6 spell takes 6 turns. Alternative: a land-like curve (turn 1 gives 1, turn 2 gives 2...) without building up.
 - [PENDING] What enemies spend their mana on (do they have spells of their own?).
 - [PENDING] What "this turn" and "until end of turn" mean in general (the player's turn or the round?). For now it's decided card by card.
+  - [DECIDED] For spells: they're cast on the player's own turn, and their "until end of turn" and "this turn" become "until end of round" and "this round", so a debuff cast on a monster lasts through its next attack (section 5, "Spells").
 
 ## 4. Progression
 
@@ -92,7 +93,7 @@ The players apply these rules. The app doesn't run them; at most it offers count
   - [DECIDED] **Destroy and Remove:** every attachment (Equipment, item or Aura) has two buttons in its details, under "Attachments" (section 10). "Destroy" is temporary: it gives nothing until combat is over, and "Combat over" brings it back. "Remove" deletes it from the Player Card for good. (This replaces the earlier rule: a "Destroyed" button on Equipment only, which lost it for good, and none on Auras.)
     - Chosen while implementing, not confirmed: a destroyed attachment is grey with a "Destroyed" badge, and "Restore" brings it back by hand (for a mistaken tap). "Remove" asks first. A removed card keeps the colors and cost it added (as an Equipment destroyed did before), and it stays among the absorbed cards (`removed` on its entry in `absorbed`), so boosters still don't deal it again; it leaves the "Attachments" panel. A destroyed Aura doesn't count for "each enchantment you control" (Ethereal Armor). Cards with a button of their own (Unattach, Revived, Sacrificed) keep it besides "Destroy".
   - The "Spellbook" panel lists the spell list with each spell's cost and text. "Cast" puts it in the graveyard and "Combat over" brings every spell back.
-  - Spells are cast as printed, so they need no entry in `js/rules/cards.js`.
+  - Spells read as decided in `js/rules/spells.js` (below, "Spells"); a spell without an entry is cast as printed.
   - Ethereal Armor's "each enchantment you control" counts the player's Auras. Blessing of the Nephilim's bonus follows the player's colors.
   - Equipment, Auras and items with no entry in `js/rules/cards.js` stay out of boosters until they're decided.
   - An Equipment or Aura can have a button that takes it off for the rest of the combat (`toggle`); while off it grants nothing, and "Combat over" puts it back.
@@ -126,7 +127,7 @@ General rules:
 - [DECIDED] Keywords aren't explained with Magic's text in parentheses (reminder text), because they work differently in this game. Each one has its own rule in `js/rules/keywords.js` (section 6):
   - The absorb screen explains what each keyword gained is for.
   - On the player's card, the keyword shows its rule in a tooltip: on mouse hover, on keyboard focus, or when tapped on the phone.
-- [DECIDED] Phrases that mean something particular in this game also show their rule in a tooltip, inside the card text and on the absorb screen, just like keywords. They're in `js/rules/terms.js`. So far: "When/Whenever this creature enters", "enters tapped", "at the beginning of your upkeep", "prepared", "you gain N life" / "gained life", "Sacrifice this creature", "your party" / "a full party", "artifacts you control", "transform it", "your life total", "your starting life total", "your end step" / "each end step", "opponent", "player", the WIP words (draw, discard, hand, library, scry, mill, explores, graveyard, commander), and the {T} symbol.
+- [DECIDED] Phrases that mean something particular in this game also show their rule in a tooltip, inside the card text and on the absorb screen, just like keywords. They're in `js/rules/terms.js`. So far: "When/Whenever this creature enters", "enters tapped", "at the beginning of your upkeep", "prepared", "you gain N life" / "gained life", "Sacrifice this creature", "your party" / "a full party", "artifacts you control", "transform it", "your life total", "your starting life total", "your end step" / "each end step", "opponent", "player", "until end of round" / "this round", the WIP words (draw, discard, hand, library, scry, mill, explores, graveyard, commander, block), and the {T} symbol.
 - [DECIDED] Keywords that appear inside an ability's text (like "gains flying") don't get a tooltip. Only the ones on the keyword line do.
 - [DECIDED] **Tapping ({T}):** the player always taps to attack, as in Magic. An ability with {T} taps them too, so using it ends their turn.
 - [DECIDED] **"When this creature enters"** on the player's card means when combat starts. If a card exiles the player and returns them to the battlefield, they enter again and the ability triggers again, so it can trigger several times.
@@ -239,6 +240,27 @@ Still open:
 
 - [DECIDED] Renaming: anytime, by clicking the card's name (section 4).
 
+#### Spells
+
+Instants and sorceries are reviewed card by card too. The decisions are in `js/rules/spells.js`: a spell with an entry reads as written there, one without is cast as printed. The spell list shows the decided text, also for spells absorbed before.
+
+- [DECIDED] **Timing:** spells are cast on the player's own turn. Their "until end of turn" and "this turn" become "until end of round" and "this round" (section 3).
+  - Chosen while implementing, not confirmed: the "Round" tooltip says a round goes from your turn until your next one starts, so every player and monster takes a turn in it, whatever the turn order. "Next end step" on a spell becomes "the end of this round" (Berserk, Salt Road Skirmish).
+- [DECIDED] **Casting again from the graveyard:** Flashback, Escape, Harmonize and Retrace let the player cast the spell once more per combat from the graveyard, paying that cost; then it's exiled until combat is over. Their reminder text says so. In the Spellbook such a spell shows "2/2" ready, "1/2" in the graveyard with a button named after its mechanic ("Flashback"), and "0/2" exiled. "Take back" undoes the last step, for a mistaken tap.
+- [DECIDED] **Buyback:** paying it keeps the spell ready instead of putting it in the graveyard (Allay, Recruit the Worthy). The app needs nothing for it: the player just doesn't tap "Cast".
+- [DECIDED] **Dredge** (Darkblast) stays as printed, WIP like the rest of the deck and hand text.
+- [DECIDED] **Exile:** a spell from the player's list that is exiled is gone until combat is over, like the graveyard.
+  - Chosen while implementing, not confirmed: so a spell exiling itself ("Exile Calamity's Wake", "Exile Secret of Bloodbending") loses that line, as text about the card itself.
+- [DECIDED] **Blocking** is WIP: "block" in any card text ("attacking or blocking creature", "can't be blocked") gets a "WIP" tooltip, on creatures too.
+- Chosen while implementing, not confirmed, applying the rules above:
+  - Text about the card itself as a card goes: "This spell can't be countered" (Banefire keeps "the damage can't be prevented"), Cycling (Constricting Tendrils, Coordinated Charge, Spectacular Pileup, Startling Development), Splice (Blessed Breath, Splicer's Skill), Forecast (Govern the Guildless) and Psychic Purge's discard trigger. Madness stays, as on creatures.
+  - Reminder text goes for keywords that work differently in this game: reach (Arbor Armament), double strike (Assault Strobe), first strike (Battlefield Promotion) and prowess (Otterball Antics). Other reminder text stays.
+  - Berserk loses "Cast this spell only before the combat damage step". Otterball Antics' "cast from anywhere other than your hand" is "cast with flashback".
+  - A spell naming itself keeps its name ("Banefire deals X damage"): it's still that spell.
+  - Spells that make tokens are kept for when summoning comes to the game; text about hands, libraries, discarding and poison stays, with its WIP tooltip where there is one.
+  - Damnation, Wrath of God and Spectacular Pileup destroy all creatures, players included, as printed. Earthquake hits each player and each creature without flying, as printed.
+- [PENDING] **Time Stop:** kept as printed for now. Cast on the player's own turn, "End the turn" only ends that turn.
+
 ## 6. Keywords (table rules)
 
 - [DECIDED] **Vigilance:** enemies focus their attacks on players with Vigilance. Text: "Enemies will focus their attacks on players with Vigilance." Replaces the earlier version ("becomes the focus of every enemy until they die").
@@ -348,6 +370,7 @@ js/
   rules/          the game's own rules, written by hand (pure data)
     keywords.js   what each keyword does in this game
     cards.js      what the player gets from each card's text
+    spells.js     how each instant and sorcery reads in this game
     terms.js      phrases in card text that mean something particular in this game, with their tooltip
   game/           doesn't exist yet; the Game part goes here
 data/
@@ -445,7 +468,7 @@ The code is already split following the architecture in section 9.
 - **Boosters:** a level booster deals 3 different random cards from `data/akashicos_spells.json` (even levels) or `data/akashicos.json` (odd levels); `data/level1.json` is no longer used by the Player Card. It shows their images from Scryfall and lets the player pick one and confirm it with "Confirm". Each card's name shows on mouse hover, even if the image hasn't loaded. (The `BoosterTest.html` proof of concept, which dealt from the whole pool, was removed.)
   - `level1.txt` is the test card list (99 cards). The pool is rebuilt with `node scripts/build-pool.js level1.txt oracle-cards-YYYYMMDD.jsonl data/level1.json`.
   - `akashicos.txt` is the list of first cards (111). Its pool is rebuilt the same way: `node scripts/build-pool.js akashicos.txt oracle-cards-YYYYMMDD.jsonl data/akashicos.json`.
-  - `akashicos_spells.txt` is the list of starting spells (60, all instants and sorceries costing 1 or 2): `node scripts/build-pool.js akashicos_spells.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_spells.json`.
+  - `akashicos_spells.txt` is the list of starting spells (150 instants and sorceries, with mana values from 1 to 9): `node scripts/build-pool.js akashicos_spells.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_spells.json`.
   - A marker after the collector number ("*F*", "*E*") is ignored. Printings sold under another name are looked up by their real name (`OTHER_NAMES` in `scripts/build-pool.js`): Benny, Platinum Thief is Tinybones, Trinket Thief, and Renfield, Delusional Minion is Eruth, Tormented Prophet.
   - Cards are looked up by name. Scryfall's file has a single printing per card, so the image may be from a different edition than the one in the list.
   - Images are requested from `cards.scryfall.io` with a plain `<img>` tag. No key is needed and no API calls, and Scryfall allows use from other sites.

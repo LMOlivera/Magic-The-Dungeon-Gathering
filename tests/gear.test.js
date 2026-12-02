@@ -6,7 +6,9 @@ import { absorbCard, absorbPreview, isAbsorbable } from '../js/player/absorb.js'
 import { newPlayer, toCardData, upgradeSave, SAVE_VERSION } from '../js/player/model.js';
 import {
   kindOf, withoutAttachment, withDestroyed, withOff, putBackOn, withSpellCast, returnSpells, describeGrants,
+  spellText, recastOf, spellUses, withSpellRecast,
 } from '../js/player/gear.js';
+import { SPELL_RULES } from '../js/rules/spells.js';
 
 const card = (name, typeLine, manaCost, colors, text = '') => ({ id: `id-${name}`, name, typeLine, manaCost, colors, text, faces: [] });
 const mace = card('+2 Mace', 'Artifact — Equipment', '{1}{W}', ['W'], 'Equipped creature gets +2/+2.');
@@ -92,10 +94,52 @@ test('instants and sorceries join the spell list, cast once per combat', () => {
   assert.equal(player.spells.length, 1);
   assert.equal(player.spells[0].name, 'Burst Lightning');
   assert.equal(player.spells[0].cast, false);
-  assert.equal(absorbPreview(newPlayer('Ana'), bolt).textReviewed, true, 'spells are cast as printed');
+  assert.equal(absorbPreview(newPlayer('Ana'), bolt).textReviewed, true, 'spells are always reviewed');
+  assert.equal(player.spells[0].text, bolt.text, 'a spell without rules is cast as printed');
   player = withSpellCast(player, 0, true);
   assert.equal(player.spells[0].cast, true);
   assert.equal(returnSpells(player).spells[0].cast, false);
+});
+
+const spellPool = JSON.parse(readFileSync(new URL('../data/akashicos_spells.json', import.meta.url), 'utf8')).cards;
+const poolSpell = (name) => spellPool.find((poolCard) => poolCard.name === name);
+
+test('a spell reads as decided in rules/spells.js', () => {
+  const player = absorbCard(newPlayer('Ana'), poolSpell('About Face'));
+  assert.equal(player.spells[0].text, 'Switch target creature\'s power and toughness until end of round.');
+  // Saves made before keep the printed text, but show the decided one.
+  assert.equal(spellText('About Face', 'Switch target creature\'s power and toughness until end of turn.'), player.spells[0].text);
+});
+
+test('a spell with flashback is cast again from the graveyard, then exiled until combat is over', () => {
+  let player = absorbCard(newPlayer('Ana'), poolSpell('Artful Dodge'));
+  assert.equal(recastOf('Artful Dodge'), 'Flashback');
+  assert.deepEqual(spellUses(player.spells[0]), { left: 2, total: 2 });
+  player = withSpellCast(player, 0, true);
+  assert.deepEqual(spellUses(player.spells[0]), { left: 1, total: 2 });
+  player = withSpellRecast(player, 0, true);
+  assert.equal(player.spells[0].exiled, true);
+  assert.deepEqual(spellUses(player.spells[0]), { left: 0, total: 2 });
+  assert.equal(withSpellRecast(player, 0, false).spells[0].exiled, false, '"Take back" puts it back in the graveyard');
+  assert.equal(withSpellRecast(returnSpells(player), 0, true).spells[0].exiled, false, 'only a spell in the graveyard is cast again');
+  assert.deepEqual(returnSpells(player).spells[0], { ...player.spells[0], cast: false, exiled: false });
+  const once = withSpellCast(absorbCard(newPlayer('Ana'), poolSpell('Disfigure')), 0, true);
+  assert.deepEqual(spellUses(once.spells[0]), { left: 0, total: 1 }, 'other spells are cast once');
+});
+
+test('every spell of akashicos_spells.txt reads as this game plays it', () => {
+  // Time Stop is undecided (DESIGN.md).
+  const reviewed = spellPool.filter((poolCard) => poolCard.name !== 'Time Stop');
+  for (const poolCard of reviewed) {
+    const text = spellText(poolCard.name, poolCard.text);
+    assert.doesNotMatch(text, /\bend of turn\b|\bthis turn\b/i, `${poolCard.name}: spells last the round`);
+    assert.doesNotMatch(text, /can't be countered|^(?:Cycling|Splice|Forecast)\b|^Exile [A-Z]/m, `${poolCard.name}: text about the card itself`);
+    assert.doesNotMatch(text, /cast this card from your graveyard|into your hand as it resolves/i, `${poolCard.name}: recasting works the game's way`);
+  }
+  for (const name of Object.keys(SPELL_RULES)) assert.ok(poolSpell(name), `${name} is a spell of the pool`);
+  for (const [name, rules] of Object.entries(SPELL_RULES)) {
+    if (rules.recast) assert.match(spellText(name), new RegExp(`^${rules.recast}\\b`, 'm'), `${name} says how it's cast again`);
+  }
 });
 
 test('every Equipment and Aura of the pool either has rules or waits out of boosters', () => {
