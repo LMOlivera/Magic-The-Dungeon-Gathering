@@ -196,7 +196,6 @@
 .pc__card-links #pc-reset-card { color: var(--ash); }
 .absorb-caption { min-height: 1.5em; margin: 0; color: var(--bone); font-weight: 500; text-align: center; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
 .absorb-caption:empty { visibility: hidden; }
-.action--big { padding: 14px 22px; font-size: 1.125rem; }
 /* Making a new card: the starting points left for spells. */
 .start {
   display: flex;

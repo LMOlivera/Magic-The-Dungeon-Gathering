@@ -8,6 +8,7 @@
 import { $ } from './shared/dom.js';
 import { renderCard } from './shared/card.js';
 import { initPlayerView } from './player/view.js';
+import { initGameView } from './game/view.js';
 import { initTooltips } from './shared/tooltip.js';
 
 const views = {
@@ -48,3 +49,4 @@ renderCard($('home-card'), {
 
 initTooltips();
 initPlayerView();
+initGameView();

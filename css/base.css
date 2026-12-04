@@ -75,6 +75,7 @@ a { color: inherit; }
 .action--quiet { border-color: transparent; background: transparent; color: var(--ash); }
 .action--quiet:hover { border-color: transparent; background: transparent; color: var(--torch); }
 .action:disabled { opacity: 0.5; cursor: not-allowed; }
+.action--big { padding: 14px 22px; font-size: 1.125rem; }
 .note { font-size: 0.95rem; }
 .alert {
   padding: 10px 14px;

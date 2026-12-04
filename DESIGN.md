@@ -321,8 +321,13 @@ Instants and sorceries are reviewed card by card too. The decisions are in `js/r
 - [PROPOSED] The dungeon plays by the same rules as the players: each monster is a base creature that absorbed N cards from its own boosters. A boss is a creature that absorbed many.
   - Why: at level 10 a player is around 20/25, and almost no single card goes over 10/10, so a single card stops being a threat.
 - [PROPOSED] Scaling by number of players: each room is built from a budget that depends on the group.
-- [PENDING] How Game knows how many players there are and how strong they are, since it can't see the phones. The simplest way is to type it on the Game screen.
-- [PENDING] Whether monsters' life is tracked on the Game screen or at the table.
+- [DECIDED] A new game asks how many players are in the party, on the Game screen. It's how encounters are balanced.
+- [PENDING] Whether Game also needs to know how strong the players are (their levels), since it can't see the phones.
+- [DECIDED] The dungeon gets harder as it goes. To start, the first encounter has 2 random creatures, plus 1 more for each player after the first (3 players fight 4 creatures).
+- [PENDING] How later rooms get harder than the first (more creatures, monsters that absorbed cards, bosses).
+- [DECIDED] Monsters' power and toughness are tracked on the Game screen, under each creature, like the Player Card's trackers: they can be checked and changed.
+- [DECIDED] The party can only move into the next room once every creature in it has 0 toughness.
+- [DECIDED] A creature gives the player who defeats it XP equal to its mana value. A defeated creature shows it as a reminder under "Defeated"; the player adds the XP on their Player Card.
 - [PENDING] Dungeon structure: number of rooms, kinds of rooms, when a boss appears.
 
 ## 8. Cards and pool
@@ -361,6 +366,7 @@ css/
   home.css        home
   player.css      Player Card (the character sheet), camera and art editor
   booster.css     the cards of a booster, to pick one
+  game.css        the Game screen: party size, the room and its monsters
 assets/
   bg-landscape.jpg  the character sheet's background
 js/
@@ -396,7 +402,10 @@ js/
     cards.js      what the player gets from each card's text
     spells.js     how each instant and sorcery reads in this game
     terms.js      phrases in card text that mean something particular in this game, with their tooltip
-  game/           doesn't exist yet; the Game part goes here
+  game/
+    encounter.js  a room's monsters: how many for the party, and picking them (pure)
+    model.js      the game as pure data: party, room, monsters, and save migrations
+    view.js       the Game screen
 data/
   akashicos.json  the cards of akashicos.txt, which a new card picks its first card from
   akashicos_spells.json  the spells of akashicos_spells.txt, which a new card spends its other points on
@@ -488,7 +497,16 @@ The code is already split following the architecture in section 9.
     - Version 11 adds the starting points. A card that absorbed nothing yet gets its 5 points; one that already absorbed something was made before them and gets none.
     - Version 12 adds the level, XP and the boosters waiting. Every card starts at level 1 with 0 XP. A free booster left open by an older version is dropped, since boosters now come from leveling up.
     - Version 13 lets any attachment be destroyed until combat is over (`destroyed` on Equipment and Auras) and removed for good (`removed` on its entry in `absorbed`). Nothing is converted: an Equipment destroyed by an older version was already off the player.
-- **Game:** empty screen marked "Not built yet".
+- **Game:** a new game asks how many players are in the party, then shows the room: its number, the party, how many rooms were played and its monsters, as whole card images from Scryfall.
+  - [DECIDED] The first encounter has 2 random creatures plus 1 per player after the first (`creatureCount` in `js/game/encounter.js`).
+  - [DECIDED] Under each creature, its current power and toughness with − and +. "Next room" only works once every creature is at 0 toughness.
+    - Chosen while implementing, not confirmed: they start at the printed values; a value that depends on the card's text ("*") starts at 0, so the table sets it (a */* creature starts defeated until it does). Toughness stops at 0 and power can go below 0 (down to -99; both up to 99). A creature at 0 toughness is greyed out with a "Defeated" badge and "+N XP to the killer" under it (`xpReward` in `js/game/model.js`; an {X} counts as 0, so Mikaeus, {X}{W}, gives 1), and its trackers still work, to undo a slip. A line under the creatures says how many are still standing.
+  - Chosen while implementing, not confirmed: the party is 1 to 8 players, picked with − and + buttons. The monsters are the creatures of `data/akashicos.json` (the first-card pool), with no repeats in a room. "Next room" counts up and deals new monsters with the same formula as the first room, a placeholder until the scaling is decided. If a monster's image doesn't load, its name, type and printed power/toughness show instead.
+  - [DECIDED] An "Instructions" button, with a book icon on its left, on the right of the "Back to start" line opens a dialog that explains how to play. For now it only says "Coming soon".
+    - Chosen while implementing, not confirmed: only on the Game screen. The dialog is titled "How to play", closes with "Close" or Escape, and takes the whole screen on phones like the other dialogs.
+  - [DECIDED] The current run is saved so the players can continue it later. Only one run is kept per browser. If a run is saved when the Game screen opens, it asks first: continue it, or start a new game.
+    - Chosen while implementing, not confirmed: it asks every time the Game screen opens (from home, or reloading the page on it). The question shows the room, the party and how many creatures are still standing. "New game" (there, or under the room) opens the party size with "Back to your run" and a note that starting replaces the run; the old run is only replaced once the new game starts, so there's no other confirmation. Like the Player Card, saving asks the browser to keep the data (`navigator.storage.persist()`).
+  - The game is saved in `localStorage` under `mtdg.game` (format version 2: `players`, `room`, and `monsters`, each `{ id, power, toughness }`), so reloading keeps the room and the values. A save from a newer version is left untouched. Version 1 kept only the monsters' ids: they get their printed values once the pool loads. A monster no longer in the pool is dropped.
 - **First card:** see Player Card above.
 - **Boosters:** a level booster deals 3 different random cards from `data/akashicos_spells.json` (even levels) or `data/akashicos.json` (odd levels); the attachment booster deals from `data/akashicos_artifacts_enchantments.json`. It shows their images from Scryfall and lets the player pick one and confirm it with "Confirm". Each card's name shows on mouse hover, even if the image hasn't loaded. (The `BoosterTest.html` proof of concept, which dealt from the whole pool, was removed.)
   - `akashicos.txt` is the list of first cards (111). Its pool is rebuilt with `node scripts/build-pool.js akashicos.txt oracle-cards-YYYYMMDD.jsonl data/akashicos.json`.
@@ -502,7 +520,7 @@ The code is already split following the architecture in section 9.
 
 1. Character sheet: manual counters (damage, mana), export/import.
 2. The rules still WIP or pending: Deathtouch, Defender, Menace, "can't block", the formation, "until end of turn".
-3. **Game** view: current room, monsters and room counter.
+3. **Game** view: how rooms get harder after the first, and the other [PENDING] items in section 7.
 
 ## 12. Discarded ideas
 

@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/player.css">
 <link rel="stylesheet" href="css/booster.css">
+<link rel="stylesheet" href="css/game.css">
 </head>
 <body>
 
@@ -40,11 +41,73 @@
   </div>
 </main>
 
-<main id="view-game" class="view stub" hidden>
-  <a class="back" href="#home">&larr; Back to start</a>
+<main id="view-game" class="view game" hidden>
+  <nav class="game__nav" aria-label="Game">
+    <a class="back" href="#home">&larr; Back to start</a>
+    <button class="back back--button game__instructions" type="button" id="game-instructions-open">
+      <!-- An open book, drawn in the text's color. -->
+      <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 6.5C10.2 5.2 7.6 4.6 3.5 4.75v13.5c4.1-.15 6.7.45 8.5 1.75 1.8-1.3 4.4-1.9 8.5-1.75V4.75c-4.1-.15-6.7.45-8.5 1.75Z"/>
+        <path d="M12 6.5V20"/>
+      </svg>
+      Instructions
+    </button>
+  </nav>
   <h2 tabindex="-1">Game</h2>
-  <span class="tag">Not built yet</span>
-  <p>The dungeon side goes here: room generation, monsters and the boosters they absorb.</p>
+  <p class="alert" id="game-storage-warning" hidden>This browser isn't saving data (private window or blocked storage). The game will be lost when you close the page.</p>
+  <p class="alert" id="game-newer" hidden>This game was saved by a newer version of the game. Reload the page to get the update; your game is untouched.</p>
+
+  <!-- Opening the Game screen with a run saved: continue it, or start a new game. -->
+  <section class="game__resume" id="game-resume" aria-labelledby="game-resume-title" hidden>
+    <h3 class="resume__title" id="game-resume-title" tabindex="-1">Your run is waiting</h3>
+    <p class="resume__text" id="game-resume-text"></p>
+    <div class="actions">
+      <button class="action action--primary action--big" type="button" id="game-resume-continue">Continue</button>
+      <button class="action action--big" type="button" id="game-resume-new">New game</button>
+    </div>
+  </section>
+
+  <!-- A new game: the size of the party sets how many creatures each room has (game/encounter.js). -->
+  <form class="game__setup" id="game-setup" hidden novalidate>
+    <div class="stepper" role="group" aria-labelledby="game-players-label">
+      <span class="stepper__label" id="game-players-label">How many players are in the party?</span>
+      <button class="action stepper__step" type="button" id="game-players-down" aria-label="One player less">&minus;</button>
+      <output class="stepper__value" id="game-players" aria-live="polite">1</output>
+      <button class="action stepper__step" type="button" id="game-players-up" aria-label="One player more">+</button>
+    </div>
+    <p class="note" id="game-setup-note"></p>
+    <p class="note" id="game-setup-replace" hidden></p>
+    <div class="actions">
+      <button class="action action--primary action--big" type="submit">Enter the dungeon</button>
+      <button class="action action--quiet" type="button" id="game-setup-back" hidden>Back to your run</button>
+    </div>
+  </form>
+
+  <!-- The room being played: its number, the party and its monsters. Filled in by game/view.js. -->
+  <section class="game__room" id="game-room" aria-labelledby="game-room-title" hidden>
+    <header class="room__head">
+      <h3 class="room__title" id="game-room-title" tabindex="-1">Room <span id="game-room-number">1</span></h3>
+      <p class="room__meta" id="game-room-meta"></p>
+    </header>
+    <!-- Under each monster, its current power and toughness, which the table changes as it fights. -->
+    <ul class="monsters" id="game-monsters" aria-label="Monsters"></ul>
+    <p class="room__status" id="game-room-status" role="status"></p>
+    <div class="actions">
+      <button class="action action--primary" type="button" id="game-next">Next room</button>
+      <button class="action action--quiet" type="button" id="game-new">New game</button>
+    </div>
+  </section>
+
+  <p class="alert" id="game-error" role="alert" hidden></p>
+
+  <!-- How to play, opened from "Instructions" next to "Back to start". -->
+  <dialog class="camera" id="game-instructions" aria-labelledby="game-instructions-title">
+    <h3 id="game-instructions-title">How to play</h3>
+    <p class="note">Coming soon.</p>
+    <div class="actions">
+      <button class="action" type="button" id="game-instructions-close">Close</button>
+    </div>
+  </dialog>
 </main>
 
 <main id="view-player-card" class="view pc" hidden>
