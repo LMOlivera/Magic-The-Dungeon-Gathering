@@ -8,11 +8,11 @@ import {
   toCardData, upgradeSave,
 } from '../js/player/model.js';
 
-test('a new player is a colorless 1/1 Human with cost {0} and a sealed name', () => {
+test('a new player is a colorless 1/1 Human with cost {0}', () => {
   const player = newPlayer('Ana', new Date('2026-11-16T12:00:00Z'));
   assert.equal(player.version, SAVE_VERSION);
   assert.equal(player.name, 'Ana');
-  assert.equal(player.nameLocked, true);
+  assert.equal('nameLocked' in player, false);
   assert.equal(player.manaCost, '{0}');
   assert.equal('cost' in player, false);
   assert.deepEqual(player.colors, []);

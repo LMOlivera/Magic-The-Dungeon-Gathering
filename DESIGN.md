@@ -52,6 +52,7 @@ The players apply these rules. The app doesn't run them; at most it offers count
 - [PENDING] Mana curve. At 1 per turn, a cost-6 spell takes 6 turns. Alternative: a land-like curve (turn 1 gives 1, turn 2 gives 2...) without building up.
 - [PENDING] What enemies spend their mana on (do they have spells of their own?).
 - [PENDING] What "this turn" and "until end of turn" mean in general (the player's turn or the round?). For now it's decided card by card.
+  - [DECIDED] For spells: they're cast on the player's own turn, and their "until end of turn" and "this turn" become "until end of round" and "this round", so a debuff cast on a monster lasts through its next attack (section 5, "Spells").
 
 ## 4. Progression
 
@@ -64,8 +65,8 @@ The players apply these rules. The app doesn't run them; at most it offers count
 - [DECIDED] Each booster has 3 cards.
 - [DECIDED] For now, a booster doesn't deal cards the player already absorbed. It may not stay: it's one switch, `NO_REPEATS` in `js/player/booster.js`.
   - Chosen while implementing, not confirmed: if fewer than 3 cards are left, the booster has the ones left; with none left, the Player Card says there's nothing left to open.
-- [DECIDED] The name of the player's card is set when it's created, and the player can rename it each time their card absorbs a card: after pressing "Absorb", a dialog offers to rename it or keep the name. (This replaces the earlier rule, where the name was sealed until opening a booster.)
-  - Chosen while implementing, not confirmed: it's asked after every card absorbed (the first creature, each starting spell and each level booster), before the absorb animation. An empty name keeps the old one. Art and flavor text still can't be changed after the card is made.
+- [DECIDED] The name of the player's card is set when it's created, and the player can rename it anytime by clicking its name on the card. That opens the rename screen with the card's name and the name of each face it can transform into (section 4), all at once. There's no rename dialog after absorbing a card. (This replaces the earlier rules: the name sealed until opening a booster, then a rename dialog after every card absorbed.)
+  - Chosen while implementing, not confirmed: an empty name keeps the old one. "Cancel" (or Escape) keeps the names as they were. Art and flavor text still can't be changed after the card is made.
 - [PROPOSED] Each enemy gives XP equal to its mana value.
 - [PROPOSED] Catch-up for whoever falls behind: the lowest-level player opens 4-card boosters instead of 3.
 - [DECIDED] How much XP each level takes: level × 3 (above).
@@ -92,7 +93,7 @@ The players apply these rules. The app doesn't run them; at most it offers count
   - [DECIDED] **Destroy and Remove:** every attachment (Equipment, item or Aura) has two buttons in its details, under "Attachments" (section 10). "Destroy" is temporary: it gives nothing until combat is over, and "Combat over" brings it back. "Remove" deletes it from the Player Card for good. (This replaces the earlier rule: a "Destroyed" button on Equipment only, which lost it for good, and none on Auras.)
     - Chosen while implementing, not confirmed: a destroyed attachment is grey with a "Destroyed" badge, and "Restore" brings it back by hand (for a mistaken tap). "Remove" asks first. A removed card keeps the colors and cost it added (as an Equipment destroyed did before), and it stays among the absorbed cards (`removed` on its entry in `absorbed`), so boosters still don't deal it again; it leaves the "Attachments" panel. A destroyed Aura doesn't count for "each enchantment you control" (Ethereal Armor). Cards with a button of their own (Unattach, Revived, Sacrificed) keep it besides "Destroy".
   - The "Spellbook" panel lists the spell list with each spell's cost and text. "Cast" puts it in the graveyard and "Combat over" brings every spell back.
-  - Spells are cast as printed, so they need no entry in `js/rules/cards.js`.
+  - Spells read as decided in `js/rules/spells.js` (below, "Spells"); a spell without an entry is cast as printed.
   - Ethereal Armor's "each enchantment you control" counts the player's Auras. Blessing of the Nephilim's bonus follows the player's colors.
   - Equipment, Auras and items with no entry in `js/rules/cards.js` stay out of boosters until they're decided.
   - An Equipment or Aura can have a button that takes it off for the rest of the combat (`toggle`); while off it grants nothing, and "Combat over" puts it back.
@@ -101,6 +102,29 @@ The players apply these rules. The app doesn't run them; at most it offers count
 - [DECIDED] **Cartouche of Zeal:** gives its +1/+1 and Haste and starts on, like any Aura. "Target creature can't block this turn" is WIP (its tooltip says so).
 - [DECIDED] **Seal of Fire:** an item. Sacrificing it takes it away for the rest of the combat ("Sacrificed" in its details, under Attachments), and "Combat over" brings it back.
 - [DECIDED] **Bagel and Schmear** and **Desert** were taken out of the pool (`level1.txt` and `data/level1.json`).
+- [DECIDED] `data/level1.json` (the old test pool) was removed. Equipment and Auras now come from `akashicos_artifacts_enchantments.txt` (`data/akashicos_artifacts_enchantments.json`).
+  - Chosen while implementing, not confirmed: the rules of the old pool's cards stay in `js/rules/cards.js`, because cards saved before may have absorbed them (an Equipment or Aura is read from its rules every time the card is drawn). Nobody can get them anymore. Without their pool card, those cards show striped placeholders instead of their images on the board.
+
+Equipment and Auras (`akashicos_artifacts_enchantments.txt`), reviewed on my own with the rules above (Chosen while implementing, not confirmed):
+
+- Every card has an entry in `js/rules/cards.js`, except **Genju of the Realm** (Enchant land: the player isn't a land), which waits out of boosters until it's decided. Unless said below, a card gives its stats and keywords and keeps the rest of its text as printed, with "this creature" for the equipped or enchanted creature.
+- Left out, because the player equips or enchants themselves on absorbing it: Equip costs (also "Equip—Sacrifice a creature", "Equip Wizard"), "Enchant …" lines (also Armor of Thorns' "nonblack"), "attach it to target Dwarf/creature you control", Cloak and Dagger moving to a Rogue, and O-Naginata's "only to a creature with power 3 or greater". Living weapon (Batterskull) and Job select (Black Mage's Rod) go too: the player carries it, not a token.
+- Left out as text about the card itself: Flash and Cycling on Auras, Armor of Thorns' casting rule, and going back to the hand (Batterskull, Crown of Flames, Rancor, Mark of Fury). Mark of Fury's haste only counts when combat starts anyway.
+- **Conditions:** "as long as you control a red or white permanent" (the Runemarks) reads as "as long as you're red or white": absorbing a card adds its colors, so the player has every color of every permanent they control. Edge of the Divinity is hybrid, so absorbing it makes the player white and black, and it gives both bonuses. Bladed Bracers (Human or Angel), Gift of Fangs (Vampire) and Champion's Helm (legendary) look at the player's types; the app works them out.
+- **Types:** Dub makes the player a Knight and Black Mage's Rod a Wizard, while it's on; On Serra's Wings makes them legendary; Arachnoform makes them every creature type (so Gift of Fangs counts them as a Vampire). These don't stay if the attachment is destroyed or removed.
+- **Colossus Hammer:** +10/+10 and the player loses flying, whatever gives it.
+- **Darksteel Axe, Diamond Pick-Axe:** indestructible, so their details have no "Destroy" button.
+- **Sigil of Distinction:** the player picks X when absorbing it (like a creature with {X}: free from a booster), pays it as generic mana, and gets +X/+X. No Equip cost takes counters away.
+- **With Great Power . . .:** +2/+2 for each Aura and Equipment on the player, itself included. Its damage redirection is left out: "you" and the enchanted creature are both the player.
+- **Ancestral Mask:** every other enchantment counts, monsters' and other players' too, so it keeps its text and its bonus goes in the bonus power and toughness, like Archpriest of Iona. **Chainsaw:** its rev counters are kept at the table, and its +X/+0 goes in the bonus power.
+- **Umbra armor** (Boar, Eel, Hyena, Spider and Treefolk Umbra) reads like Carapace: "When you would die, you come back instead, with all your damage healed, and this Aura is destroyed until combat is over." The player taps "Destroy".
+- **Fungal Fortitude** works like Carapace, with "Revived": the player comes back tapped, without it, and it returns when combat is over. **Trollhide**'s regenerate: "{1}{G}: The next time you would die this round, you come back instead, tapped and with all your damage healed."
+- **Call of the Full Moon:** sacrificing it lasts the combat, like Seal of Fire ("Sacrificed").
+- **Genji Glove:** there are no combat phases, so its extra one is one more attack: "Whenever this creature attacks for the first time each turn, untap it. It can attack once more this turn."
+- **Benevolent Blessing:** it enters when combat starts, so the color is chosen again each combat.
+- "When this Aura/Equipment enters" (Chainsaw, The Black Arrow, Ragged Short Spear, the Runes, Feather of Flight) is when combat starts, like a creature entering, and has the same tooltip.
+- **Beamtown Beatstick:** "or battle" is left out; the dungeon has no battles. **Vorpal Sword:** a monster is a player too, so what "loses the game" means is up to the table.
+- Hexproof (Champion's Helm), Shroud (Cloak and Dagger) and Hexproof from monocolored (Dragonfire Blade) are WIP, like Menace (section 6).
 
 - [PROPOSED] When absorbing, the app adds up the stats, colors and types by itself and records the absorbed card on the sheet. The player can correct the result by hand.
 
@@ -126,7 +150,7 @@ General rules:
 - [DECIDED] Keywords aren't explained with Magic's text in parentheses (reminder text), because they work differently in this game. Each one has its own rule in `js/rules/keywords.js` (section 6):
   - The absorb screen explains what each keyword gained is for.
   - On the player's card, the keyword shows its rule in a tooltip: on mouse hover, on keyboard focus, or when tapped on the phone.
-- [DECIDED] Phrases that mean something particular in this game also show their rule in a tooltip, inside the card text and on the absorb screen, just like keywords. They're in `js/rules/terms.js`. So far: "When/Whenever this creature enters", "enters tapped", "at the beginning of your upkeep", "prepared", "you gain N life" / "gained life", "Sacrifice this creature", "your party" / "a full party", "artifacts you control", "transform it", "your life total", "your starting life total", "your end step" / "each end step", "opponent", "player", the WIP words (draw, discard, hand, library, scry, mill, explores, graveyard, commander), and the {T} symbol.
+- [DECIDED] Phrases that mean something particular in this game also show their rule in a tooltip, inside the card text and on the absorb screen, just like keywords. They're in `js/rules/terms.js`. So far: "When/Whenever this creature enters" (also "this Aura" and "this Equipment"), "enters tapped", "at the beginning of your upkeep", "prepared", "you gain N life" / "gained life", "Sacrifice this creature", "your party" / "a full party", "artifacts you control", "transform it", "your life total", "your starting life total", "your end step" / "each end step", "opponent", "player", "until end of round" / "this round", the WIP words (draw, discard, hand, library, scry, mill, explores, graveyard, commander, block), and the {T} symbol.
 - [DECIDED] Keywords that appear inside an ability's text (like "gains flying") don't get a tooltip. Only the ones on the keyword line do.
 - [DECIDED] **Tapping ({T}):** the player always taps to attack, as in Magic. An ability with {T} taps them too, so using it ends their turn.
 - [DECIDED] **"When this creature enters"** on the player's card means when combat starts. If a card exiles the player and returns them to the battlefield, they enter again and the ability triggers again, so it can trigger several times.
@@ -154,8 +178,8 @@ General rules:
 - [DECIDED] **Cards that transform** (double-faced, like Cecil, Dark Knight) transform for real. On absorbing one, the player gets the front face, and the Player Card can be turned over.
   - Turned over, the player loses what the front face gave them and gets what the back face gives, plus a stat bonus: the difference between the two faces. With Cecil: 2/3 against 4/4, so +2/+1, and Deathtouch and Darkness become Lifelink and Protect.
   - [DECIDED] On getting a transformation, the player can give that face another name and another photo, if they want. Without a name or photo of its own, it uses the usual ones.
-  - [DECIDED] That name and photo are set on the rename screen, which opens after every card absorbed (section 4): under the card's own name, one section per other face, with its name and "Take a photo", "Upload a photo" and "Use my usual art". There is no "Edit other face" button under the card. (This replaces the earlier rules: a dialog of its own when absorbing a card that transforms, and "Edit other face" under the card.)
-    - Chosen while implementing, not confirmed: "Keep the names" (or Escape) keeps the names as they were; art picked for a face is kept right away. The rename screen still opens before the animation, and the card is already saved by then, so reloading loses nothing.
+  - [DECIDED] On absorbing a card that transforms, the player can name its other face right then. After that, clicking the card's name opens the rename screen (section 4) with the card's own name and every other face's name, so all of them can be changed at once. There is no "Edit other face" button under the card. (This replaces the earlier rules: a dialog of its own when absorbing a card that transforms, "Edit other face" under the card, and the rename screen after every card absorbed.)
+    - Chosen while implementing, not confirmed: the face's art ("Take a photo", "Upload a photo", "Use my usual art") is set in the same places as its name, on absorbing the card and on the rename screen. "Cancel" (or Escape) keeps the names as they were; art picked for a face is kept right away. The face is named before the absorb animation, and the card is already saved by then, so reloading loses nothing.
   - Chosen while implementing, not confirmed:
     - [DECIDED] Under the card, the button just says "Transform" (not the card's name). Turned over, it says "Turn back".
     - [DECIDED] With more than one card that transforms, each card's button is on its own row and names it: "Transform (Cecil)", "Turn back (Cecil)". The name is the part before the comma, or the whole name if two would read the same.
@@ -237,7 +261,28 @@ Reviewed on my own with the rules above, after the author asked me to go on alon
 
 Still open:
 
-- [DECIDED] Renaming: each time the card absorbs a card, a dialog offers to rename it (section 4).
+- [DECIDED] Renaming: anytime, by clicking the card's name (section 4).
+
+#### Spells
+
+Instants and sorceries are reviewed card by card too. The decisions are in `js/rules/spells.js`: a spell with an entry reads as written there, one without is cast as printed. The spell list shows the decided text, also for spells absorbed before.
+
+- [DECIDED] **Timing:** spells are cast on the player's own turn. Their "until end of turn" and "this turn" become "until end of round" and "this round" (section 3).
+  - Chosen while implementing, not confirmed: the "Round" tooltip says a round goes from your turn until your next one starts, so every player and monster takes a turn in it, whatever the turn order. "Next end step" on a spell becomes "the end of this round" (Berserk, Salt Road Skirmish).
+- [DECIDED] **Casting again from the graveyard:** Flashback, Escape, Harmonize and Retrace let the player cast the spell once more per combat from the graveyard, paying that cost; then it's exiled until combat is over. Their reminder text says so. In the Spellbook such a spell shows "2/2" ready, "1/2" in the graveyard with a button named after its mechanic ("Flashback"), and "0/2" exiled. "Take back" undoes the last step, for a mistaken tap.
+- [DECIDED] **Buyback:** paying it keeps the spell ready instead of putting it in the graveyard (Allay, Recruit the Worthy). The app needs nothing for it: the player just doesn't tap "Cast".
+- [DECIDED] **Dredge** (Darkblast) stays as printed, WIP like the rest of the deck and hand text.
+- [DECIDED] **Exile:** a spell from the player's list that is exiled is gone until combat is over, like the graveyard.
+  - Chosen while implementing, not confirmed: so a spell exiling itself ("Exile Calamity's Wake", "Exile Secret of Bloodbending") loses that line, as text about the card itself.
+- [DECIDED] **Blocking** is WIP: "block" in any card text ("attacking or blocking creature", "can't be blocked") gets a "WIP" tooltip, on creatures too.
+- Chosen while implementing, not confirmed, applying the rules above:
+  - Text about the card itself as a card goes: "This spell can't be countered" (Banefire keeps "the damage can't be prevented"), Cycling (Constricting Tendrils, Coordinated Charge, Spectacular Pileup, Startling Development), Splice (Blessed Breath, Splicer's Skill), Forecast (Govern the Guildless) and Psychic Purge's discard trigger. Madness stays, as on creatures.
+  - Reminder text goes for keywords that work differently in this game: reach (Arbor Armament), double strike (Assault Strobe), first strike (Battlefield Promotion) and prowess (Otterball Antics). Other reminder text stays.
+  - Berserk loses "Cast this spell only before the combat damage step". Otterball Antics' "cast from anywhere other than your hand" is "cast with flashback".
+  - A spell naming itself keeps its name ("Banefire deals X damage"): it's still that spell.
+  - Spells that make tokens are kept for when summoning comes to the game; text about hands, libraries, discarding and poison stays, with its WIP tooltip where there is one.
+  - Damnation, Wrath of God and Spectacular Pileup destroy all creatures, players included, as printed. Earthquake hits each player and each creature without flying, as printed.
+- [PENDING] **Time Stop:** kept as printed for now. Cast on the player's own turn, "End the turn" only ends that turn.
 
 ## 6. Keywords (table rules)
 
@@ -265,6 +310,7 @@ Still open:
   - Chosen while implementing, not confirmed: its cost doesn't add up; if the player already has Madness, they keep the one they had.
 - [PENDING] **Defender:** in Magic it prevents attacking, and since absorbing is permanent, a player with Defender could never attack again. To be defined; meanwhile the tooltip says "WIP".
 - [PENDING] **Menace:** to be defined; meanwhile the tooltip says "WIP".
+- [PENDING] **Hexproof, Shroud, Hexproof from …:** to be defined; meanwhile the tooltip says "WIP". (Chosen while implementing, not confirmed, so the Equipment that grant them can be absorbed.)
 - [PENDING] What happens if two players have Vigilance at once.
 - [PENDING] The rest of the keywords.
 - The rules in this section are in `js/rules/keywords.js`, which is the text the player sees. If a rule changes here, change it there too.
@@ -275,8 +321,13 @@ Still open:
 - [PROPOSED] The dungeon plays by the same rules as the players: each monster is a base creature that absorbed N cards from its own boosters. A boss is a creature that absorbed many.
   - Why: at level 10 a player is around 20/25, and almost no single card goes over 10/10, so a single card stops being a threat.
 - [PROPOSED] Scaling by number of players: each room is built from a budget that depends on the group.
-- [PENDING] How Game knows how many players there are and how strong they are, since it can't see the phones. The simplest way is to type it on the Game screen.
-- [PENDING] Whether monsters' life is tracked on the Game screen or at the table.
+- [DECIDED] A new game asks how many players are in the party, on the Game screen. It's how encounters are balanced.
+- [PENDING] Whether Game also needs to know how strong the players are (their levels), since it can't see the phones.
+- [DECIDED] The dungeon gets harder as it goes. To start, the first encounter has 2 random creatures, plus 1 more for each player after the first (3 players fight 4 creatures).
+- [PENDING] How later rooms get harder than the first (more creatures, monsters that absorbed cards, bosses).
+- [DECIDED] Monsters' power and toughness are tracked on the Game screen, under each creature, like the Player Card's trackers: they can be checked and changed.
+- [DECIDED] The party can only move into the next room once every creature in it has 0 toughness.
+- [DECIDED] A creature gives the player who defeats it XP equal to its mana value. A defeated creature shows it as a reminder under "Defeated"; the player adds the XP on their Player Card.
 - [PENDING] Dungeon structure: number of rooms, kinds of rooms, when a boss appears.
 
 ## 8. Cards and pool
@@ -314,9 +365,10 @@ css/
   card.css        the card component
   home.css        home
   player.css      Player Card (the character sheet), camera and art editor
+  booster.css     the cards of a booster, to pick one
+  game.css        the Game screen: party size, the room and its monsters
 assets/
   bg-landscape.jpg  the character sheet's background
-  booster.css     the cards of a booster, to pick one
 js/
   main.js         hash navigation and home
   shared/
@@ -348,12 +400,16 @@ js/
   rules/          the game's own rules, written by hand (pure data)
     keywords.js   what each keyword does in this game
     cards.js      what the player gets from each card's text
+    spells.js     how each instant and sorcery reads in this game
     terms.js      phrases in card text that mean something particular in this game, with their tooltip
-  game/           doesn't exist yet; the Game part goes here
+  game/
+    encounter.js  a room's monsters: how many for the party, and picking them (pure)
+    model.js      the game as pure data: party, room, monsters, and save migrations
+    view.js       the Game screen
 data/
-  level1.json     test pool: the cards of level1.txt with their data and image links
   akashicos.json  the cards of akashicos.txt, which a new card picks its first card from
   akashicos_spells.json  the spells of akashicos_spells.txt, which a new card spends its other points on
+  akashicos_artifacts_enchantments.json  the Equipment and Auras of akashicos_artifacts_enchantments.txt (the attachment booster)
 scripts/
   build-pool.js   builds a pool JSON from a list and Scryfall's file
   serve.py        local server for development, without caching
@@ -395,7 +451,7 @@ The code is already split following the architecture in section 9.
     - [DECIDED] For a creature with {X} in its cost, X costs points too: X can go up to the points left (Mikaeus with X = 2 costs 3).
     - [DECIDED] The player can stop with "Done" whenever they want, and it ends by itself when no spell they can afford is left. Points left over are lost.
     - Chosen while implementing, not confirmed: the color has to be the creature's, not one a spell added later. A spell with {X} costs its mana value without X (Banefire costs 1), since X is paid when it's cast. Each spell can be picked once. The spell screen opens by itself after each absorption while points are left; closed, it opens again from "Choose a spell" under the card. "Open a booster" is hidden until the points are spent. The absorb screen shows the points before and after.
-  - The booster deals 3 cards from `data/level1.json`. Every card in the pool can come up. The player picks one, confirms it, sees how their card turns out and absorbs it.
+  - A level booster deals 3 cards: spells from `data/akashicos_spells.json` on even levels, creatures from `data/akashicos.json` on odd ones (section 4 and "Boosters" below). The player picks one, confirms it, sees how their card turns out and absorbs it.
   - [DECIDED] When absorbing, the values can be seen loading into the card: the creature flies into the card and each value that changes (power/toughness, colors, cost, types, abilities) updates in turn, with a caption saying what changed. With "reduce motion" turned on in the system, the card changes all at once.
   - [DECIDED] After the first absorption, the Player Card page is the **character sheet**, laid out after the author's mocks (desktop and phone), over the landscape background. (This replaces the earlier layout: the card alone, with "Text on card", "Spells" and "Status" accordions beside it.)
     - [DECIDED] **Wide screens:** three columns. In the middle, the card, upright, under a "Character Sheet" banner. On the left, the "Attachments" panel (purple) over the "Inherited Creatures" panel (green). On the right, the "Spellbook" panel (blue) over the "Status" panel (bronze). The level and XP are on the top left, and a gold button on the top right.
@@ -416,6 +472,7 @@ The code is already split following the architecture in section 9.
   - Chosen while implementing, not confirmed: under the card go what's waiting (choosing spells, "Open your level N booster"), the transform buttons, "Read the card's text" and a discreet "Delete card".
   - [DECIDED] Boosters are earned by leveling up (section 4). The free "Open a booster" button that dealt from `level1.txt` was removed; under the card, "Open your level N booster" shows while one is waiting.
     - [DECIDED] **Attachment booster (placeholder):** under the card, "Open an attachment booster" opens a free booster of 3 cards from every pool in `data/`, keeping only the cards that are neither creatures nor instants or sorceries (Equipment, items and Auras). It's a placeholder, an exception to "boosters only come from leveling up".
+      - [DECIDED] Its cards are the Equipment and Auras of `akashicos_artifacts_enchantments.txt` (`data/akashicos_artifacts_enchantments.json`). (This replaces the old test pool, `data/level1.json`.)
       - Chosen while implementing, not confirmed: it leaves out what the player already absorbed, and the Equipment, items and Auras with no entry in `js/rules/cards.js`, like every booster. It's hidden while a new card is spending its starting points. It isn't saved: closing it deals new cards next time. Absorbing from it clears a level booster left open, which then deals new cards (the level booster itself still waits). The pools in `data/` are listed in `DATA_POOL_URLS` (`js/player/view.js`), since the browser can't list a folder.
   - [PENDING] Whether flavor text and art can be edited afterwards, since the character sheet doesn't have those controls.
   - An open booster stays saved until a card is absorbed. Closing it or reloading the page shows the same cards.
@@ -440,12 +497,21 @@ The code is already split following the architecture in section 9.
     - Version 11 adds the starting points. A card that absorbed nothing yet gets its 5 points; one that already absorbed something was made before them and gets none.
     - Version 12 adds the level, XP and the boosters waiting. Every card starts at level 1 with 0 XP. A free booster left open by an older version is dropped, since boosters now come from leveling up.
     - Version 13 lets any attachment be destroyed until combat is over (`destroyed` on Equipment and Auras) and removed for good (`removed` on its entry in `absorbed`). Nothing is converted: an Equipment destroyed by an older version was already off the player.
-- **Game:** empty screen marked "Not built yet".
+- **Game:** a new game asks how many players are in the party, then shows the room: its number, the party, how many rooms were played and its monsters, as whole card images from Scryfall.
+  - [DECIDED] The first encounter has 2 random creatures plus 1 per player after the first (`creatureCount` in `js/game/encounter.js`).
+  - [DECIDED] Under each creature, its current power and toughness with − and +. "Next room" only works once every creature is at 0 toughness.
+    - Chosen while implementing, not confirmed: they start at the printed values; a value that depends on the card's text ("*") starts at 0, so the table sets it (a */* creature starts defeated until it does). Toughness stops at 0 and power can go below 0 (down to -99; both up to 99). A creature at 0 toughness is greyed out with a "Defeated" badge and "+N XP to the killer" under it (`xpReward` in `js/game/model.js`; an {X} counts as 0, so Mikaeus, {X}{W}, gives 1), and its trackers still work, to undo a slip. A line under the creatures says how many are still standing.
+  - Chosen while implementing, not confirmed: the party is 1 to 8 players, picked with − and + buttons. The monsters are the creatures of `data/akashicos.json` (the first-card pool), with no repeats in a room. "Next room" counts up and deals new monsters with the same formula as the first room, a placeholder until the scaling is decided. If a monster's image doesn't load, its name, type and printed power/toughness show instead.
+  - [DECIDED] An "Instructions" button, with a book icon on its left, on the right of the "Back to start" line opens a dialog that explains how to play. For now it only says "Coming soon".
+    - Chosen while implementing, not confirmed: only on the Game screen. The dialog is titled "How to play", closes with "Close" or Escape, and takes the whole screen on phones like the other dialogs.
+  - [DECIDED] The current run is saved so the players can continue it later. Only one run is kept per browser. If a run is saved when the Game screen opens, it asks first: continue it, or start a new game.
+    - Chosen while implementing, not confirmed: it asks every time the Game screen opens (from home, or reloading the page on it). The question shows the room, the party and how many creatures are still standing. "New game" (there, or under the room) opens the party size with "Back to your run" and a note that starting replaces the run; the old run is only replaced once the new game starts, so there's no other confirmation. Like the Player Card, saving asks the browser to keep the data (`navigator.storage.persist()`).
+  - The game is saved in `localStorage` under `mtdg.game` (format version 2: `players`, `room`, and `monsters`, each `{ id, power, toughness }`), so reloading keeps the room and the values. A save from a newer version is left untouched. Version 1 kept only the monsters' ids: they get their printed values once the pool loads. A monster no longer in the pool is dropped.
 - **First card:** see Player Card above.
-- **Boosters:** a level booster deals 3 different random cards from `data/akashicos_spells.json` (even levels) or `data/akashicos.json` (odd levels); `data/level1.json` is no longer used by the Player Card. It shows their images from Scryfall and lets the player pick one and confirm it with "Confirm". Each card's name shows on mouse hover, even if the image hasn't loaded. (The `BoosterTest.html` proof of concept, which dealt from the whole pool, was removed.)
-  - `level1.txt` is the test card list (99 cards). The pool is rebuilt with `node scripts/build-pool.js level1.txt oracle-cards-YYYYMMDD.jsonl data/level1.json`.
-  - `akashicos.txt` is the list of first cards (111). Its pool is rebuilt the same way: `node scripts/build-pool.js akashicos.txt oracle-cards-YYYYMMDD.jsonl data/akashicos.json`.
-  - `akashicos_spells.txt` is the list of starting spells (60, all instants and sorceries costing 1 or 2): `node scripts/build-pool.js akashicos_spells.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_spells.json`.
+- **Boosters:** a level booster deals 3 different random cards from `data/akashicos_spells.json` (even levels) or `data/akashicos.json` (odd levels); the attachment booster deals from `data/akashicos_artifacts_enchantments.json`. It shows their images from Scryfall and lets the player pick one and confirm it with "Confirm". Each card's name shows on mouse hover, even if the image hasn't loaded. (The `BoosterTest.html` proof of concept, which dealt from the whole pool, was removed.)
+  - `akashicos.txt` is the list of first cards (111). Its pool is rebuilt with `node scripts/build-pool.js akashicos.txt oracle-cards-YYYYMMDD.jsonl data/akashicos.json`.
+  - `akashicos_spells.txt` is the list of starting spells (150 instants and sorceries, with mana values from 1 to 9): `node scripts/build-pool.js akashicos_spells.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_spells.json`.
+  - `akashicos_artifacts_enchantments.txt` is the list of Equipment and Auras (101, all of them Equipment or Auras): `node scripts/build-pool.js akashicos_artifacts_enchantments.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_artifacts_enchantments.json`. The old test list, `level1.txt`, and its pool are gone.
   - A marker after the collector number ("*F*", "*E*") is ignored. Printings sold under another name are looked up by their real name (`OTHER_NAMES` in `scripts/build-pool.js`): Benny, Platinum Thief is Tinybones, Trinket Thief, and Renfield, Delusional Minion is Eruth, Tormented Prophet.
   - Cards are looked up by name. Scryfall's file has a single printing per card, so the image may be from a different edition than the one in the list.
   - Images are requested from `cards.scryfall.io` with a plain `<img>` tag. No key is needed and no API calls, and Scryfall allows use from other sites.
@@ -454,7 +520,7 @@ The code is already split following the architecture in section 9.
 
 1. Character sheet: manual counters (damage, mana), export/import.
 2. The rules still WIP or pending: Deathtouch, Defender, Menace, "can't block", the formation, "until end of turn".
-3. **Game** view: current room, monsters and room counter.
+3. **Game** view: how rooms get harder after the first, and the other [PENDING] items in section 7.
 
 ## 12. Discarded ideas
 

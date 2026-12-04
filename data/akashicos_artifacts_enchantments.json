@@ -1,0 +1,2400 @@
+{
+ "source": "Scryfall Oracle Cards",
+ "cards": [
+  {
+   "id": "e882c9f9-bf30-46b6-bedc-379d2c80e5cb",
+   "name": "+2 Mace",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+2.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Jarel Threat",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/8/e882c9f9-bf30-46b6-bedc-379d2c80e5cb.jpg?1783926539",
+    "normal": "https://cards.scryfall.io/normal/front/e/8/e882c9f9-bf30-46b6-bedc-379d2c80e5cb.jpg?1783926539",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/8/e882c9f9-bf30-46b6-bedc-379d2c80e5cb.jpg?1783926539"
+   },
+   "faces": []
+  },
+  {
+   "id": "fe356261-3126-41f1-ae71-b69ca5641f84",
+   "name": "Abzan Runemark",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2.\nEnchanted creature has vigilance as long as you control a black or green permanent.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "James Ryman",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/e/fe356261-3126-41f1-ae71-b69ca5641f84.jpg?1783938716",
+    "normal": "https://cards.scryfall.io/normal/front/f/e/fe356261-3126-41f1-ae71-b69ca5641f84.jpg?1783938716",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/e/fe356261-3126-41f1-ae71-b69ca5641f84.jpg?1783938716"
+   },
+   "faces": []
+  },
+  {
+   "id": "c5a4c2ab-c5bc-4e07-8671-a688ebd5471c",
+   "name": "Accorder's Shield",
+   "layout": "normal",
+   "manaCost": "{0}",
+   "manaValue": 0,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +0/+3 and has vigilance. (Attacking doesn't cause it to tap.)\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Alan Pollack",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/5/c5a4c2ab-c5bc-4e07-8671-a688ebd5471c.jpg?1783939898",
+    "normal": "https://cards.scryfall.io/normal/front/c/5/c5a4c2ab-c5bc-4e07-8671-a688ebd5471c.jpg?1783939898",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/5/c5a4c2ab-c5bc-4e07-8671-a688ebd5471c.jpg?1783939898"
+   },
+   "faces": []
+  },
+  {
+   "id": "f110698e-a343-4eff-ba23-ed7ac5a3f87b",
+   "name": "Akki War Paint",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant artifact or creature\nAs long as enchanted permanent is a creature, it gets +2/+1.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Jeremy Wilson",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/1/f110698e-a343-4eff-ba23-ed7ac5a3f87b.jpg?1783923871",
+    "normal": "https://cards.scryfall.io/normal/front/f/1/f110698e-a343-4eff-ba23-ed7ac5a3f87b.jpg?1783923871",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/1/f110698e-a343-4eff-ba23-ed7ac5a3f87b.jpg?1783923871"
+   },
+   "faces": []
+  },
+  {
+   "id": "c7a19fc5-20f3-48d2-8c12-e012d3b302e7",
+   "name": "Ancestral Mask",
+   "layout": "normal",
+   "manaCost": "{2}{G}",
+   "manaValue": 3,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2 for each other enchantment on the battlefield.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Magali Villeneuve",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/7/c7a19fc5-20f3-48d2-8c12-e012d3b302e7.jpg?1783937570",
+    "normal": "https://cards.scryfall.io/normal/front/c/7/c7a19fc5-20f3-48d2-8c12-e012d3b302e7.jpg?1783937570",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/7/c7a19fc5-20f3-48d2-8c12-e012d3b302e7.jpg?1783937570"
+   },
+   "faces": []
+  },
+  {
+   "id": "acbe560b-f7b5-4614-91f1-b669a39abc16",
+   "name": "Arachnoform",
+   "layout": "normal",
+   "manaCost": "{1}{G}",
+   "manaValue": 2,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2, has reach, and is every creature type.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Ilse Gort",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/c/acbe560b-f7b5-4614-91f1-b669a39abc16.jpg?1783928219",
+    "normal": "https://cards.scryfall.io/normal/front/a/c/acbe560b-f7b5-4614-91f1-b669a39abc16.jpg?1783928219",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/c/acbe560b-f7b5-4614-91f1-b669a39abc16.jpg?1783928219"
+   },
+   "faces": []
+  },
+  {
+   "id": "fa232c65-dbb4-4414-bd95-b3bbd321c653",
+   "name": "Armadillo Cloak",
+   "layout": "normal",
+   "manaCost": "{1}{G}{W}",
+   "manaValue": 3,
+   "colors": [
+    "G",
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2 and has trample.\nWhenever enchanted creature deals damage, you gain that much life.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Wayne Reynolds",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/a/fa232c65-dbb4-4414-bd95-b3bbd321c653.jpg?1783937556",
+    "normal": "https://cards.scryfall.io/normal/front/f/a/fa232c65-dbb4-4414-bd95-b3bbd321c653.jpg?1783937556",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/a/fa232c65-dbb4-4414-bd95-b3bbd321c653.jpg?1783937556"
+   },
+   "faces": []
+  },
+  {
+   "id": "4b2a5df9-cec9-4f93-b0e3-d6181eb893b1",
+   "name": "Armor of Faith",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +1/+1.\n{W}: Enchanted creature gets +0/+1 until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Anson Maddocks",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/b/4b2a5df9-cec9-4f93-b0e3-d6181eb893b1.jpg?1783942644",
+    "normal": "https://cards.scryfall.io/normal/front/4/b/4b2a5df9-cec9-4f93-b0e3-d6181eb893b1.jpg?1783942644",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/b/4b2a5df9-cec9-4f93-b0e3-d6181eb893b1.jpg?1783942644"
+   },
+   "faces": []
+  },
+  {
+   "id": "c32d3e47-8c7c-4bfd-8b3a-b0751d68dc42",
+   "name": "Armor of Thorns",
+   "layout": "normal",
+   "manaCost": "{1}{G}",
+   "manaValue": 2,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "You may cast this spell as though it had flash. If you cast it any time a sorcery couldn't have been cast, the controller of the permanent it becomes sacrifices it at the beginning of the next cleanup step.\nEnchant nonblack creature\nEnchanted creature gets +2/+2.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Alan Rabinowitz",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/3/c32d3e47-8c7c-4bfd-8b3a-b0751d68dc42.jpg?1783939263",
+    "normal": "https://cards.scryfall.io/normal/front/c/3/c32d3e47-8c7c-4bfd-8b3a-b0751d68dc42.jpg?1783939263",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/3/c32d3e47-8c7c-4bfd-8b3a-b0751d68dc42.jpg?1783939263"
+   },
+   "faces": []
+  },
+  {
+   "id": "03b80b2f-8d07-4ad3-9b20-4ba0fe9f37a2",
+   "name": "Barbed Battlegear",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +4/-1.\nEquip {2}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Steve Argyle",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/3/03b80b2f-8d07-4ad3-9b20-4ba0fe9f37a2.jpg?1783941713",
+    "normal": "https://cards.scryfall.io/normal/front/0/3/03b80b2f-8d07-4ad3-9b20-4ba0fe9f37a2.jpg?1783941713",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/3/03b80b2f-8d07-4ad3-9b20-4ba0fe9f37a2.jpg?1783941713"
+   },
+   "faces": []
+  },
+  {
+   "id": "b7f16fdf-a3f5-462d-a64a-789d893b6ef5",
+   "name": "Batterskull",
+   "layout": "normal",
+   "manaCost": "{5}",
+   "manaValue": 5,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +4/+4 and has vigilance and lifelink.\n{3}: Return this Equipment to its owner's hand.\nEquip {5}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip",
+    "Living weapon"
+   ],
+   "artist": "Mark Zug",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/b/7/b7f16fdf-a3f5-462d-a64a-789d893b6ef5.jpg?1783930118",
+    "normal": "https://cards.scryfall.io/normal/front/b/7/b7f16fdf-a3f5-462d-a64a-789d893b6ef5.jpg?1783930118",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/7/b7f16fdf-a3f5-462d-a64a-789d893b6ef5.jpg?1783930118"
+   },
+   "faces": []
+  },
+  {
+   "id": "2443cb94-b27e-4a96-93cb-ac7880149bcc",
+   "name": "Beamtown Beatstick",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+0 and has menace. (It can't be blocked except by two or more creatures.)\nWhenever equipped creature deals combat damage to a player or battle, create a Treasure token.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Treasure",
+    "Equip"
+   ],
+   "artist": "Konstantin Porubov",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/4/2443cb94-b27e-4a96-93cb-ac7880149bcc.jpg?1783916998",
+    "normal": "https://cards.scryfall.io/normal/front/2/4/2443cb94-b27e-4a96-93cb-ac7880149bcc.jpg?1783916998",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/4/2443cb94-b27e-4a96-93cb-ac7880149bcc.jpg?1783916998"
+   },
+   "faces": []
+  },
+  {
+   "id": "0d5c2401-da2c-46f9-b850-f37edcbb85cd",
+   "name": "Benevolent Blessing",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Flash\nEnchant creature\nAs this Aura enters, choose a color.\nEnchanted creature has protection from the chosen color. This effect doesn't remove Auras and Equipment you control that are already attached to it.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant",
+    "Flash"
+   ],
+   "artist": "Ekaterina Burmak",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/d/0d5c2401-da2c-46f9-b850-f37edcbb85cd.jpg?1783928890",
+    "normal": "https://cards.scryfall.io/normal/front/0/d/0d5c2401-da2c-46f9-b850-f37edcbb85cd.jpg?1783928890",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/d/0d5c2401-da2c-46f9-b850-f37edcbb85cd.jpg?1783928890"
+   },
+   "faces": []
+  },
+  {
+   "id": "35e8f140-055f-4fc7-a765-fb030d828214",
+   "name": "Black Mage's Rod",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\nEquipped creature gets +1/+0, has \"Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent,\" and is a Wizard in addition to its other types.\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Job select",
+    "Equip"
+   ],
+   "artist": "Nino Is",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/5/35e8f140-055f-4fc7-a765-fb030d828214.jpg?1783906622",
+    "normal": "https://cards.scryfall.io/normal/front/3/5/35e8f140-055f-4fc7-a765-fb030d828214.jpg?1783906622",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/5/35e8f140-055f-4fc7-a765-fb030d828214.jpg?1783906622"
+   },
+   "faces": []
+  },
+  {
+   "id": "34e7bebf-1844-476c-a947-978393908fa2",
+   "name": "Blade of the Bloodchief",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Whenever a creature dies, put a +1/+1 counter on equipped creature. If equipped creature is a Vampire, put two +1/+1 counters on it instead.\nEquip {1}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Jung Park",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/4/34e7bebf-1844-476c-a947-978393908fa2.jpg?1783913842",
+    "normal": "https://cards.scryfall.io/normal/front/3/4/34e7bebf-1844-476c-a947-978393908fa2.jpg?1783913842",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/4/34e7bebf-1844-476c-a947-978393908fa2.jpg?1783913842"
+   },
+   "faces": []
+  },
+  {
+   "id": "897a5116-043c-46aa-880e-be8dcb1618bc",
+   "name": "Bladed Bracers",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+1.\nAs long as equipped creature is a Human or an Angel, it has vigilance.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Ryan Yee",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/9/897a5116-043c-46aa-880e-be8dcb1618bc.jpg?1783940655",
+    "normal": "https://cards.scryfall.io/normal/front/8/9/897a5116-043c-46aa-880e-be8dcb1618bc.jpg?1783940655",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/9/897a5116-043c-46aa-880e-be8dcb1618bc.jpg?1783940655"
+   },
+   "faces": []
+  },
+  {
+   "id": "ea2d3a1c-287e-4b85-8f3d-25fdcf79f47b",
+   "name": "Blazing Torch",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature can't be blocked by Vampires or Zombies.\nEquipped creature has \"{T}, Sacrifice Blazing Torch: Blazing Torch deals 2 damage to any target.\"\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Scott Chou",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/a/ea2d3a1c-287e-4b85-8f3d-25fdcf79f47b.jpg?1783908068",
+    "normal": "https://cards.scryfall.io/normal/front/e/a/ea2d3a1c-287e-4b85-8f3d-25fdcf79f47b.jpg?1783908068",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/a/ea2d3a1c-287e-4b85-8f3d-25fdcf79f47b.jpg?1783908068"
+   },
+   "faces": []
+  },
+  {
+   "id": "689b4ba1-5bb5-458d-8900-19a330e0093c",
+   "name": "Blessing of the Nephilim",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +1/+1 for each of its colors.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Greg Hildebrandt",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/8/689b4ba1-5bb5-458d-8900-19a330e0093c.jpg?1783943449",
+    "normal": "https://cards.scryfall.io/normal/front/6/8/689b4ba1-5bb5-458d-8900-19a330e0093c.jpg?1783943449",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/8/689b4ba1-5bb5-458d-8900-19a330e0093c.jpg?1783943449"
+   },
+   "faces": []
+  },
+  {
+   "id": "4a8ce72b-605c-4a05-93d2-64fa65308d96",
+   "name": "Boar Umbra",
+   "layout": "normal",
+   "manaCost": "{2}{G}",
+   "manaValue": 3,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +3/+3.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Umbra armor",
+    "Enchant"
+   ],
+   "artist": "Christopher Moeller",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/a/4a8ce72b-605c-4a05-93d2-64fa65308d96.jpg?1783933795",
+    "normal": "https://cards.scryfall.io/normal/front/4/a/4a8ce72b-605c-4a05-93d2-64fa65308d96.jpg?1783933795",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/a/4a8ce72b-605c-4a05-93d2-64fa65308d96.jpg?1783933795"
+   },
+   "faces": []
+  },
+  {
+   "id": "dc3d19ff-b618-4b07-99a8-ea6e7ee72459",
+   "name": "Bone Saw",
+   "layout": "normal",
+   "manaCost": "{0}",
+   "manaValue": 0,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+0.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Kev Walker",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/c/dc3d19ff-b618-4b07-99a8-ea6e7ee72459.jpg?1783937894",
+    "normal": "https://cards.scryfall.io/normal/front/d/c/dc3d19ff-b618-4b07-99a8-ea6e7ee72459.jpg?1783937894",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/c/dc3d19ff-b618-4b07-99a8-ea6e7ee72459.jpg?1783937894"
+   },
+   "faces": []
+  },
+  {
+   "id": "690972a8-72df-4050-a353-16e45589167c",
+   "name": "Bonesplitter",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+0.\nEquip {1}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Darrell Riche",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/9/690972a8-72df-4050-a353-16e45589167c.jpg?1783928693",
+    "normal": "https://cards.scryfall.io/normal/front/6/9/690972a8-72df-4050-a353-16e45589167c.jpg?1783928693",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/9/690972a8-72df-4050-a353-16e45589167c.jpg?1783928693"
+   },
+   "faces": []
+  },
+  {
+   "id": "db6d9913-3d4f-4f47-ba3a-6586a50ddbd7",
+   "name": "Boots of Speed",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+0 and has haste.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Chris Rallis",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/b/db6d9913-3d4f-4f47-ba3a-6586a50ddbd7.jpg?1783926483",
+    "normal": "https://cards.scryfall.io/normal/front/d/b/db6d9913-3d4f-4f47-ba3a-6586a50ddbd7.jpg?1783926483",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/b/db6d9913-3d4f-4f47-ba3a-6586a50ddbd7.jpg?1783926483"
+   },
+   "faces": []
+  },
+  {
+   "id": "da0a017e-eb8e-4f92-91f7-7d980461e284",
+   "name": "Brawler's Plate",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Jung Park",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/a/da0a017e-eb8e-4f92-91f7-7d980461e284.jpg?1783938312",
+    "normal": "https://cards.scryfall.io/normal/front/d/a/da0a017e-eb8e-4f92-91f7-7d980461e284.jpg?1783938312",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/a/da0a017e-eb8e-4f92-91f7-7d980461e284.jpg?1783938312"
+   },
+   "faces": []
+  },
+  {
+   "id": "369d837a-a19b-457c-8146-cc1766a63ec1",
+   "name": "Call of the Full Moon",
+   "layout": "normal",
+   "manaCost": "{1}{R}",
+   "manaValue": 2,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +3/+2 and has trample. (It can deal excess combat damage to the player or planeswalker it's attacking.)\nAt the beginning of each upkeep, if a player cast two or more spells last turn, sacrifice this Aura.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Nils Hamm",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/6/369d837a-a19b-457c-8146-cc1766a63ec1.jpg?1783938333",
+    "normal": "https://cards.scryfall.io/normal/front/3/6/369d837a-a19b-457c-8146-cc1766a63ec1.jpg?1783938333",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/6/369d837a-a19b-457c-8146-cc1766a63ec1.jpg?1783938333"
+   },
+   "faces": []
+  },
+  {
+   "id": "271c08b3-bb57-4626-8e2f-e09826018080",
+   "name": "Carapace",
+   "layout": "normal",
+   "manaCost": "{G}",
+   "manaValue": 1,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +0/+2.\nSacrifice this Aura: Regenerate enchanted creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Regenerate",
+    "Enchant"
+   ],
+   "artist": "Anson Maddocks",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/7/271c08b3-bb57-4626-8e2f-e09826018080.jpg?1783942607",
+    "normal": "https://cards.scryfall.io/normal/front/2/7/271c08b3-bb57-4626-8e2f-e09826018080.jpg?1783942607",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/7/271c08b3-bb57-4626-8e2f-e09826018080.jpg?1783942607"
+   },
+   "faces": []
+  },
+  {
+   "id": "54e0c2cd-fa5f-427d-8e15-6066f002a8e3",
+   "name": "Chainsaw",
+   "layout": "normal",
+   "manaCost": "{1}{R}",
+   "manaValue": 2,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "When this Equipment enters, it deals 3 damage to up to one target creature.\nWhenever one or more creatures die, put a rev counter on this Equipment.\nEquipped creature gets +X/+0, where X is the number of rev counters on this Equipment.\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "J.P. Targete",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/4/54e0c2cd-fa5f-427d-8e15-6066f002a8e3.jpg?1783909471",
+    "normal": "https://cards.scryfall.io/normal/front/5/4/54e0c2cd-fa5f-427d-8e15-6066f002a8e3.jpg?1783909471",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/4/54e0c2cd-fa5f-427d-8e15-6066f002a8e3.jpg?1783909471"
+   },
+   "faces": []
+  },
+  {
+   "id": "c6548a30-577a-47e7-aa6e-8f6db1f7b78e",
+   "name": "Champion's Helm",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+2.\nAs long as equipped creature is legendary, it has hexproof. (It can't be the target of spells or abilities your opponents control.)\nEquip {1}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Alan Pollack",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/6/c6548a30-577a-47e7-aa6e-8f6db1f7b78e.jpg?1783915603",
+    "normal": "https://cards.scryfall.io/normal/front/c/6/c6548a30-577a-47e7-aa6e-8f6db1f7b78e.jpg?1783915603",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/6/c6548a30-577a-47e7-aa6e-8f6db1f7b78e.jpg?1783915603"
+   },
+   "faces": []
+  },
+  {
+   "id": "15e54603-af67-497f-afe0-88cfa4d00095",
+   "name": "Chitinous Cloak",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+2 and has menace. (It can't be blocked except by two or more creatures.)\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Chris Rahn",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/1/5/15e54603-af67-497f-afe0-88cfa4d00095.jpg?1783937895",
+    "normal": "https://cards.scryfall.io/normal/front/1/5/15e54603-af67-497f-afe0-88cfa4d00095.jpg?1783937895",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/5/15e54603-af67-497f-afe0-88cfa4d00095.jpg?1783937895"
+   },
+   "faces": []
+  },
+  {
+   "id": "38bb3e3c-1a7d-4bc4-b69d-6a8e9f1b3fe7",
+   "name": "Cloak and Dagger",
+   "layout": "normal",
+   "manaCost": "{2}",
+   "manaValue": 2,
+   "colors": [],
+   "typeLine": "Kindred Artifact — Rogue Equipment",
+   "text": "Equipped creature gets +2/+0 and has shroud. (It can't be the target of spells or abilities.)\nWhenever a Rogue creature enters, you may attach this Equipment to it.\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Daren Bader",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/8/38bb3e3c-1a7d-4bc4-b69d-6a8e9f1b3fe7.jpg?1783942775",
+    "normal": "https://cards.scryfall.io/normal/front/3/8/38bb3e3c-1a7d-4bc4-b69d-6a8e9f1b3fe7.jpg?1783942775",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/8/38bb3e3c-1a7d-4bc4-b69d-6a8e9f1b3fe7.jpg?1783942775"
+   },
+   "faces": []
+  },
+  {
+   "id": "897a134e-7e61-4fe1-bbae-23ef1fe5c0cf",
+   "name": "Colossus Hammer",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +10/+10 and loses flying.\nEquip {8} ({8}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Dmitry Burmak",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/9/897a134e-7e61-4fe1-bbae-23ef1fe5c0cf.jpg?1783926175",
+    "normal": "https://cards.scryfall.io/normal/front/8/9/897a134e-7e61-4fe1-bbae-23ef1fe5c0cf.jpg?1783926175",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/9/897a134e-7e61-4fe1-bbae-23ef1fe5c0cf.jpg?1783926175"
+   },
+   "faces": []
+  },
+  {
+   "id": "5a46239c-3de7-48ca-8f5c-b51f307fd0e5",
+   "name": "Crown of Flames",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\n{R}: Enchanted creature gets +1/+0 until end of turn.\n{R}: Return this Aura to its owner's hand.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Christopher Moeller",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/a/5a46239c-3de7-48ca-8f5c-b51f307fd0e5.jpg?1783945685",
+    "normal": "https://cards.scryfall.io/normal/front/5/a/5a46239c-3de7-48ca-8f5c-b51f307fd0e5.jpg?1783945685",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/a/5a46239c-3de7-48ca-8f5c-b51f307fd0e5.jpg?1783945685"
+   },
+   "faces": []
+  },
+  {
+   "id": "c5a0be10-c20f-4ac0-89a5-1770ecf48aad",
+   "name": "Curiosity",
+   "layout": "normal",
+   "manaCost": "{U}",
+   "manaValue": 1,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nWhenever enchanted creature deals damage to an opponent, you may draw a card.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Igor Kieryluk",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/5/c5a0be10-c20f-4ac0-89a5-1770ecf48aad.jpg?1783930457",
+    "normal": "https://cards.scryfall.io/normal/front/c/5/c5a0be10-c20f-4ac0-89a5-1770ecf48aad.jpg?1783930457",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/5/c5a0be10-c20f-4ac0-89a5-1770ecf48aad.jpg?1783930457"
+   },
+   "faces": []
+  },
+  {
+   "id": "4d6bfe57-872d-4f69-bff5-a3f2584d6e0a",
+   "name": "Darksteel Axe",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Indestructible (Effects that say \"destroy\" don't destroy this Equipment.)\nEquipped creature gets +2/+0.\nEquip {2}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Indestructible",
+    "Equip"
+   ],
+   "artist": "Daniel Ljunggren",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/d/4d6bfe57-872d-4f69-bff5-a3f2584d6e0a.jpg?1783930114",
+    "normal": "https://cards.scryfall.io/normal/front/4/d/4d6bfe57-872d-4f69-bff5-a3f2584d6e0a.jpg?1783930114",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/d/4d6bfe57-872d-4f69-bff5-a3f2584d6e0a.jpg?1783930114"
+   },
+   "faces": []
+  },
+  {
+   "id": "0c7ba382-18c4-4833-b3d2-bd469ae2ad77",
+   "name": "Deconstruction Hammer",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+1 and has \"{3}, {T}, Sacrifice Deconstruction Hammer: Destroy target artifact or enchantment.\"\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Dibujante Nocturno",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/c/0c7ba382-18c4-4833-b3d2-bd469ae2ad77.jpg?1783913815",
+    "normal": "https://cards.scryfall.io/normal/front/0/c/0c7ba382-18c4-4833-b3d2-bd469ae2ad77.jpg?1783913815",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/c/0c7ba382-18c4-4833-b3d2-bd469ae2ad77.jpg?1783913815"
+   },
+   "faces": []
+  },
+  {
+   "id": "3fcb057e-0a6f-4ed0-bdb6-1c1b93f5ad9c",
+   "name": "Demonmail Hauberk",
+   "layout": "normal",
+   "manaCost": "{4}",
+   "manaValue": 4,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +4/+2.\nEquip—Sacrifice a creature.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Jason Felix",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/f/3fcb057e-0a6f-4ed0-bdb6-1c1b93f5ad9c.jpg?1783908064",
+    "normal": "https://cards.scryfall.io/normal/front/3/f/3fcb057e-0a6f-4ed0-bdb6-1c1b93f5ad9c.jpg?1783908064",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/f/3fcb057e-0a6f-4ed0-bdb6-1c1b93f5ad9c.jpg?1783908064"
+   },
+   "faces": []
+  },
+  {
+   "id": "4ae30fa7-3d1d-417f-80d7-a668236cb2c1",
+   "name": "Diamond Pick-Axe",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Indestructible (Effects that say \"destroy\" don't destroy this Equipment.)\nEquipped creature gets +1/+1 and has \"Whenever this creature attacks, create a Treasure token.\" (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEquip {2}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Indestructible",
+    "Treasure",
+    "Equip"
+   ],
+   "artist": "Dibujante Nocturno",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/a/4ae30fa7-3d1d-417f-80d7-a668236cb2c1.jpg?1783913764",
+    "normal": "https://cards.scryfall.io/normal/front/4/a/4ae30fa7-3d1d-417f-80d7-a668236cb2c1.jpg?1783913764",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/a/4ae30fa7-3d1d-417f-80d7-a668236cb2c1.jpg?1783913764"
+   },
+   "faces": []
+  },
+  {
+   "id": "031afea3-fbfb-4663-a8cc-9b7eb7b16020",
+   "name": "Dragonfire Blade",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+2 and has hexproof from monocolored.\nEquip {4}. This ability costs {1} less to activate for each color of the creature it targets.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Clint Lockwood",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/3/031afea3-fbfb-4663-a8cc-9b7eb7b16020.jpg?1783907290",
+    "normal": "https://cards.scryfall.io/normal/front/0/3/031afea3-fbfb-4663-a8cc-9b7eb7b16020.jpg?1783907290",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/3/031afea3-fbfb-4663-a8cc-9b7eb7b16020.jpg?1783907290"
+   },
+   "faces": []
+  },
+  {
+   "id": "c3de35fd-425d-46b8-bc7d-c2f05d86858d",
+   "name": "Dub",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2, has first strike, and is a Knight in addition to its other types. (It deals combat damage before creatures without first strike.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Bastien L. Deharme",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/3/c3de35fd-425d-46b8-bc7d-c2f05d86858d.jpg?1783930742",
+    "normal": "https://cards.scryfall.io/normal/front/c/3/c3de35fd-425d-46b8-bc7d-c2f05d86858d.jpg?1783930742",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/3/c3de35fd-425d-46b8-bc7d-c2f05d86858d.jpg?1783930742"
+   },
+   "faces": []
+  },
+  {
+   "id": "92c6f09d-b525-4e8c-a87c-a74df9dc3b1e",
+   "name": "Dwarven Mattock",
+   "layout": "normal",
+   "manaCost": "{2}",
+   "manaValue": 2,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "When this Equipment enters, attach it to target Dwarf you control.\nEquipped creature gets +2/+2 and has ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Nino Is",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/2/92c6f09d-b525-4e8c-a87c-a74df9dc3b1e.jpg?1785412768",
+    "normal": "https://cards.scryfall.io/normal/front/9/2/92c6f09d-b525-4e8c-a87c-a74df9dc3b1e.jpg?1785412768",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/2/92c6f09d-b525-4e8c-a87c-a74df9dc3b1e.jpg?1785412768"
+   },
+   "faces": []
+  },
+  {
+   "id": "ffd079d8-b191-4f54-bb04-427b3736f745",
+   "name": "Edge of the Divinity",
+   "layout": "normal",
+   "manaCost": "{W/B}",
+   "manaValue": 1,
+   "colors": [
+    "B",
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nAs long as enchanted creature is white, it gets +1/+2.\nAs long as enchanted creature is black, it gets +2/+1.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Dan Murayama Scott",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/f/ffd079d8-b191-4f54-bb04-427b3736f745.jpg?1783942676",
+    "normal": "https://cards.scryfall.io/normal/front/f/f/ffd079d8-b191-4f54-bb04-427b3736f745.jpg?1783942676",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/f/ffd079d8-b191-4f54-bb04-427b3736f745.jpg?1783942676"
+   },
+   "faces": []
+  },
+  {
+   "id": "b4ab47ce-a6dd-4839-ab41-053c5c5de768",
+   "name": "Eel Umbra",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Flash (You may cast this spell any time you could cast an instant.)\nEnchant creature\nEnchanted creature gets +1/+1.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Umbra armor",
+    "Enchant",
+    "Flash"
+   ],
+   "artist": "Howard Lyon",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/b/4/b4ab47ce-a6dd-4839-ab41-053c5c5de768.jpg?1783921918",
+    "normal": "https://cards.scryfall.io/normal/front/b/4/b4ab47ce-a6dd-4839-ab41-053c5c5de768.jpg?1783921918",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/4/b4ab47ce-a6dd-4839-ab41-053c5c5de768.jpg?1783921918"
+   },
+   "faces": []
+  },
+  {
+   "id": "fd0e8a82-0201-483e-a976-5f29764b35a4",
+   "name": "Ethereal Armor",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +1/+1 for each enchantment you control and has first strike.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Tyler Walpole",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/d/fd0e8a82-0201-483e-a976-5f29764b35a4.jpg?1783909513",
+    "normal": "https://cards.scryfall.io/normal/front/f/d/fd0e8a82-0201-483e-a976-5f29764b35a4.jpg?1783909513",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/d/fd0e8a82-0201-483e-a976-5f29764b35a4.jpg?1783909513"
+   },
+   "faces": []
+  },
+  {
+   "id": "693a5a97-d81e-4f4d-ab8f-5a9cabd4c685",
+   "name": "Feast of the Unicorn",
+   "layout": "normal",
+   "manaCost": "{3}{B}",
+   "manaValue": 4,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +4/+0.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Dennis Detwiller",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/9/693a5a97-d81e-4f4d-ab8f-5a9cabd4c685.jpg?1783946185",
+    "normal": "https://cards.scryfall.io/normal/front/6/9/693a5a97-d81e-4f4d-ab8f-5a9cabd4c685.jpg?1783946185",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/9/693a5a97-d81e-4f4d-ab8f-5a9cabd4c685.jpg?1783946185"
+   },
+   "faces": []
+  },
+  {
+   "id": "9fb41503-8632-4bf1-9bfe-6d9b9993c337",
+   "name": "Feather of Flight",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Flash\nEnchant creature\nWhen this Aura enters, draw a card.\nEnchanted creature gets +1/+0 and has flying.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant",
+    "Flash"
+   ],
+   "artist": "Borja Pindado",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/f/9fb41503-8632-4bf1-9bfe-6d9b9993c337.jpg?1783910862",
+    "normal": "https://cards.scryfall.io/normal/front/9/f/9fb41503-8632-4bf1-9bfe-6d9b9993c337.jpg?1783910862",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/f/9fb41503-8632-4bf1-9bfe-6d9b9993c337.jpg?1783910862"
+   },
+   "faces": []
+  },
+  {
+   "id": "318a33fb-8b36-4dad-9eef-e0e601723f78",
+   "name": "Fencer's Magemark",
+   "layout": "normal",
+   "manaCost": "{2}{R}",
+   "manaValue": 3,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nCreatures you control that are enchanted get +1/+1 and have first strike.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Brandon Kitkouski",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/1/318a33fb-8b36-4dad-9eef-e0e601723f78.jpg?1783943504",
+    "normal": "https://cards.scryfall.io/normal/front/3/1/318a33fb-8b36-4dad-9eef-e0e601723f78.jpg?1783943504",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/1/318a33fb-8b36-4dad-9eef-e0e601723f78.jpg?1783943504"
+   },
+   "faces": []
+  },
+  {
+   "id": "484fbce6-71bd-40eb-a71b-86958a094708",
+   "name": "Fireshrieker",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature has double strike. (It deals both first-strike and regular combat damage.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Christopher Moeller",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/8/484fbce6-71bd-40eb-a71b-86958a094708.jpg?1783908906",
+    "normal": "https://cards.scryfall.io/normal/front/4/8/484fbce6-71bd-40eb-a71b-86958a094708.jpg?1783908906",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/8/484fbce6-71bd-40eb-a71b-86958a094708.jpg?1783908906"
+   },
+   "faces": []
+  },
+  {
+   "id": "2570fb88-358f-4f36-87e3-d8375824d126",
+   "name": "Forebear's Blade",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +3/+0 and has vigilance and trample.\nWhenever equipped creature dies, attach this Equipment to target creature you control.\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Scott Murphy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/5/2570fb88-358f-4f36-87e3-d8375824d126.jpg?1783915599",
+    "normal": "https://cards.scryfall.io/normal/front/2/5/2570fb88-358f-4f36-87e3-d8375824d126.jpg?1783915599",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/5/2570fb88-358f-4f36-87e3-d8375824d126.jpg?1783915599"
+   },
+   "faces": []
+  },
+  {
+   "id": "9d2bd0ca-521c-45d9-85ed-2f36f583408e",
+   "name": "Fungal Fortitude",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Flash\nEnchant creature\nEnchanted creature gets +2/+0.\nWhen enchanted creature dies, return it to the battlefield tapped under its owner's control.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant",
+    "Flash"
+   ],
+   "artist": "Izzy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/d/9d2bd0ca-521c-45d9-85ed-2f36f583408e.jpg?1783913777",
+    "normal": "https://cards.scryfall.io/normal/front/9/d/9d2bd0ca-521c-45d9-85ed-2f36f583408e.jpg?1783913777",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/d/9d2bd0ca-521c-45d9-85ed-2f36f583408e.jpg?1783913777"
+   },
+   "faces": []
+  },
+  {
+   "id": "f724dde1-84b0-4e3b-a9b8-44cd22bb9f79",
+   "name": "Genji Glove",
+   "layout": "normal",
+   "manaCost": "{5}",
+   "manaValue": 5,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature has double strike.\nWhenever equipped creature attacks, if it's the first combat phase of the turn, untap it. After this phase, there is an additional combat phase.\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Elizabeth Peiró",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/7/f724dde1-84b0-4e3b-a9b8-44cd22bb9f79.jpg?1783906558",
+    "normal": "https://cards.scryfall.io/normal/front/f/7/f724dde1-84b0-4e3b-a9b8-44cd22bb9f79.jpg?1783906558",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/7/f724dde1-84b0-4e3b-a9b8-44cd22bb9f79.jpg?1783906558"
+   },
+   "faces": []
+  },
+  {
+   "id": "e9eb7b9b-5189-4d20-8dec-e9d3df63e26e",
+   "name": "Genju of the Realm",
+   "layout": "normal",
+   "manaCost": "{W}{U}{B}{R}{G}",
+   "manaValue": 5,
+   "colors": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+   ],
+   "typeLine": "Legendary Enchantment — Aura",
+   "text": "Enchant land\n{2}: Enchanted land becomes a legendary 8/12 Spirit creature with trample until end of turn. It's still a land.\nWhen enchanted land is put into a graveyard, you may return Genju of the Realm from your graveyard to your hand.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Scott M. Fischer",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/9/e9eb7b9b-5189-4d20-8dec-e9d3df63e26e.jpg?1783944179",
+    "normal": "https://cards.scryfall.io/normal/front/e/9/e9eb7b9b-5189-4d20-8dec-e9d3df63e26e.jpg?1783944179",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/9/e9eb7b9b-5189-4d20-8dec-e9d3df63e26e.jpg?1783944179"
+   },
+   "faces": []
+  },
+  {
+   "id": "eaa8fde3-d887-4b52-85ec-0100e7ccdb03",
+   "name": "Giant Strength",
+   "layout": "normal",
+   "manaCost": "{R}{R}",
+   "manaValue": 2,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Pete Venters",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/a/eaa8fde3-d887-4b52-85ec-0100e7ccdb03.jpg?1783939273",
+    "normal": "https://cards.scryfall.io/normal/front/e/a/eaa8fde3-d887-4b52-85ec-0100e7ccdb03.jpg?1783939273",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/a/eaa8fde3-d887-4b52-85ec-0100e7ccdb03.jpg?1783939273"
+   },
+   "faces": []
+  },
+  {
+   "id": "ee9cb082-a74d-448e-a37b-d0c30601e6af",
+   "name": "Gift of Fangs",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2 as long as it's a Vampire. Otherwise, it gets -2/-2.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Dominik Mayer",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/e/ee9cb082-a74d-448e-a37b-d0c30601e6af.jpg?1783908727",
+    "normal": "https://cards.scryfall.io/normal/front/e/e/ee9cb082-a74d-448e-a37b-d0c30601e6af.jpg?1783908727",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/e/ee9cb082-a74d-448e-a37b-d0c30601e6af.jpg?1783908727"
+   },
+   "faces": []
+  },
+  {
+   "id": "a241317d-2277-467e-a8f9-aa71c944e244",
+   "name": "Goldvein Pick",
+   "layout": "normal",
+   "manaCost": "{2}",
+   "manaValue": 2,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+1.\nWhenever equipped creature deals combat damage to a player, create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Treasure",
+    "Equip"
+   ],
+   "artist": "Dan Murayama Scott",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/2/a241317d-2277-467e-a8f9-aa71c944e244.jpg?1783909048",
+    "normal": "https://cards.scryfall.io/normal/front/a/2/a241317d-2277-467e-a8f9-aa71c944e244.jpg?1783909048",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/2/a241317d-2277-467e-a8f9-aa71c944e244.jpg?1783909048"
+   },
+   "faces": []
+  },
+  {
+   "id": "e840aef6-eec4-40dd-bbc4-6fd0b2b57805",
+   "name": "Greataxe",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +4/+0.\nEquip {5} ({5}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Kari Christensen",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/8/e840aef6-eec4-40dd-bbc4-6fd0b2b57805.jpg?1783926439",
+    "normal": "https://cards.scryfall.io/normal/front/e/8/e840aef6-eec4-40dd-bbc4-6fd0b2b57805.jpg?1783926439",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/8/e840aef6-eec4-40dd-bbc4-6fd0b2b57805.jpg?1783926439"
+   },
+   "faces": []
+  },
+  {
+   "id": "485be72b-d784-4886-bb3a-48cff8f781c6",
+   "name": "Hawkeye's Bow",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+0 and has reach.\nWhenever equipped creature becomes tapped, it deals 1 damage to each opponent.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Marc Aspinall",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/8/485be72b-d784-4886-bb3a-48cff8f781c6.jpg?1783902931",
+    "normal": "https://cards.scryfall.io/normal/front/4/8/485be72b-d784-4886-bb3a-48cff8f781c6.jpg?1783902931",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/8/485be72b-d784-4886-bb3a-48cff8f781c6.jpg?1783902931"
+   },
+   "faces": []
+  },
+  {
+   "id": "1ba006c8-0ffc-4e68-9a55-c7b842d3add9",
+   "name": "Helm of the Gods",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+1 for each enchantment you control.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Anthony Palumbo",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/1/b/1ba006c8-0ffc-4e68-9a55-c7b842d3add9.jpg?1783938309",
+    "normal": "https://cards.scryfall.io/normal/front/1/b/1ba006c8-0ffc-4e68-9a55-c7b842d3add9.jpg?1783938309",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/b/1ba006c8-0ffc-4e68-9a55-c7b842d3add9.jpg?1783938309"
+   },
+   "faces": []
+  },
+  {
+   "id": "71a0f233-895e-4072-8339-c9448110d3e8",
+   "name": "Hero's Resolve",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +1/+5.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Pete Venters",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/1/71a0f233-895e-4072-8339-c9448110d3e8.jpg?1783946211",
+    "normal": "https://cards.scryfall.io/normal/front/7/1/71a0f233-895e-4072-8339-c9448110d3e8.jpg?1783946211",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/1/71a0f233-895e-4072-8339-c9448110d3e8.jpg?1783946211"
+   },
+   "faces": []
+  },
+  {
+   "id": "ac0987b8-755e-42f1-bd6d-1401fecd4171",
+   "name": "Holy Strength",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +1/+2.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Terese Nielsen",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/c/ac0987b8-755e-42f1-bd6d-1401fecd4171.jpg?1783941836",
+    "normal": "https://cards.scryfall.io/normal/front/a/c/ac0987b8-755e-42f1-bd6d-1401fecd4171.jpg?1783941836",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/c/ac0987b8-755e-42f1-bd6d-1401fecd4171.jpg?1783941836"
+   },
+   "faces": []
+  },
+  {
+   "id": "f6cc0f1f-191a-4141-965f-8d159bf54732",
+   "name": "Hyena Umbra",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +1/+1 and has first strike.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Umbra armor",
+    "Enchant"
+   ],
+   "artist": "Howard Lyon",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/6/f6cc0f1f-191a-4141-965f-8d159bf54732.jpg?1783921934",
+    "normal": "https://cards.scryfall.io/normal/front/f/6/f6cc0f1f-191a-4141-965f-8d159bf54732.jpg?1783921934",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/6/f6cc0f1f-191a-4141-965f-8d159bf54732.jpg?1783921934"
+   },
+   "faces": []
+  },
+  {
+   "id": "606b1148-4aa6-4d78-bedd-e31573282921",
+   "name": "Immolation",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/-2.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Olena Richards",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/0/606b1148-4aa6-4d78-bedd-e31573282921.jpg?1783925598",
+    "normal": "https://cards.scryfall.io/normal/front/6/0/606b1148-4aa6-4d78-bedd-e31573282921.jpg?1783925598",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/0/606b1148-4aa6-4d78-bedd-e31573282921.jpg?1783925598"
+   },
+   "faces": []
+  },
+  {
+   "id": "d3c205ba-cafb-4afc-83fe-09fff38130d7",
+   "name": "Improvised Armor",
+   "layout": "normal",
+   "manaCost": "{3}{W}",
+   "manaValue": 4,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+5.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant",
+    "Cycling"
+   ],
+   "artist": "Svetlin Velinov",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/3/d3c205ba-cafb-4afc-83fe-09fff38130d7.jpg?1783918515",
+    "normal": "https://cards.scryfall.io/normal/front/d/3/d3c205ba-cafb-4afc-83fe-09fff38130d7.jpg?1783918515",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/3/d3c205ba-cafb-4afc-83fe-09fff38130d7.jpg?1783918515"
+   },
+   "faces": []
+  },
+  {
+   "id": "3014f59d-9012-473a-8bb1-8085c6e91632",
+   "name": "Inquisitor's Flail",
+   "layout": "normal",
+   "manaCost": "{2}",
+   "manaValue": 2,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "If equipped creature would deal combat damage, it deals double that damage instead.\nIf another creature would deal combat damage to equipped creature, it deals double that damage to equipped creature instead.\nEquip {2}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip",
+    "Double"
+   ],
+   "artist": "Rob Alexander",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/0/3014f59d-9012-473a-8bb1-8085c6e91632.jpg?1783940900",
+    "normal": "https://cards.scryfall.io/normal/front/3/0/3014f59d-9012-473a-8bb1-8085c6e91632.jpg?1783940900",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/0/3014f59d-9012-473a-8bb1-8085c6e91632.jpg?1783940900"
+   },
+   "faces": []
+  },
+  {
+   "id": "2ada6302-326b-4ab1-a9a3-ae4fa6a9001c",
+   "name": "Jeskai Runemark",
+   "layout": "normal",
+   "manaCost": "{2}{U}",
+   "manaValue": 3,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2.\nEnchanted creature has flying as long as you control a red or white permanent.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Jaime Jones",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/2/a/2ada6302-326b-4ab1-a9a3-ae4fa6a9001c.jpg?1783938706",
+    "normal": "https://cards.scryfall.io/normal/front/2/a/2ada6302-326b-4ab1-a9a3-ae4fa6a9001c.jpg?1783938706",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/2/a/2ada6302-326b-4ab1-a9a3-ae4fa6a9001c.jpg?1783938706"
+   },
+   "faces": []
+  },
+  {
+   "id": "a4705327-ada6-4575-82fc-351e183d060e",
+   "name": "Kor Halberd",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+1 and has vigilance.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Bastien L. Deharme",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/4/a4705327-ada6-4575-82fc-351e183d060e.jpg?1783917057",
+    "normal": "https://cards.scryfall.io/normal/front/a/4/a4705327-ada6-4575-82fc-351e183d060e.jpg?1783917057",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/4/a4705327-ada6-4575-82fc-351e183d060e.jpg?1783917057"
+   },
+   "faces": []
+  },
+  {
+   "id": "e50709de-e6ef-4dbc-af1e-290fed279f34",
+   "name": "Lavaspur Boots",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +1/+0 and has haste and ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {1}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Mila Pesic",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/5/e50709de-e6ef-4dbc-af1e-290fed279f34.jpg?1783911781",
+    "normal": "https://cards.scryfall.io/normal/front/e/5/e50709de-e6ef-4dbc-af1e-290fed279f34.jpg?1783911781",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/5/e50709de-e6ef-4dbc-af1e-290fed279f34.jpg?1783911781"
+   },
+   "faces": []
+  },
+  {
+   "id": "e62d4e76-cdb0-48c7-aa1c-b1f514057b68",
+   "name": "Leather Armor",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +0/+1 and has ward {1}. (Whenever equipped creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {0}. Activate only once each turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Martina Pilcerova",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/6/e62d4e76-cdb0-48c7-aa1c-b1f514057b68.jpg?1783926437",
+    "normal": "https://cards.scryfall.io/normal/front/e/6/e62d4e76-cdb0-48c7-aa1c-b1f514057b68.jpg?1783926437",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/6/e62d4e76-cdb0-48c7-aa1c-b1f514057b68.jpg?1783926437"
+   },
+   "faces": []
+  },
+  {
+   "id": "5a7e5dd8-2c7d-4dc1-b991-ce90d8e86b43",
+   "name": "Lightning Talons",
+   "layout": "normal",
+   "manaCost": "{2}{R}",
+   "manaValue": 3,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +3/+0 and has first strike. (It deals combat damage before creatures without first strike.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Johann Bodin",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/a/5a7e5dd8-2c7d-4dc1-b991-ce90d8e86b43.jpg?1783934812",
+    "normal": "https://cards.scryfall.io/normal/front/5/a/5a7e5dd8-2c7d-4dc1-b991-ce90d8e86b43.jpg?1783934812",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/a/5a7e5dd8-2c7d-4dc1-b991-ce90d8e86b43.jpg?1783934812"
+   },
+   "faces": []
+  },
+  {
+   "id": "ba77b1ff-e73d-4181-9564-d71df348b2fe",
+   "name": "Madcap Skills",
+   "layout": "normal",
+   "manaCost": "{1}{R}",
+   "manaValue": 2,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +3/+0 and has menace.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Anthony Palumbo",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/b/a/ba77b1ff-e73d-4181-9564-d71df348b2fe.jpg?1783936645",
+    "normal": "https://cards.scryfall.io/normal/front/b/a/ba77b1ff-e73d-4181-9564-d71df348b2fe.jpg?1783936645",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/b/a/ba77b1ff-e73d-4181-9564-d71df348b2fe.jpg?1783936645"
+   },
+   "faces": []
+  },
+  {
+   "id": "df6776a4-cc01-46a3-90df-04e1e3ba513c",
+   "name": "Malamet Scythe",
+   "layout": "normal",
+   "manaCost": "{2}{G}",
+   "manaValue": 3,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Flash\nWhen this Equipment enters, attach it to target creature you control.\nEquipped creature gets +2/+2.\nEquip {4} ({4}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip",
+    "Flash"
+   ],
+   "artist": "Hristo D. Chukov",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/f/df6776a4-cc01-46a3-90df-04e1e3ba513c.jpg?1783913743",
+    "normal": "https://cards.scryfall.io/normal/front/d/f/df6776a4-cc01-46a3-90df-04e1e3ba513c.jpg?1783913743",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/f/df6776a4-cc01-46a3-90df-04e1e3ba513c.jpg?1783913743"
+   },
+   "faces": []
+  },
+  {
+   "id": "333df10b-7db4-4f8a-a754-e8a630b26cac",
+   "name": "Mardu Runemark",
+   "layout": "normal",
+   "manaCost": "{2}{R}",
+   "manaValue": 3,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2.\nEnchanted creature has first strike as long as you control a white or black permanent.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Viktor Titov",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/3/3/333df10b-7db4-4f8a-a754-e8a630b26cac.jpg?1783938687",
+    "normal": "https://cards.scryfall.io/normal/front/3/3/333df10b-7db4-4f8a-a754-e8a630b26cac.jpg?1783938687",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/3/3/333df10b-7db4-4f8a-a754-e8a630b26cac.jpg?1783938687"
+   },
+   "faces": []
+  },
+  {
+   "id": "5b21b2f4-a05d-477b-8a39-632f7ff7f5f5",
+   "name": "Mark of Fury",
+   "layout": "normal",
+   "manaCost": "{R}",
+   "manaValue": 1,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature has haste.\nAt the beginning of the end step, return this Aura to its owner's hand.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Thomas M. Baxa",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/b/5b21b2f4-a05d-477b-8a39-632f7ff7f5f5.jpg?1783946066",
+    "normal": "https://cards.scryfall.io/normal/front/5/b/5b21b2f4-a05d-477b-8a39-632f7ff7f5f5.jpg?1783946066",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/b/5b21b2f4-a05d-477b-8a39-632f7ff7f5f5.jpg?1783946066"
+   },
+   "faces": []
+  },
+  {
+   "id": "08db5b31-6b5a-4b99-b103-d628afaea2ba",
+   "name": "O-Naginata",
+   "layout": "normal",
+   "manaCost": "{1}",
+   "manaValue": 1,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "This Equipment can be attached only to a creature with power 3 or greater.\nEquipped creature gets +3/+0 and has trample.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Brian Snõddy",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/8/08db5b31-6b5a-4b99-b103-d628afaea2ba.jpg?1783930101",
+    "normal": "https://cards.scryfall.io/normal/front/0/8/08db5b31-6b5a-4b99-b103-d628afaea2ba.jpg?1783930101",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/8/08db5b31-6b5a-4b99-b103-d628afaea2ba.jpg?1783930101"
+   },
+   "faces": []
+  },
+  {
+   "id": "ec319380-bede-49e8-9d0c-473688033601",
+   "name": "Ogre's Cleaver",
+   "layout": "normal",
+   "manaCost": "{2}",
+   "manaValue": 2,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +5/+0.\nEquip {5}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Adi Granov",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/e/c/ec319380-bede-49e8-9d0c-473688033601.jpg?1783941955",
+    "normal": "https://cards.scryfall.io/normal/front/e/c/ec319380-bede-49e8-9d0c-473688033601.jpg?1783941955",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/e/c/ec319380-bede-49e8-9d0c-473688033601.jpg?1783941955"
+   },
+   "faces": []
+  },
+  {
+   "id": "c0a57c65-5010-4472-b877-42daf2f15af2",
+   "name": "On Serra's Wings",
+   "layout": "normal",
+   "manaCost": "{3}{W}",
+   "manaValue": 4,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Legendary Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature is legendary, gets +1/+1, and has flying, vigilance, and lifelink.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Johannes Voss",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/0/c0a57c65-5010-4472-b877-42daf2f15af2.jpg?1783928728",
+    "normal": "https://cards.scryfall.io/normal/front/c/0/c0a57c65-5010-4472-b877-42daf2f15af2.jpg?1783928728",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/0/c0a57c65-5010-4472-b877-42daf2f15af2.jpg?1783928728"
+   },
+   "faces": []
+  },
+  {
+   "id": "533d455a-88c9-4e41-b31e-5dcf821c6f6f",
+   "name": "Oracle's Insight",
+   "layout": "normal",
+   "manaCost": "{3}{U}",
+   "manaValue": 4,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature has \"{T}: Scry 1, then draw a card.\" (To scry 1, look at the top card of your library, then you may put that card on the bottom.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant",
+    "Scry"
+   ],
+   "artist": "Raymond Swanland",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/3/533d455a-88c9-4e41-b31e-5dcf821c6f6f.jpg?1783934830",
+    "normal": "https://cards.scryfall.io/normal/front/5/3/533d455a-88c9-4e41-b31e-5dcf821c6f6f.jpg?1783934830",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/3/533d455a-88c9-4e41-b31e-5dcf821c6f6f.jpg?1783934830"
+   },
+   "faces": []
+  },
+  {
+   "id": "7bf81a8b-52ad-49f5-a3d4-22613cad3a3d",
+   "name": "Ragged Short Spear",
+   "layout": "normal",
+   "manaCost": "{1}{R}",
+   "manaValue": 2,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "When this Equipment enters, you may discard a card. If you do, draw two cards.\nEquipped creature gets +2/+0.\nEquip {3} ({3}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Miklós Ligeti",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/b/7bf81a8b-52ad-49f5-a3d4-22613cad3a3d.jpg?1785497128",
+    "normal": "https://cards.scryfall.io/normal/front/7/b/7bf81a8b-52ad-49f5-a3d4-22613cad3a3d.jpg?1785497128",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/b/7bf81a8b-52ad-49f5-a3d4-22613cad3a3d.jpg?1785497128"
+   },
+   "faces": []
+  },
+  {
+   "id": "86d6b411-4a31-4bfc-8dd6-e19f553bb29b",
+   "name": "Rancor",
+   "layout": "normal",
+   "manaCost": "{G}",
+   "manaValue": 1,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+0 and has trample.\nWhen this Aura is put into a graveyard from the battlefield, return it to its owner's hand.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Kev Walker",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/8/6/86d6b411-4a31-4bfc-8dd6-e19f553bb29b.jpg?1783921864",
+    "normal": "https://cards.scryfall.io/normal/front/8/6/86d6b411-4a31-4bfc-8dd6-e19f553bb29b.jpg?1783921864",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/8/6/86d6b411-4a31-4bfc-8dd6-e19f553bb29b.jpg?1783921864"
+   },
+   "faces": []
+  },
+  {
+   "id": "d5c1a271-2107-462a-9d4a-9c7fbcfa8d77",
+   "name": "Rune of Flight",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Enchantment — Aura Rune",
+   "text": "Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it has flying.\nAs long as enchanted permanent is an Equipment, it has \"Equipped creature has flying.\"",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Yeong-Hao Han",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/5/d5c1a271-2107-462a-9d4a-9c7fbcfa8d77.jpg?1783928257",
+    "normal": "https://cards.scryfall.io/normal/front/d/5/d5c1a271-2107-462a-9d4a-9c7fbcfa8d77.jpg?1783928257",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/5/d5c1a271-2107-462a-9d4a-9c7fbcfa8d77.jpg?1783928257"
+   },
+   "faces": []
+  },
+  {
+   "id": "5c0d507b-fc08-46cb-b092-484fa4adeef6",
+   "name": "Rune of Might",
+   "layout": "normal",
+   "manaCost": "{1}{G}",
+   "manaValue": 2,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura Rune",
+   "text": "Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it gets +1/+1 and has trample.\nAs long as enchanted permanent is an Equipment, it has \"Equipped creature gets +1/+1 and has trample.\"",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Yeong-Hao Han",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/5/c/5c0d507b-fc08-46cb-b092-484fa4adeef6.jpg?1783928205",
+    "normal": "https://cards.scryfall.io/normal/front/5/c/5c0d507b-fc08-46cb-b092-484fa4adeef6.jpg?1783928205",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/5/c/5c0d507b-fc08-46cb-b092-484fa4adeef6.jpg?1783928205"
+   },
+   "faces": []
+  },
+  {
+   "id": "6f75a5e5-70df-49c3-abe1-8cc6975f5171",
+   "name": "Rune of Mortality",
+   "layout": "normal",
+   "manaCost": "{1}{B}",
+   "manaValue": 2,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Enchantment — Aura Rune",
+   "text": "Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it has deathtouch.\nAs long as enchanted permanent is an Equipment, it has \"Equipped creature has deathtouch.\"",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Yeong-Hao Han",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/f/6f75a5e5-70df-49c3-abe1-8cc6975f5171.jpg?1783928241",
+    "normal": "https://cards.scryfall.io/normal/front/6/f/6f75a5e5-70df-49c3-abe1-8cc6975f5171.jpg?1783928241",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/f/6f75a5e5-70df-49c3-abe1-8cc6975f5171.jpg?1783928241"
+   },
+   "faces": []
+  },
+  {
+   "id": "47faee66-b274-466a-890e-bb396dda943d",
+   "name": "Rune of Speed",
+   "layout": "normal",
+   "manaCost": "{1}{R}",
+   "manaValue": 2,
+   "colors": [
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura Rune",
+   "text": "Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it gets +1/+0 and has haste.\nAs long as enchanted permanent is an Equipment, it has \"Equipped creature gets +1/+0 and has haste.\"",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Yeong-Hao Han",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/4/7/47faee66-b274-466a-890e-bb396dda943d.jpg?1783928225",
+    "normal": "https://cards.scryfall.io/normal/front/4/7/47faee66-b274-466a-890e-bb396dda943d.jpg?1783928225",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/4/7/47faee66-b274-466a-890e-bb396dda943d.jpg?1783928225"
+   },
+   "faces": []
+  },
+  {
+   "id": "0e31b716-f325-445a-9098-9ca75d7b35a4",
+   "name": "Rune of Sustenance",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura Rune",
+   "text": "Enchant permanent\nWhen this Aura enters, draw a card.\nAs long as enchanted permanent is a creature, it has lifelink.\nAs long as enchanted permanent is an Equipment, it has \"Equipped creature has lifelink.\"",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Yeong-Hao Han",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/e/0e31b716-f325-445a-9098-9ca75d7b35a4.jpg?1783928279",
+    "normal": "https://cards.scryfall.io/normal/front/0/e/0e31b716-f325-445a-9098-9ca75d7b35a4.jpg?1783928279",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/e/0e31b716-f325-445a-9098-9ca75d7b35a4.jpg?1783928279"
+   },
+   "faces": []
+  },
+  {
+   "id": "fa56b15e-d02d-4306-82a6-ced778fee90f",
+   "name": "Sangrite Backlash",
+   "layout": "normal",
+   "manaCost": "{B/G}{R}",
+   "manaValue": 2,
+   "colors": [
+    "B",
+    "G",
+    "R"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +3/-3.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Cyril Van Der Haegen",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/a/fa56b15e-d02d-4306-82a6-ced778fee90f.jpg?1783942409",
+    "normal": "https://cards.scryfall.io/normal/front/f/a/fa56b15e-d02d-4306-82a6-ced778fee90f.jpg?1783942409",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/a/fa56b15e-d02d-4306-82a6-ced778fee90f.jpg?1783942409"
+   },
+   "faces": []
+  },
+  {
+   "id": "02b5590f-d964-49cb-8e2e-94b067112c8e",
+   "name": "Shadow Lance",
+   "layout": "normal",
+   "manaCost": "{W}",
+   "manaValue": 1,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature has first strike.\n{1}{B}: Enchanted creature gets +2/+2 until end of turn.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Hideaki Takamura",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/2/02b5590f-d964-49cb-8e2e-94b067112c8e.jpg?1783943526",
+    "normal": "https://cards.scryfall.io/normal/front/0/2/02b5590f-d964-49cb-8e2e-94b067112c8e.jpg?1783943526",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/2/02b5590f-d964-49cb-8e2e-94b067112c8e.jpg?1783943526"
+   },
+   "faces": []
+  },
+  {
+   "id": "a4ac2d98-bc5d-4823-9903-b880988ff0f4",
+   "name": "Sigil of Distinction",
+   "layout": "normal",
+   "manaCost": "{X}",
+   "manaValue": 0,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "This Equipment enters with X charge counters on it.\nEquipped creature gets +1/+1 for each charge counter on this Equipment.\nEquip—Remove a charge counter from this Equipment.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Alan Pollack",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/4/a4ac2d98-bc5d-4823-9903-b880988ff0f4.jpg?1783942533",
+    "normal": "https://cards.scryfall.io/normal/front/a/4/a4ac2d98-bc5d-4823-9903-b880988ff0f4.jpg?1783942533",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/4/a4ac2d98-bc5d-4823-9903-b880988ff0f4.jpg?1783942533"
+   },
+   "faces": []
+  },
+  {
+   "id": "f7149f2a-6917-4ad7-8035-c7a1babd4d4b",
+   "name": "Spectral Flight",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2 and has flying.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Johann Bodin",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/7/f7149f2a-6917-4ad7-8035-c7a1babd4d4b.jpg?1783940964",
+    "normal": "https://cards.scryfall.io/normal/front/f/7/f7149f2a-6917-4ad7-8035-c7a1babd4d4b.jpg?1783940964",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/7/f7149f2a-6917-4ad7-8035-c7a1babd4d4b.jpg?1783940964"
+   },
+   "faces": []
+  },
+  {
+   "id": "762b8d61-53c9-41e1-aaa7-098b91d9b938",
+   "name": "Spider Umbra",
+   "layout": "normal",
+   "manaCost": "{G}",
+   "manaValue": 1,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +1/+1 and has reach. (It can block creatures with flying.)\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Umbra armor",
+    "Enchant"
+   ],
+   "artist": "Christopher Moeller",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/6/762b8d61-53c9-41e1-aaa7-098b91d9b938.jpg?1783933783",
+    "normal": "https://cards.scryfall.io/normal/front/7/6/762b8d61-53c9-41e1-aaa7-098b91d9b938.jpg?1783933783",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/6/762b8d61-53c9-41e1-aaa7-098b91d9b938.jpg?1783933783"
+   },
+   "faces": []
+  },
+  {
+   "id": "9561b47c-b863-463a-8a10-56fede2cb42c",
+   "name": "Spidersilk Net",
+   "layout": "normal",
+   "manaCost": "{0}",
+   "manaValue": 0,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +0/+2 and has reach. (It can block creatures with flying.)\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Steve Argyle",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/5/9561b47c-b863-463a-8a10-56fede2cb42c.jpg?1783938567",
+    "normal": "https://cards.scryfall.io/normal/front/9/5/9561b47c-b863-463a-8a10-56fede2cb42c.jpg?1783938567",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/5/9561b47c-b863-463a-8a10-56fede2cb42c.jpg?1783938567"
+   },
+   "faces": []
+  },
+  {
+   "id": "16b9fdaa-9da9-48ff-b271-e6a41aabf073",
+   "name": "Stoneskin",
+   "layout": "normal",
+   "manaCost": "{2}{W}",
+   "manaValue": 3,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Flash\nEnchant creature\nEnchanted creature gets +0/+10.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant",
+    "Flash"
+   ],
+   "artist": "Jake Murray",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/1/6/16b9fdaa-9da9-48ff-b271-e6a41aabf073.jpg?1783922802",
+    "normal": "https://cards.scryfall.io/normal/front/1/6/16b9fdaa-9da9-48ff-b271-e6a41aabf073.jpg?1783922802",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/1/6/16b9fdaa-9da9-48ff-b271-e6a41aabf073.jpg?1783922802"
+   },
+   "faces": []
+  },
+  {
+   "id": "f2f12684-c80a-422b-9c3f-ed4f31742b9d",
+   "name": "Stormbeacon Blade",
+   "layout": "normal",
+   "manaCost": "{1}{W}",
+   "manaValue": 2,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +3/+0.\nWhenever equipped creature attacks, draw a card if you control three or more attacking creatures.\nEquip {2} ({2}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Jorge Jacinto",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/2/f2f12684-c80a-422b-9c3f-ed4f31742b9d.jpg?1783907406",
+    "normal": "https://cards.scryfall.io/normal/front/f/2/f2f12684-c80a-422b-9c3f-ed4f31742b9d.jpg?1783907406",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/2/f2f12684-c80a-422b-9c3f-ed4f31742b9d.jpg?1783907406"
+   },
+   "faces": []
+  },
+  {
+   "id": "98d73ae0-de01-4a70-a51c-b990687561a1",
+   "name": "Sultai Runemark",
+   "layout": "normal",
+   "manaCost": "{2}{B}",
+   "manaValue": 3,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2.\nEnchanted creature has deathtouch as long as you control a green or blue permanent. (Any amount of damage it deals to a creature is enough to destroy it.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Volkan Baǵa",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/9/8/98d73ae0-de01-4a70-a51c-b990687561a1.jpg?1783938693",
+    "normal": "https://cards.scryfall.io/normal/front/9/8/98d73ae0-de01-4a70-a51c-b990687561a1.jpg?1783938693",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/9/8/98d73ae0-de01-4a70-a51c-b990687561a1.jpg?1783938693"
+   },
+   "faces": []
+  },
+  {
+   "id": "f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3",
+   "name": "Sword of Vengeance",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+0 and has first strike, vigilance, trample, and haste.\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Dan Murayama Scott",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/2/f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3.jpg?1783910739",
+    "normal": "https://cards.scryfall.io/normal/front/f/2/f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3.jpg?1783910739",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/2/f21b5fc1-7611-44ac-ad8d-1f0c6d4fc9a3.jpg?1783910739"
+   },
+   "faces": []
+  },
+  {
+   "id": "ddd76874-842e-4f4c-b18e-0e441dae59d7",
+   "name": "Temur Runemark",
+   "layout": "normal",
+   "manaCost": "{2}{G}",
+   "manaValue": 3,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2.\nEnchanted creature has trample as long as you control a blue or red permanent.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Ryan Alexander Lee",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/d/d/ddd76874-842e-4f4c-b18e-0e441dae59d7.jpg?1783938677",
+    "normal": "https://cards.scryfall.io/normal/front/d/d/ddd76874-842e-4f4c-b18e-0e441dae59d7.jpg?1783938677",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/d/d/ddd76874-842e-4f4c-b18e-0e441dae59d7.jpg?1783938677"
+   },
+   "faces": []
+  },
+  {
+   "id": "ab181190-d53d-4972-8cd5-8e54b45f2276",
+   "name": "The Black Arrow",
+   "layout": "normal",
+   "manaCost": "{3}",
+   "manaValue": 3,
+   "colors": [],
+   "typeLine": "Legendary Artifact — Equipment",
+   "text": "Flash\nWhen The Black Arrow enters, it deals 1 damage to any target. If a Dragon is dealt damage this way, destroy it.\nEquipped creature gets +1/+1 and has reach.\nEquip {1} ({1}: Attach to target creature you control. Equip only as a sorcery.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip",
+    "Flash"
+   ],
+   "artist": "Kevin Sidharta",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/a/b/ab181190-d53d-4972-8cd5-8e54b45f2276.jpg?1785496386",
+    "normal": "https://cards.scryfall.io/normal/front/a/b/ab181190-d53d-4972-8cd5-8e54b45f2276.jpg?1785496386",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/a/b/ab181190-d53d-4972-8cd5-8e54b45f2276.jpg?1785496386"
+   },
+   "faces": []
+  },
+  {
+   "id": "677166cf-4e1e-43ac-a67b-afaf33c0d14e",
+   "name": "Treefolk Umbra",
+   "layout": "normal",
+   "manaCost": "{2}{G}",
+   "manaValue": 3,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +0/+2 and assigns combat damage equal to its toughness rather than its power.\nUmbra armor (If enchanted creature would be destroyed, instead remove all damage from it and destroy this Aura.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Umbra armor",
+    "Enchant"
+   ],
+   "artist": "Zack Stella",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/6/7/677166cf-4e1e-43ac-a67b-afaf33c0d14e.jpg?1783933088",
+    "normal": "https://cards.scryfall.io/normal/front/6/7/677166cf-4e1e-43ac-a67b-afaf33c0d14e.jpg?1783933088",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/6/7/677166cf-4e1e-43ac-a67b-afaf33c0d14e.jpg?1783933088"
+   },
+   "faces": []
+  },
+  {
+   "id": "08b9c400-dc8f-4fe6-a868-fdf0d247086a",
+   "name": "Trollhide",
+   "layout": "normal",
+   "manaCost": "{2}{G}",
+   "manaValue": 3,
+   "colors": [
+    "G"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+2 and has \"{1}{G}: Regenerate this creature.\" (The next time the creature would be destroyed this turn, instead tap it, remove it from combat, and heal all damage on it.)",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Heal",
+    "Regenerate",
+    "Enchant"
+   ],
+   "artist": "Steven Belledin",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/8/08b9c400-dc8f-4fe6-a868-fdf0d247086a.jpg?1783939898",
+    "normal": "https://cards.scryfall.io/normal/front/0/8/08b9c400-dc8f-4fe6-a868-fdf0d247086a.jpg?1783939898",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/8/08b9c400-dc8f-4fe6-a868-fdf0d247086a.jpg?1783939898"
+   },
+   "faces": []
+  },
+  {
+   "id": "f42c9574-2f09-4cb0-80cb-10fb8c592e6f",
+   "name": "Unholy Strength",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature\nEnchanted creature gets +2/+1.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "Terese Nielsen",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/4/f42c9574-2f09-4cb0-80cb-10fb8c592e6f.jpg?1783938778",
+    "normal": "https://cards.scryfall.io/normal/front/f/4/f42c9574-2f09-4cb0-80cb-10fb8c592e6f.jpg?1783938778",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/4/f42c9574-2f09-4cb0-80cb-10fb8c592e6f.jpg?1783938778"
+   },
+   "faces": []
+  },
+  {
+   "id": "cc647ef4-1f17-4b8b-a312-60d548347d12",
+   "name": "Unscythe, Killer of Kings",
+   "layout": "normal",
+   "manaCost": "{U}{B}{B}{R}",
+   "manaValue": 4,
+   "colors": [
+    "B",
+    "R",
+    "U"
+   ],
+   "typeLine": "Legendary Artifact — Equipment",
+   "text": "Equipped creature gets +3/+3 and has first strike.\nWhenever a creature dealt damage by equipped creature this turn dies, you may exile that card. If you do, create a 2/2 black Zombie creature token.\nEquip {2}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Karl Kopinski",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/c/c/cc647ef4-1f17-4b8b-a312-60d548347d12.jpg?1783942416",
+    "normal": "https://cards.scryfall.io/normal/front/c/c/cc647ef4-1f17-4b8b-a312-60d548347d12.jpg?1783942416",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/c/c/cc647ef4-1f17-4b8b-a312-60d548347d12.jpg?1783942416"
+   },
+   "faces": []
+  },
+  {
+   "id": "7adbe69f-326d-4b4f-850f-c57a1860d17c",
+   "name": "Vorpal Sword",
+   "layout": "normal",
+   "manaCost": "{B}",
+   "manaValue": 1,
+   "colors": [
+    "B"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature gets +2/+0 and has deathtouch.\n{5}{B}{B}{B}: Until end of turn, this Equipment gains \"Whenever equipped creature deals combat damage to a player, that player loses the game.\"\nEquip {B}{B}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Caio Monteiro",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/7/a/7adbe69f-326d-4b4f-850f-c57a1860d17c.jpg?1783926486",
+    "normal": "https://cards.scryfall.io/normal/front/7/a/7adbe69f-326d-4b4f-850f-c57a1860d17c.jpg?1783926486",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/7/a/7adbe69f-326d-4b4f-850f-c57a1860d17c.jpg?1783926486"
+   },
+   "faces": []
+  },
+  {
+   "id": "f717c096-e161-426e-a8d7-c93b117e16b9",
+   "name": "With Great Power . . .",
+   "layout": "normal",
+   "manaCost": "{3}{W}",
+   "manaValue": 4,
+   "colors": [
+    "W"
+   ],
+   "typeLine": "Enchantment — Aura",
+   "text": "Enchant creature you control\nEnchanted creature gets +2/+2 for each Aura and Equipment attached to it.\nAll damage that would be dealt to you is dealt to enchanted creature instead.",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Enchant"
+   ],
+   "artist": "E. M. Gist",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/f/7/f717c096-e161-426e-a8d7-c93b117e16b9.jpg?1783905357",
+    "normal": "https://cards.scryfall.io/normal/front/f/7/f717c096-e161-426e-a8d7-c93b117e16b9.jpg?1783905357",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/f/7/f717c096-e161-426e-a8d7-c93b117e16b9.jpg?1783905357"
+   },
+   "faces": []
+  },
+  {
+   "id": "0de529a7-bdc5-4581-a169-1ad123bc099a",
+   "name": "Wizard's Staff",
+   "layout": "normal",
+   "manaCost": "{1}{U}",
+   "manaValue": 2,
+   "colors": [
+    "U"
+   ],
+   "typeLine": "Artifact — Equipment",
+   "text": "Equipped creature has prowess. (Whenever its controller casts a noncreature spell, that creature gets +1/+1 until end of turn.)\nIf a triggered ability of equipped creature triggers, that ability triggers an additional time.\nEquip Wizard {1}\nEquip {3}",
+   "power": null,
+   "toughness": null,
+   "keywords": [
+    "Equip"
+   ],
+   "artist": "Gaboleps",
+   "images": {
+    "small": "https://cards.scryfall.io/small/front/0/d/0de529a7-bdc5-4581-a169-1ad123bc099a.jpg?1785152406",
+    "normal": "https://cards.scryfall.io/normal/front/0/d/0de529a7-bdc5-4581-a169-1ad123bc099a.jpg?1785152406",
+    "artCrop": "https://cards.scryfall.io/art_crop/front/0/d/0de529a7-bdc5-4581-a169-1ad123bc099a.jpg?1785152406"
+   },
+   "faces": []
+  }
+ ]
+}

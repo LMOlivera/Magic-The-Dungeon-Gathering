@@ -16,6 +16,15 @@
  *              Also for items (an artifact or enchantment that isn't an Equipment or
  *              Aura, like Seal of Fire): what having it gives.
  *              toggle { label, note }: a button that takes it off until combat is over.
+ *              perAttachment  { power, toughness } for each Equipment and Aura on the player.
+ *              perX   { power, toughness } for each X picked (with chooseX).
+ *              when   [{ colors | types | legendary, then, otherwise }]: what it gives
+ *                     only while the player is one of those colors or creature types,
+ *                     or legendary (then and otherwise: { power, toughness, keywords }).
+ *              types  creature types it makes the player; allTypes  every creature type.
+ *              legendary  it makes the player legendary.
+ *              loses  keywords the player loses while it's on ("loses flying").
+ *              indestructible  it can't be destroyed: no "Destroy" button.
  *   bonusNote  with bonus: why it reaches the player, for the absorb screen.
  *   chooseX    the card has {X} in its cost: the player picks X when absorbing it.
  *              Abilities can then be functions of X, returning the text.
@@ -45,6 +54,12 @@
 /** "1 +1/+1 counter", "3 +1/+1 counters" */
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 const counters = (n) => plural(n, '+1/+1 counter');
+
+/**
+ * Umbra armor, read like Carapace: instead of dying the player is healed, and the Aura
+ * is destroyed until combat is over (its "Destroy" button on the Player Card).
+ */
+const umbraArmor = (name) => `Umbra armor — When you would die, you come back instead, with all your damage healed, and ${name} is destroyed until combat is over.`;
 
 export const CARD_RULES = {
   'Akki Ember-Keeper': {
@@ -745,6 +760,129 @@ export const CARD_RULES = {
   'Kor Halberd': { grants: { power: 1, toughness: 1, keywords: ['Vigilance'] } },
   'Spidersilk Net': { grants: { toughness: 2, keywords: ['Reach'] } },
 
+  /* ----- Equipment of akashicos_artifacts_enchantments.txt. -----
+   * As above: no Equip cost, and "equipped creature" is the player. What only matters
+   * to equipping it (Equip costs, "attach it to target Dwarf", "can be attached only
+   * to...") is left out, since the player equips it on absorbing it. */
+  'Accorder\'s Shield': { grants: { toughness: 3, keywords: ['Vigilance'] } },
+  'Barbed Battlegear': { grants: { power: 4, toughness: -1 } },
+  // Living weapon is left out: the player is the one who carries it. So is returning it
+  // to its owner's hand, since there's no hand yet.
+  'Batterskull': { grants: { power: 4, toughness: 4, keywords: ['Vigilance', 'Lifelink'] } },
+  // The dungeon has no battles: "or battle" is left out.
+  'Beamtown Beatstick': {
+    grants: { power: 1, keywords: ['Menace'], abilities: ['Whenever this creature deals combat damage to a player, create a Treasure token.'] },
+  },
+  // Job select is left out, like living weapon.
+  'Black Mage\'s Rod': {
+    grants: { power: 1, types: ['Wizard'], abilities: ['Whenever you cast a noncreature spell, this creature deals 1 damage to each opponent.'] },
+  },
+  'Bladed Bracers': { grants: { power: 1, toughness: 1, when: [{ types: ['Human', 'Angel'], then: { keywords: ['Vigilance'] } }] } },
+  'Bone Saw': { grants: { power: 1 } },
+  'Bonesplitter': { grants: { power: 2 } },
+  'Boots of Speed': { grants: { power: 1, keywords: ['Haste'] } },
+  'Brawler\'s Plate': { grants: { power: 2, toughness: 2, keywords: ['Trample'] } },
+  // Its rev counters are kept at the table; their +X/+0 goes in the bonus power.
+  'Chainsaw': {
+    grants: {
+      abilities: [
+        'When this Equipment enters, it deals 3 damage to up to one target creature.',
+        'Whenever one or more creatures die, put a rev counter on Chainsaw.',
+        'This creature gets +X/+0, where X is the number of rev counters on Chainsaw.',
+      ],
+    },
+  },
+  'Champion\'s Helm': { grants: { power: 2, toughness: 2, when: [{ legendary: true, then: { keywords: ['Hexproof'] } }] } },
+  'Chitinous Cloak': { grants: { power: 2, toughness: 2, keywords: ['Menace'] } },
+  // Moving it to a Rogue that enters is equipping it: left out.
+  'Cloak and Dagger': { grants: { power: 2, keywords: ['Shroud'] } },
+  'Colossus Hammer': { grants: { power: 10, toughness: 10, loses: ['Flying'] } },
+  // Indestructible is the axe's, not the player's: it has no "Destroy" button.
+  'Darksteel Axe': { grants: { power: 2, indestructible: true } },
+  // Sacrificing it means pressing "Destroy", like Blazing Torch.
+  'Deconstruction Hammer': {
+    grants: { power: 1, toughness: 1, abilities: ['{3}, {T}, Sacrifice Deconstruction Hammer: Destroy target artifact or enchantment.'] },
+  },
+  // "Equip—Sacrifice a creature" is an Equip cost: left out.
+  'Demonmail Hauberk': { grants: { power: 4, toughness: 2 } },
+  'Diamond Pick-Axe': {
+    grants: { power: 1, toughness: 1, indestructible: true, abilities: ['Whenever this creature attacks, create a Treasure token.'] },
+  },
+  'Dragonfire Blade': { grants: { power: 2, toughness: 2, keywords: ['Hexproof from monocolored'] } },
+  'Dwarven Mattock': { grants: { power: 2, toughness: 2, keywords: ['Ward {1}'] } },
+  'Fireshrieker': { grants: { keywords: ['Double strike'] } },
+  'Forebear\'s Blade': {
+    grants: { power: 3, keywords: ['Vigilance', 'Trample'], abilities: ['Whenever this creature dies, attach Forebear\'s Blade to target creature you control.'] },
+  },
+  // There are no combat phases: the extra one is one more attack in the same turn.
+  'Genji Glove': {
+    grants: {
+      keywords: ['Double strike'],
+      abilities: ['Whenever this creature attacks for the first time each turn, untap it. It can attack once more this turn.'],
+    },
+  },
+  'Goldvein Pick': {
+    grants: { power: 1, toughness: 1, abilities: ['Whenever this creature deals combat damage to a player, create a Treasure token.'] },
+  },
+  'Greataxe': { grants: { power: 4 } },
+  // The player taps to attack, so it deals its damage on every attack.
+  'Hawkeye\'s Bow': {
+    grants: { power: 1, keywords: ['Reach'], abilities: ['Whenever this creature becomes tapped, it deals 1 damage to each opponent.'] },
+  },
+  // The enchantments the player controls are their Auras, as with Ethereal Armor.
+  'Helm of the Gods': { grants: { perEnchantment: { power: 1, toughness: 1 } } },
+  'Inquisitor\'s Flail': {
+    grants: {
+      abilities: [
+        'If this creature would deal combat damage, it deals double that damage instead.',
+        'If another creature would deal combat damage to this creature, it deals double that damage to this creature instead.',
+      ],
+    },
+  },
+  'Lavaspur Boots': { grants: { power: 1, keywords: ['Haste', 'Ward {1}'] } },
+  'Leather Armor': { grants: { toughness: 1, keywords: ['Ward {1}'] } },
+  'Malamet Scythe': { grants: { power: 2, toughness: 2 } },
+  // "Can be attached only to a creature with power 3 or greater" is about equipping: left out.
+  'O-Naginata': { grants: { power: 3, keywords: ['Trample'] } },
+  'Ogre\'s Cleaver': { grants: { power: 5 } },
+  'Ragged Short Spear': {
+    grants: { power: 2, abilities: ['When this Equipment enters, you may discard a card. If you do, draw two cards.'] },
+  },
+  // The player picks X on absorbing it: X charge counters, and no Equip cost takes one away.
+  'Sigil of Distinction': { chooseX: true, grants: { perX: { power: 1, toughness: 1 } } },
+  'Stormbeacon Blade': {
+    grants: { power: 3, abilities: ['Whenever this creature attacks, draw a card if you control three or more attacking creatures.'] },
+  },
+  'Sword of Vengeance': { grants: { power: 2, keywords: ['First strike', 'Vigilance', 'Trample', 'Haste'] } },
+  'The Black Arrow': {
+    grants: {
+      power: 1,
+      toughness: 1,
+      keywords: ['Reach'],
+      abilities: ['When this Equipment enters, it deals 1 damage to any target. If a Dragon is dealt damage this way, destroy it.'],
+    },
+  },
+  'Unscythe, Killer of Kings': {
+    grants: {
+      power: 3,
+      toughness: 3,
+      keywords: ['First strike'],
+      abilities: ['Whenever a creature dealt damage by this creature this turn dies, you may exile that card. If you do, create a 2/2 black Zombie creature token.'],
+    },
+  },
+  // A monster is a player too: "loses the game" is up to the table.
+  'Vorpal Sword': {
+    grants: {
+      power: 2,
+      keywords: ['Deathtouch'],
+      abilities: ['{5}{B}{B}{B}: Until end of turn, Vorpal Sword gains "Whenever this creature deals combat damage to a player, that player loses the game."'],
+    },
+  },
+  // "Equip Wizard" is an Equip cost: left out.
+  'Wizard\'s Staff': {
+    grants: { keywords: ['Prowess'], abilities: ['If a triggered ability of this creature triggers, that ability triggers an additional time.'] },
+  },
+
   /* ----- Auras: the player enchants themselves for good. ----- */
   'Arcane Flight': { grants: { power: 1, toughness: 1, keywords: ['Flying'] } },
   'Armor of Faith': { grants: { power: 1, toughness: 1, abilities: ['{W}: This creature gets +0/+1 until end of turn.'] } },
@@ -780,6 +918,113 @@ export const CARD_RULES = {
     },
   },
   'Sadistic Glee': { grants: { abilities: ['Whenever a creature dies, put a +1/+1 counter on this creature.'] } },
+
+  /* ----- Auras of akashicos_artifacts_enchantments.txt. -----
+   * As above: "enchanted creature" is the player. "Enchant ..." lines are left out
+   * (the player always enchants themselves), and so are Flash and Cycling, which are
+   * about casting the card. Genju of the Realm (Enchant land) has no entry yet: it
+   * waits out of boosters until it's decided. */
+  // "You control a black or green permanent": the player is black or green (player/gear.js).
+  'Abzan Runemark': { grants: { power: 2, toughness: 2, when: [{ colors: ['B', 'G'], then: { keywords: ['Vigilance'] } }] } },
+  'Akki War Paint': { grants: { power: 2, toughness: 1 } },
+  // Every other enchantment counts, monsters' and other players' too, so it's kept as
+  // printed and its bonus goes in the bonus power and toughness, like Archpriest of Iona.
+  'Ancestral Mask': { grants: { abilities: ['This creature gets +2/+2 for each other enchantment on the battlefield.'] } },
+  'Arachnoform': {
+    grants: { power: 2, toughness: 2, keywords: ['Reach'], allTypes: true, abilities: ['This creature is every creature type.'] },
+  },
+  'Armadillo Cloak': {
+    grants: { power: 2, toughness: 2, keywords: ['Trample'], abilities: ['Whenever this creature deals damage, you gain that much life.'] },
+  },
+  // Casting it with flash is about the card: left out.
+  'Armor of Thorns': { grants: { power: 2, toughness: 2 } },
+  // It enters when combat starts, so the color is chosen again each combat.
+  'Benevolent Blessing': { grants: { abilities: ['When this Aura enters, choose a color. This creature has protection from the chosen color.'] } },
+  'Boar Umbra': { grants: { power: 3, toughness: 3, abilities: [umbraArmor('Boar Umbra')] } },
+  // Sacrificing it only lasts the combat, like Seal of Fire.
+  'Call of the Full Moon': {
+    grants: {
+      power: 3,
+      toughness: 2,
+      keywords: ['Trample'],
+      abilities: ['At the beginning of each upkeep, if a player cast two or more spells last turn, sacrifice this Aura.'],
+      toggle: { label: 'Sacrificed', note: 'Sacrificed until combat is over.' },
+    },
+  },
+  // Returning it to its owner's hand is left out: there's no hand yet.
+  'Crown of Flames': { grants: { abilities: ['{R}: This creature gets +1/+0 until end of turn.'] } },
+  'Curiosity': { grants: { abilities: ['Whenever this creature deals damage to an opponent, you may draw a card.'] } },
+  'Dub': { grants: { power: 2, toughness: 2, keywords: ['First strike'], types: ['Knight'] } },
+  // Both when the player is white and black.
+  'Edge of the Divinity': {
+    grants: {
+      when: [
+        { colors: ['W'], then: { power: 1, toughness: 2 } },
+        { colors: ['B'], then: { power: 2, toughness: 1 } },
+      ],
+    },
+  },
+  'Eel Umbra': { grants: { power: 1, toughness: 1, abilities: [umbraArmor('Eel Umbra')] } },
+  'Feast of the Unicorn': { grants: { power: 4 } },
+  'Feather of Flight': { grants: { power: 1, keywords: ['Flying'], abilities: ['When this Aura enters, draw a card.'] } },
+  // The player is enchanted, so it gives them its own bonus.
+  'Fencer\'s Magemark': { grants: { power: 1, toughness: 1, keywords: ['First strike'] } },
+  // Like Carapace: the player comes back without it, and it returns when combat is over.
+  'Fungal Fortitude': {
+    grants: {
+      power: 2,
+      abilities: ['When you die, you come back tapped, without Fungal Fortitude. Fungal Fortitude returns when combat is over.'],
+      toggle: { label: 'Revived', note: 'Gone until combat is over: it brought you back.' },
+    },
+  },
+  'Giant Strength': { grants: { power: 2, toughness: 2 } },
+  'Gift of Fangs': { grants: { when: [{ types: ['Vampire'], then: { power: 2, toughness: 2 }, otherwise: { power: -2, toughness: -2 } }] } },
+  'Hero\'s Resolve': { grants: { power: 1, toughness: 5 } },
+  'Holy Strength': { grants: { power: 1, toughness: 2 } },
+  'Hyena Umbra': { grants: { power: 1, toughness: 1, keywords: ['First strike'], abilities: [umbraArmor('Hyena Umbra')] } },
+  'Immolation': { grants: { power: 2, toughness: -2 } },
+  'Improvised Armor': { grants: { power: 2, toughness: 5 } },
+  'Jeskai Runemark': { grants: { power: 2, toughness: 2, when: [{ colors: ['R', 'W'], then: { keywords: ['Flying'] } }] } },
+  'Lightning Talons': { grants: { power: 3, keywords: ['First strike'] } },
+  'Madcap Skills': { grants: { power: 3, keywords: ['Menace'] } },
+  'Mardu Runemark': { grants: { power: 2, toughness: 2, when: [{ colors: ['W', 'B'], then: { keywords: ['First strike'] } }] } },
+  // Going back to the hand at the end step is left out: haste only counts when combat starts.
+  'Mark of Fury': { grants: { keywords: ['Haste'] } },
+  'On Serra\'s Wings': { grants: { power: 1, toughness: 1, legendary: true, keywords: ['Flying', 'Vigilance', 'Lifelink'] } },
+  'Oracle\'s Insight': { grants: { abilities: ['{T}: Scry 1, then draw a card.'] } },
+  // Coming back to the hand is left out: a destroyed Aura is back when combat is over anyway.
+  'Rancor': { grants: { power: 2, keywords: ['Trample'] } },
+  // Runes enchant a permanent: the player is a creature, so they get the creature's part.
+  'Rune of Flight': { grants: { keywords: ['Flying'], abilities: ['When this Aura enters, draw a card.'] } },
+  'Rune of Might': { grants: { power: 1, toughness: 1, keywords: ['Trample'], abilities: ['When this Aura enters, draw a card.'] } },
+  'Rune of Mortality': { grants: { keywords: ['Deathtouch'], abilities: ['When this Aura enters, draw a card.'] } },
+  'Rune of Speed': { grants: { power: 1, keywords: ['Haste'], abilities: ['When this Aura enters, draw a card.'] } },
+  'Rune of Sustenance': { grants: { keywords: ['Lifelink'], abilities: ['When this Aura enters, draw a card.'] } },
+  'Sangrite Backlash': { grants: { power: 3, toughness: -3 } },
+  'Shadow Lance': { grants: { keywords: ['First strike'], abilities: ['{1}{B}: This creature gets +2/+2 until end of turn.'] } },
+  'Spectral Flight': { grants: { power: 2, toughness: 2, keywords: ['Flying'] } },
+  'Spider Umbra': { grants: { power: 1, toughness: 1, keywords: ['Reach'], abilities: [umbraArmor('Spider Umbra')] } },
+  'Stoneskin': { grants: { toughness: 10 } },
+  'Sultai Runemark': { grants: { power: 2, toughness: 2, when: [{ colors: ['G', 'U'], then: { keywords: ['Deathtouch'] } }] } },
+  'Temur Runemark': { grants: { power: 2, toughness: 2, when: [{ colors: ['U', 'R'], then: { keywords: ['Trample'] } }] } },
+  'Treefolk Umbra': {
+    grants: {
+      toughness: 2,
+      abilities: ['This creature assigns combat damage equal to its toughness rather than its power.', umbraArmor('Treefolk Umbra')],
+    },
+  },
+  // Regenerating reads like Carapace: the player comes back instead of dying.
+  'Trollhide': {
+    grants: {
+      power: 2,
+      toughness: 2,
+      abilities: ['{1}{G}: The next time you would die this round, you come back instead, tapped and with all your damage healed.'],
+    },
+  },
+  'Unholy Strength': { grants: { power: 2, toughness: 1 } },
+  // "Each Aura and Equipment attached to it" is what the player has on, this one included.
+  // Moving damage dealt to you onto the enchanted creature is left out: both are the player.
+  'With Great Power . . .': { grants: { perAttachment: { power: 2, toughness: 2 } } },
 
   /* ----- Items: other artifacts and enchantments. ----- */
   // Sacrificing it only lasts the combat: it's back when combat is over.

@@ -21,7 +21,8 @@ export const SYMBOLS = {
 
 export const TERMS = [
   {
-    pattern: /\b(?:when|whenever) this creature enters\b/i,
+    // An Equipment or Aura the player has on enters with them, when combat starts.
+    pattern: /\b(?:when|whenever) this (?:creature|Aura|Equipment) enters\b/i,
     title: 'Enters',
     tip: 'This happens when combat starts, and again each time you come back to the battlefield (for example after being exiled).',
   },
@@ -49,6 +50,18 @@ export const TERMS = [
     pattern: /\btarget creature can't block this turn\b/i,
     title: 'Can\'t block',
     tip: 'WIP',
+  },
+  // There's no blocking in this game yet (Flying and Reach are about defending).
+  {
+    pattern: /\b(?:un)?block(?:s|ed|ing|ers?|able)?\b/i,
+    title: 'Block',
+    tip: 'WIP: there\'s no blocking in this game yet.',
+  },
+  // Spells are cast on your own turn, so their "until end of turn" lasts the round.
+  {
+    pattern: /\buntil end of round\b|\bthis round\b/i,
+    title: 'Round',
+    tip: 'A round goes from your turn until your next one starts: every player and monster takes a turn in it.',
   },
   {
     pattern: /\bprepared\b/i,

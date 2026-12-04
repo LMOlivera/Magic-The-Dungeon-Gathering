@@ -19,7 +19,7 @@ import { combineManaCosts, devotion } from '../shared/mana.js';
 import { CARD_RULES } from '../rules/cards.js';
 import { addKeywords } from '../rules/keywords.js';
 import { newTransform } from './transform.js';
-import { kindOf, grantsOf } from './gear.js';
+import { kindOf, grantsOf, spellText } from './gear.js';
 
 export const COLOR_ORDER = ['W', 'U', 'B', 'R', 'G'];
 export const COLOR_NAMES = { W: 'white', U: 'blue', B: 'black', R: 'red', G: 'green' };
@@ -174,7 +174,7 @@ export function describeColors(colors) {
 export function absorbPreview(player, card, choices = {}) {
   const face = frontFace(card);
   const kind = kindOf(card);
-  if (kind !== 'creature') return gearPreview(player, card, face, kind);
+  if (kind !== 'creature') return gearPreview(player, card, face, kind, choices);
   const x = chosenX(choices.x);
   const text = textToAbsorb(card, x);
   // Nothing is cast here: the X the player picked is that much generic mana.
@@ -213,10 +213,14 @@ export function absorbPreview(player, card, choices = {}) {
  * absorbPreview for a card that isn't a creature: only its colors and cost change the
  * card itself, and a spell only its colors.
  */
-function gearPreview(player, card, face, kind) {
+function gearPreview(player, card, face, kind, choices) {
   const grants = kind === 'equipment' || kind === 'aura' || kind === 'item' ? grantsOf(face.name) : null;
   const keywords = player.keywords || [];
   const isSpell = kind === 'spell';
+  // An Equipment with {X} (Sigil of Distinction): X is that much generic mana, as with creatures.
+  const chooseX = Boolean(grants) && textToAbsorb(card).chooseX;
+  const x = chooseX ? chosenX(choices.x) : 0;
+  const cost = chooseX ? face.manaCost.replace(/\{X\}/gi, `{${x}}`) : face.manaCost;
   return {
     name: face.name,
     addPower: 0,
@@ -224,7 +228,7 @@ function gearPreview(player, card, face, kind) {
     rawPower: face.power,
     rawToughness: face.toughness,
     colors: mergeColors(player.colors, card.colors || []),
-    manaCost: isSpell ? player.manaCost : combineManaCosts(player.manaCost, face.manaCost),
+    manaCost: isSpell ? player.manaCost : combineManaCosts(player.manaCost, cost),
     newTypes: [],
     cardTypes: player.cardTypes || [],
     keywords: [],
@@ -235,15 +239,15 @@ function gearPreview(player, card, face, kind) {
     transform: null,
     bonus: null,
     bonusNote: null,
-    chooseX: false,
-    x: 0,
+    chooseX,
+    x,
     hasText: Boolean(face.text.trim()),
-    // A spell is cast as printed; an Equipment or Aura needs its entry in rules/cards.js.
+    // A spell reads as in rules/spells.js or as printed; an Equipment or Aura needs its entry in rules/cards.js.
     textReviewed: kind === 'spell' || Boolean(grants),
     kind,
     grants,
     spell: kind === 'spell'
-      ? { id: card.id, name: face.name, manaCost: face.manaCost, typeLine: face.typeLine, text: face.text, cast: false }
+      ? { id: card.id, name: face.name, manaCost: face.manaCost, typeLine: face.typeLine, text: spellText(face.name, face.text), cast: false, exiled: false }
       : null,
   };
 }
@@ -256,7 +260,8 @@ function gearPreview(player, card, face, kind) {
 export function absorbCard(player, card, choices = {}) {
   const preview = absorbPreview(player, card, choices);
   if (preview.kind === 'creature') return absorbCreature(player, card, choices);
-  const entry = { id: card.id, name: preview.name };
+  // The X picked stays on the Equipment: what it grants depends on it.
+  const entry = preview.chooseX ? { id: card.id, name: preview.name, x: preview.x } : { id: card.id, name: preview.name };
   return {
     ...player,
     colors: preview.colors,

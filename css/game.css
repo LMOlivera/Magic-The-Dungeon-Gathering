@@ -1,0 +1,123 @@
+/* The Game screen (game/view.js): a new game's party size, then the room and its monsters. */
+
+.game { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+/* "Back to start" on the left, "Instructions" on the right. */
+.game__nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; align-self: stretch; }
+.game__instructions { display: inline-flex; align-items: center; gap: 6px; }
+.game__instructions .icon { flex: none; }
+.game h2 { margin: 12px 0 0; font-family: var(--font-display); font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; line-height: 1; }
+
+/* ---------- New game ---------- */
+.game__setup { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.game__setup .note { margin: 0; color: var(--ash); }
+
+.stepper { display: grid; width: 100%; grid-template-columns: 52px 3.5em 52px 1fr; grid-template-areas: "label label label label" "down value up ."; align-items: center; gap: 10px; }
+.stepper__label { grid-area: label; font-size: 1.25rem; font-weight: 500; }
+.stepper__step { min-width: 52px; min-height: 52px; padding: 0; font-size: 1.5rem; line-height: 1; }
+.stepper__step:first-of-type { grid-area: down; }
+.stepper__step:last-of-type { grid-area: up; }
+.stepper__value { grid-area: value; font-family: var(--font-display); font-size: 2.5rem; font-weight: 600; text-align: center; }
+
+/* ---------- The room ---------- */
+.game__room { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+.room__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.room__title { margin: 0; color: var(--torch); font-family: var(--font-display); font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 600; line-height: 1; }
+.room__meta { margin: 0; color: var(--ash); }
+
+/* The whole card is shown, never cropped or stretched: the image keeps its own 488x680 shape.
+   Big enough to read across the table, as many columns as fit. */
+.monsters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 42vw), 1fr));
+  gap: clamp(12px, 3vw, 28px);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* deal and pulse are the booster's keyframes (css/booster.css). */
+.monster { animation: deal 0.35s ease-out calc(var(--i, 0) * 0.09s) backwards; }
+.monster__card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 488 / 680;
+  border-radius: 4.75% / 3.5%;
+  background: var(--stone-800);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+.monster__card img { display: block; width: 100%; height: 100%; border-radius: inherit; opacity: 0; transition: opacity 0.25s; }
+.monster__card.is-loaded img { opacity: 1; }
+.monster__card:not(.is-loaded) { animation: pulse 1.1s ease-in-out infinite; }
+
+.monster__fallback-name, .monster__fallback-type, .monster__fallback-stats, .monster__fallback-note { display: block; padding: 0 12px; text-align: center; overflow-wrap: anywhere; }
+.monster__fallback-name { padding-top: 30%; font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; line-height: 1.1; }
+.monster__fallback-type { margin-top: 8px; color: var(--ash); }
+.monster__fallback-stats { margin-top: 8px; font-size: 1.5rem; font-weight: 700; }
+.monster__fallback-note { margin-top: 16px; color: var(--torch); font-size: 0.875rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .monster, .monster__card:not(.is-loaded) { animation: none; }
+  .monster__card img { transition: none; }
+}
+
+/* ---------- Each monster's power and toughness ---------- */
+/* Like the Player Card's Status trackers: a box each, label on top, − value + below. */
+.monster { display: flex; flex-direction: column; gap: 10px; min-width: 0; container-type: inline-size; }
+.monster__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* A narrow card (two columns on a phone): one tracker under the other. */
+@container (max-width: 300px) {
+  .monster__stats { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+.stat {
+  display: grid;
+  grid-template-columns: 40px minmax(2em, 1fr) 40px;
+  grid-template-areas: "label label label" "down value up";
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 8px 10px;
+  border: 1px solid rgba(236, 227, 210, 0.12);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.stat__label { grid-area: label; color: var(--bone); font-size: 0.875rem; font-weight: 500; text-align: center; }
+.stat__step { min-width: 40px; min-height: 40px; padding: 0; border-color: rgba(236, 227, 210, 0.2); background: rgba(0, 0, 0, 0.3); font-size: 1.25rem; line-height: 1; }
+.stat__step:first-of-type { grid-area: down; }
+.stat__step:last-of-type { grid-area: up; }
+.stat__step:last-of-type:not(:disabled) { border-color: rgba(240, 162, 59, 0.6); color: var(--torch); }
+.stat__step:not(:disabled):hover { border-color: var(--torch); }
+.stat__value { grid-area: value; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* A monster at 0 toughness: greyed, with a badge. Its trackers still work, to undo a slip. */
+.monster__badge {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  display: none;
+  padding: 4px 14px 6px;
+  border: 2px solid var(--ember);
+  border-radius: 4px;
+  background: rgba(21, 17, 14, 0.85);
+  color: #f08a5d;
+  font-family: var(--font-heading);
+  font-size: clamp(0.875rem, 2.2vw, 1.125rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+.monster.is-defeated .monster__badge { display: flex; flex-direction: column; align-items: center; }
+/* Under "Defeated": the XP the player who killed it earns. */
+.monster__xp { margin-top: 2px; color: var(--torch); font-family: var(--font-body); font-size: 0.8em; font-weight: 700; letter-spacing: 0.02em; text-transform: none; }
+.monster.is-defeated .monster__card img { filter: grayscale(1) brightness(0.55); }
+.monster.is-defeated .stat__value { color: var(--ash); }
+
+.room__status { margin: 0; color: var(--ash); }
+
+/* ---------- Continue or new game ---------- */
+.game__resume { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.resume__title { margin: 0; color: var(--torch); font-family: var(--font-display); font-size: clamp(1.75rem, 5vw, 2.5rem); font-weight: 600; line-height: 1; }
+.resume__text { margin: 0 0 6px; color: var(--ash); }

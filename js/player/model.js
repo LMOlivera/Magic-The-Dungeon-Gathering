@@ -1,5 +1,5 @@
 import { transformedFace, shownTransform } from './transform.js';
-import { attachedEffects } from './gear.js';
+import { attachedEffects, withoutKeywords } from './gear.js';
 import { addKeywords } from '../rules/keywords.js';
 import { devotionBonus } from './absorb.js';
 import { newStart, START_POINTS } from './start.js';
@@ -24,9 +24,7 @@ export function cleanName(raw) {
 export function newPlayer(name, now = new Date()) {
   return {
     version: SAVE_VERSION,
-    name,
-    // No longer used: the name can change each time the card absorbs one (withName).
-    nameLocked: true,
+    name,                 // the player can rename it anytime by clicking it on the card (withName)
     artChosen: false,     // false until the player uploads, takes or skips a photo
     hasArt: false,        // a cropped photo is in the image store
     hasArtSource: false,  // so is the uncropped original, so the crop can be redone
@@ -66,7 +64,7 @@ export function withBooster(player, cardIds, level = null) {
 }
 
 /**
- * The player renamed their card, which they can do each time it absorbs a card.
+ * The player renamed their card, which they can do anytime by clicking its name on the card.
  * An empty name keeps the one they had.
  */
 export function withName(player, raw) {
@@ -129,11 +127,13 @@ export function toCardData(player, artUrl, transformArt = []) {
     placeholderName: 'Human',
     cost: player.manaCost,
     colors: player.colors,
-    cardTypes: player.cardTypes,
-    types: player.types,
+    // An Aura can make the player legendary (On Serra's Wings) or add a creature type (Dub).
+    cardTypes: gear.legendary && !(player.cardTypes || []).includes('Legendary') ? ['Legendary', ...(player.cardTypes || [])] : player.cardTypes,
+    types: [...player.types, ...gear.types],
     power: player.power + (player.counters || 0) + (player.bonusPower || 0) + face.power + gear.power + devoted.power,
     toughness: player.toughness + (player.counters || 0) + (player.bonusToughness || 0) + face.toughness + gear.toughness + devoted.toughness,
-    keywords: addKeywords(face.keywords, gear.keywords),
+    // What an attachment takes away goes last, so nothing else gives it back (Colossus Hammer and flying).
+    keywords: withoutKeywords(addKeywords(face.keywords, gear.keywords), gear.loses),
     abilities: [...face.abilities, ...gear.abilities.filter((ability) => !face.abilities.includes(ability))],
     flavor: player.flavor,
     artUrl: (other && other.hasArt ? transformArt[shown] : artUrl) || null,

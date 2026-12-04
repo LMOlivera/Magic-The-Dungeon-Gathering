@@ -38,6 +38,7 @@ function colorList(text) {
 const WITH_WORDS = [
   ['Protection from ', (what) => `${colorList(what)} instants and sorceries can't target you or deal damage to you. It only works against instants and sorceries: you can still attack, deal damage and be attacked.`],
   ['Partner with ', () => 'WIP'], // Commander deck-building; to be defined
+  ['Hexproof from ', () => 'WIP'], // to be defined, like Hexproof
 ];
 
 export const KEYWORDS = {
@@ -56,6 +57,8 @@ export const KEYWORDS = {
   Persist: 'When you die, if you have no -1/-1 counters, you come back with a -1/-1 counter.',
   Defender: 'WIP', // to be defined
   Menace: 'WIP', // to be defined
+  Hexproof: 'WIP', // to be defined
+  Shroud: 'WIP', // to be defined
   Bushido: (n) => `Whenever you attack or are attacked, you get +${n}/+${n} until end of turn.`,
   Flash: 'When combat starts, you act first, even before creatures with haste. You only act first on the first turn of combat. You still roll initiative.',
   Haste: 'When combat starts, you go before everyone without haste. Everyone with haste rolls a d20 too, to set the order among them.',

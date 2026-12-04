@@ -124,10 +124,9 @@ test('helpers', () => {
   assert.ok(isCreatureCard(creature('Dryad Arbor', { type: 'Land Creature — Forest Dryad' })));
 });
 
-test('every creature in the level 1 pool can be absorbed', async () => {
-  const { cards } = JSON.parse(readFileSync(new URL('../data/level1.json', import.meta.url), 'utf8'));
-  const creatures = cards.filter(isCreatureCard);
-  assert.equal(creatures.length, 64);
+test('every creature of the first pick can be absorbed, one after another', async () => {
+  const creatures = firstCards.filter(isCreatureCard);
+  assert.equal(creatures.length, 111);
   let player = newPlayer('Ana');
   for (const card of creatures) {
     const preview = absorbPreview(player, card);
@@ -140,7 +139,7 @@ test('every creature in the level 1 pool can be absorbed', async () => {
   const total = creatures.reduce((sum, card) => sum + manaValue(frontFace(card).manaCost), 0);
   assert.equal(manaValue(player.manaCost), total);
   assert.deepEqual(player.colors, ['W', 'U', 'B', 'R', 'G']);
-  assert.equal(player.absorbed.length, 64);
+  assert.equal(player.absorbed.length, 111);
   assert.equal(new Set(player.types).size, player.types.length, 'no repeated types');
 });
 
@@ -172,12 +171,33 @@ test('rules text nobody has decided about gives nothing yet', () => {
   assert.equal(textToAbsorb(turtle).reviewed, true, 'no text, nothing to decide');
 });
 
-test('rules/cards.js only uses defined keywords and names cards of the pools', () => {
-  const cards = ['level1', 'akashicos'].flatMap((pool) => JSON.parse(readFileSync(new URL(`../data/${pool}.json`, import.meta.url), 'utf8')).cards);
+/**
+ * Cards of the old test pool (level1.txt, data/level1.json, removed). Nobody can get them
+ * anymore, but cards saved before may have absorbed them: an Equipment or Aura is read
+ * from its rules every time the card is drawn, so their rules stay.
+ */
+const OLD_POOL = new Set([
+  'Akki Ember-Keeper', 'Alseid of Life\'s Bounty', 'Ankle Biter', 'Arboreal Grazer', 'Arcbound Javelineer', 'Arcbound Mouser',
+  'Arcbound Worker', 'Archpriest of Iona', 'Ardent Recruit', 'Armored Armadillo', 'Assassin Initiate', 'Blazing Rootwalla',
+  'Bloodcrazed Goblin', 'Boggart Cursecrafter', 'Captivating Vampire', 'Champion of the Parish', 'Arc Spitter', 'Blinding Powder',
+  'Bronze Sword', 'Cathar\'s Shield', 'Honed Khopesh', 'Arcane Flight', 'Cartouche of Zeal', 'Deviant Glee', 'Flowstone Blade',
+  'Mark of the Vampire', 'Predator\'s Gambit', 'Sadistic Glee', 'Seal of Fire', 'Cloudshredder Sliver', 'Cordial Vampire',
+  'Devoted Retainer', 'Doomed Traveler', 'Dragon Sniper', 'Dropkick Bomber', 'Dryad Arbor', 'Earth Kingdom Protectors',
+  'Fanatical Firebrand', 'Forge Devil', 'Goblin Arsonist', 'Goblin Champion', 'Goblin Gaveleer', 'Goblin Instigator',
+  'Goblin Swine-Rider', 'Guul Draz Vampire', 'Heart Sliver', 'Hemosymbic Mite', 'Hollowhenge Scavenger', 'Icatian Javelineers',
+  'Kavaron Harrier', 'Knucklebone Witch', 'Kor Duelist', 'Lancer Sliver', 'Monoist Sentry', 'Muscle Sliver', 'Myr Scrapling',
+  'Nested Shambler', 'Oathsworn Vampire', 'Ornithopter', 'Phyrexian Dreadnought', 'Plated Sliver', 'Putrid Goblin',
+  'Sinew Sliver', 'Smitten Swordmaster', 'Spinneret Sliver', 'Spitfire Handler', 'Stingerquill Voxmancer', 'Striking Sliver',
+  'Vampire Lacerator', 'Vampire Slayer', 'Venom Sliver', 'Voracious Vampire', 'Winged Sliver',
+]);
+
+test('rules/cards.js only uses defined keywords and names cards of the pools', async () => {
+  const { grantedKeywords } = await import('../js/player/gear.js');
+  const cards = ['akashicos', 'akashicos_artifacts_enchantments'].flatMap((pool) => JSON.parse(readFileSync(new URL(`../data/${pool}.json`, import.meta.url), 'utf8')).cards);
   const names = new Set(cards.flatMap((poolCard) => [poolCard.name, ...(poolCard.faces || []).map((face) => face.name)]));
   for (const [name, rules] of Object.entries(CARD_RULES)) {
-    assert.ok(names.has(name), `${name} is not in the pool`);
-    for (const keyword of [...(rules.keywords || []), ...(rules.grants?.keywords || [])]) {
+    assert.ok(names.has(name) || OLD_POOL.has(name), `${name} is not in the pool`);
+    for (const keyword of [...(rules.keywords || []), ...grantedKeywords(rules.grants)]) {
       assert.ok(keywordRule(keyword), `${name}: ${keyword} has no rule in rules/keywords.js`);
     }
   }

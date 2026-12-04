@@ -3,9 +3,10 @@
  * A browser can keep several cards. With none, the page starts a new one; with
  * some, it opens on the menu of cards ("Your cards") to play, delete or make one.
  * Flow of a new card: name it, pick its art, then the finished sheet, where the
- * player picks their first card from every card in data/akashicos.json. Once the
- * card has absorbed something the page shows only the card, and boosters come
- * from data/level1.json.
+ * player picks their first card from every card in data/akashicos.json, then spends
+ * the starting points left on spells from data/akashicos_spells.json. Once the card
+ * has absorbed something the page is the character sheet, and boosters come with
+ * each level (player/level.js): spells on even levels, creatures on odd ones.
  *
  * Everything stays in this browser, under the keys of player/roster.js: the list
  * of cards and each card's sheet in localStorage, the photos in the image store.
@@ -26,7 +27,8 @@ import {
   picksSpells, cardPoints, maxX, affordableCreatures, startSpells, withStartPick, withStartDone,
 } from './start.js';
 import {
-  describeGrants, grantsOf, withoutAttachment, withDestroyed, withOff, putBackOn, withSpellCast, returnSpells,
+  describeGrants, grantedKeywords, grantsOf, withoutAttachment, withDestroyed, withOff, putBackOn, withSpellCast, returnSpells,
+  spellText, recastOf, spellUses, withSpellRecast,
 } from './gear.js';
 import {
   attachmentsOf, inheritedCreatures, emptySlots, xpSegments, printedStats, MIN_ATTACHMENT_SLOTS, MIN_CREATURE_SLOTS,
@@ -53,9 +55,10 @@ const FLIP_MS = 600; // .card.is-flipping in css/player.css
 const FALLBACK_ART_RATIO = 1.37; // .card__art aspect-ratio in css/card.css
 const FIRST_POOL_URL = 'data/akashicos.json'; // the first card is picked from all of these
 const SPELLS_POOL_URL = 'data/akashicos_spells.json'; // then spells, with the points left (player/start.js)
-// Every pool in data/: for the board's images (older cards used level1.json), and for the
-// attachment booster. A new pool file goes here too.
-const DATA_POOL_URLS = [FIRST_POOL_URL, SPELLS_POOL_URL, 'data/level1.json'];
+const ATTACHMENTS_POOL_URL = 'data/akashicos_artifacts_enchantments.json'; // Equipment and Auras
+// Every pool in data/: for the board's images, and for the attachment booster.
+// A new pool file goes here too.
+const DATA_POOL_URLS = [FIRST_POOL_URL, SPELLS_POOL_URL, ATTACHMENTS_POOL_URL];
 
 export async function initPlayerView() {
   const card = $('pc-card');
@@ -186,6 +189,7 @@ export async function initPlayerView() {
   function drawCard() {
     const data = toCardData(player || newPlayer(cleanName(nameInput.value)), artUrl, transformArtUrls);
     renderCard(card, data);
+    makeNameEditable();
     renderCardText(data);
   }
 
@@ -325,7 +329,7 @@ export async function initPlayerView() {
         const data = toCardData(sheet);
         info.append(
           el('strong', 'roster__name', sheet.name),
-          el('span', 'roster__line', `${typeLineOf(sheet)} \u00b7 ${data.power}/${data.toughness}`),
+          el('span', 'roster__line', `${typeLineOf(data)} \u00b7 ${data.power}/${data.toughness}`),
           el('span', 'roster__line', `${(sheet.absorbed || []).length} cards absorbed`),
         );
         if (sheet.hasArt) {
@@ -608,11 +612,19 @@ export async function initPlayerView() {
   function loadCardIndex() {
     if (cardIndexLoading) return;
     cardIndexLoading = Promise.all(DATA_POOL_URLS.map((url) => loadPool(url).catch(() => null))).then((pools) => {
+      if (pools.every((pool) => !pool)) {
+        // Offline: try again on the next render, or when the connection is back. Not by
+        // rendering now: render() loads the index, so that would retry in a loop.
+        cardIndexLoading = null;
+        return;
+      }
       for (const pool of pools) for (const poolCard of pool || []) if (!cardById.has(poolCard.id)) cardById.set(poolCard.id, poolCard);
-      if (pools.every((pool) => !pool)) cardIndexLoading = null; // offline: try again on the next render
       if (player) render();
     });
   }
+  window.addEventListener('online', () => {
+    if (player && !cardById.size) loadCardIndex();
+  });
 
   /** A card image from Scryfall, or nothing when it's not known or doesn't load. size: 'small', 'normal' or 'artCrop'. */
   function cardImage(poolCard, size) {
@@ -695,16 +707,38 @@ export async function initPlayerView() {
     if (detailDialog.open) renderDetail();
   }
 
-  function castButton(spell, index) {
-    const cast = el('button', spell.cast ? 'action action--quiet spell__cast' : 'action spell__cast', spell.cast ? 'Take back' : 'Cast');
-    cast.type = 'button';
-    cast.addEventListener('click', () => {
+  function spellButton(label, quiet, change) {
+    const button = el('button', quiet ? 'action action--quiet spell__cast' : 'action spell__cast', label);
+    button.type = 'button';
+    button.addEventListener('click', () => {
       if (animating) return;
-      player = withSpellCast(player, index, !spell.cast);
+      player = change(player);
       save();
       render();
     });
-    return cast;
+    return button;
+  }
+
+  /**
+   * Cast, then (for a spell with Flashback...) cast it again from the graveyard; "Take back"
+   * undoes the last step, for a mistaken tap.
+   */
+  function castButtons(spell, index) {
+    const recast = recastOf(spell.name);
+    if (!spell.cast) return [spellButton('Cast', false, (p) => withSpellCast(p, index, true))];
+    if (spell.exiled) return [spellButton('Take back', true, (p) => withSpellRecast(p, index, false))];
+    const takeBack = spellButton('Take back', true, (p) => withSpellCast(p, index, false));
+    return recast ? [spellButton(recast, false, (p) => withSpellRecast(p, index, true)), takeBack] : [takeBack];
+  }
+
+  /** Where the spell is this combat, or null when it's ready. */
+  function spellNote(spell) {
+    if (spell.exiled) return 'Exiled until combat is over.';
+    if (!spell.cast) return null;
+    const recast = recastOf(spell.name);
+    return recast
+      ? `In the graveyard until combat is over. ${recast} lets you cast it once more.`
+      : 'In the graveyard until combat is over.';
   }
 
   /** One spell in the spellbook: its card, cost, text, whether it's ready, and Cast. */
@@ -720,18 +754,20 @@ export async function initPlayerView() {
     const head = el('div', 'spell__head');
     head.append(el('strong', 'spell__name', spell.name), manaCostNode(spell.manaCost));
     info.append(head, el('span', 'spell__type', spell.typeLine || ''));
-    for (const line of String(spell.text || '').split('\n')) {
+    for (const line of spellText(spell.name, spell.text).split('\n')) {
       const paragraph = el('p', 'spell__text');
       paragraph.append(...abilityNodes(line));
       info.append(paragraph);
     }
-    if (spell.cast) info.append(el('p', 'spell__note', 'In the graveyard until combat is over.'));
+    const note = spellNote(spell);
+    if (note) info.append(el('p', 'spell__note', note));
 
     const side = el('div', 'spell__side');
-    const uses = el('span', 'spell__uses', spell.cast ? '0/1' : '1/1');
-    uses.title = spell.cast ? 'Cast this combat' : 'Ready to cast';
+    const { left, total } = spellUses(spell);
+    const uses = el('span', 'spell__uses', `${left}/${total}`);
+    uses.title = left ? `Can be cast ${left === 1 ? 'once' : 'twice'} more this combat` : 'Cast this combat';
     uses.setAttribute('aria-label', uses.title);
-    side.append(uses, castButton(spell, index));
+    side.append(uses, ...castButtons(spell, index));
     row.append(thumb, info, side);
     return row;
   }
@@ -789,12 +825,14 @@ export async function initPlayerView() {
     const { list, index, kind } = entry;
     const grants = grantsOf(entry.name) || {};
     const info = [el('p', 'detail__kind', KIND_LABELS[kind])];
-    const summary = describeGrants(entry.name);
+    const summary = describeGrants(entry.name, entry.x);
     if (summary) info.push(el('p', 'detail__summary', `Gives you ${summary}.`));
     for (const ability of grants.abilities || []) info.push(textLine(ability));
     if (entry.destroyed) info.push(el('p', 'detail__note', 'Destroyed until combat is over: it gives you nothing meanwhile.'));
     else if (entry.off && grants.toggle) info.push(el('p', 'detail__note', grants.toggle.note));
-    info.push(el('p', 'detail__note', '\u201cDestroy\u201d takes it away until combat is over. \u201cRemove\u201d takes it off your card for good.'));
+    info.push(el('p', 'detail__note', grants.indestructible
+      ? 'Indestructible: nothing can destroy it. \u201cRemove\u201d takes it off your card for good.'
+      : '\u201cDestroy\u201d takes it away until combat is over. \u201cRemove\u201d takes it off your card for good.'));
 
     const change = (next) => {
       player = next;
@@ -811,7 +849,7 @@ export async function initPlayerView() {
           change(withOff(player, list, index, !entry.off));
         }));
       }
-      actions.push(detailButton('Destroy', 'action', () => change(withDestroyed(player, list, index, true))));
+      if (!grants.indestructible) actions.push(detailButton('Destroy', 'action', () => change(withDestroyed(player, list, index, true))));
     }
     actions.push(detailButton('Remove', 'action action--quiet', () => {
       if (!confirm(`Remove ${entry.name} from your card for good? You lose what it gives you; the colors and cost it added stay.`)) return;
@@ -845,9 +883,12 @@ export async function initPlayerView() {
     if (!spell) return null;
     const head = el('p', 'detail__kind');
     head.append(spell.typeLine || '', ' ', manaCostNode(spell.manaCost));
-    const info = [head, ...String(spell.text || '').split('\n').map((line) => textLine(line))];
-    info.push(el('p', 'detail__note', spell.cast ? 'In the graveyard until combat is over.' : 'Ready: it can be cast once this combat.'));
-    return { title: spell.name, card: cardById.get(spell.id), info, actions: [castButton(spell, index)] };
+    const info = [head, ...spellText(spell.name, spell.text).split('\n').map((line) => textLine(line))];
+    const ready = recastOf(spell.name)
+      ? `Ready: it can be cast once this combat, and once more with ${recastOf(spell.name).toLowerCase()}.`
+      : 'Ready: it can be cast once this combat.';
+    info.push(el('p', 'detail__note', spellNote(spell) || ready));
+    return { title: spell.name, card: cardById.get(spell.id), info, actions: castButtons(spell, index) };
   }
 
   /* Phones: the spellbook and status share a sheet, one tab each. Wide screens show both. */
@@ -909,7 +950,8 @@ export async function initPlayerView() {
   /**
    * One row per card that transforms. With more than one, each button names its card,
    * "Transform (Cecil)", so the player knows which one turns over. Its other face is
-   * named, and given art, on the rename screen after absorbing a card.
+   * named, and given art, on the rename screen (clicking the card's name), and named
+   * right after absorbing the card.
    */
   function renderTransforms() {
     const transforms = player.transforms || [];
@@ -932,17 +974,20 @@ export async function initPlayerView() {
     return short.map((name, i) => (short.filter((other) => other === name).length > 1 ? transforms[i].front : name));
   }
 
-  /* ----- Renaming: each time the card absorbs one ----- */
+  /* ----- Renaming: clicking the card's name, or absorbing a card that transforms ----- */
   // The card's name, and the name and art of each other face (cards that transform).
   const renameDialog = $('pc-rename');
   const renameInput = $('pc-rename-name');
   const faceInput = (index) => $(`pc-rename-face-${index}`);
+  let renameOnly = null; // the index of the one other face being named, or null for every name
 
   /** One section per other face: its name, and its art. Typed names survive a redraw (after new art). */
   function renderRenameFaces() {
     const transforms = (player && player.transforms) || [];
     const typed = transforms.map((entry, index) => (faceInput(index) ? faceInput(index).value : entry.name || ''));
-    const sections = transforms.map((entry, index) => {
+    const sections = [];
+    transforms.forEach((entry, index) => {
+      if (renameOnly !== null && index !== renameOnly) return;
       const section = el('fieldset', 'rename-face');
       const legend = el('legend', null, `When transformed into ${entry.back}`);
       const field = el('div', 'field');
@@ -979,28 +1024,41 @@ export async function initPlayerView() {
           setTransformArtUrl(index, null);
           save();
           renderRenameFaces();
+          if (!animating) render();
         });
         actions.append(same);
       }
       section.append(legend, field, art, actions);
-      return section;
+      sections.push(section);
     });
     $('pc-rename-faces').replaceChildren(...sections);
     $('pc-rename-faces').hidden = !sections.length;
-    $('pc-rename-go').textContent = sections.length ? 'Save the names' : 'Rename';
-    $('pc-rename-keep').textContent = sections.length ? 'Keep the names' : 'Keep the name';
   }
 
-  /** Asks whether to rename the card after absorbing `absorbedName`; resolves once the dialog is closed. */
-  function askRename(absorbedName) {
-    $('pc-rename-intro').textContent = `${player.name} absorbed ${absorbedName}. You can give your card a new name, or keep the one it has.`;
+  /**
+   * Opens the rename screen; resolves once it's closed. only: the index of the one other
+   * face to name (just after absorbing its card), or null for every name at once.
+   */
+  function openRename(only = null) {
+    renameOnly = only;
+    const entry = only === null ? null : player.transforms[only];
+    $('pc-rename-title').textContent = entry ? `Name your other face?` : 'Rename your card';
+    $('pc-rename-intro').textContent = entry
+      ? `${entry.front} transforms into ${entry.back}. You can give that face a name of its own, or keep your usual one. You can change it later by clicking your card's name.`
+      : (player.transforms || []).length
+        ? 'Your card\'s name, and a name for each face it can transform into.'
+        : '';
+    $('pc-rename-intro').hidden = !$('pc-rename-intro').textContent;
+    // Naming only the other face: the card's own name isn't asked (nor required).
+    $('pc-rename-main').hidden = only !== null;
+    renameInput.disabled = only !== null;
     renameInput.value = player.name;
     $('pc-rename-faces').replaceChildren(); // fresh fields from the save
     renderRenameFaces();
     return new Promise((resolve) => {
       renameDialog.addEventListener('close', resolve, { once: true });
       renameDialog.showModal();
-      renameInput.select();
+      (only === null ? renameInput : faceInput(only)).select();
     });
   }
   // The other faces show the card's name when they have none of their own.
@@ -1010,16 +1068,40 @@ export async function initPlayerView() {
   });
   $('pc-rename-form').addEventListener('submit', (event) => {
     event.preventDefault();
-    let renamed = withName(player, renameInput.value);
+    let renamed = renameInput.disabled ? player : withName(player, renameInput.value);
     (renamed.transforms || []).forEach((_, index) => {
       if (faceInput(index)) renamed = withTransformName(renamed, index, faceInput(index).value);
     });
     player = renamed;
     save();
     renameDialog.close();
+    if (!animating) render();
   });
   // Escape keeps the names too. Art chosen for a face is already kept.
   $('pc-rename-keep').addEventListener('click', () => renameDialog.close());
+
+  /** The name on the card is a button that opens the rename screen. */
+  function makeNameEditable() {
+    const nameEl = card.querySelector('.card__name');
+    if (!nameEl || !player) return;
+    nameEl.classList.add('card__name--edit');
+    nameEl.setAttribute('role', 'button');
+    nameEl.tabIndex = 0;
+    nameEl.title = `${nameEl.title ? `${nameEl.title} — ` : ''}click to rename`;
+    nameEl.setAttribute('aria-label', `Rename ${nameEl.textContent}`);
+  }
+  const renameFromCard = () => {
+    if (!player || animating || renameDialog.open) return;
+    openRename();
+  };
+  card.addEventListener('click', (event) => {
+    if (event.target.closest('.card__name--edit')) renameFromCard();
+  });
+  card.addEventListener('keydown', (event) => {
+    if (!event.target.closest('.card__name--edit') || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    renameFromCard();
+  });
 
   /* ----- Starting points: a creature, then spells (player/start.js) ----- */
   const points = (n) => `${n} point${n === 1 ? '' : 's'}`;
@@ -1320,7 +1402,7 @@ export async function initPlayerView() {
       changeRow('Power / toughness', `${now.power}/${now.toughness}`, `${then.power}/${then.toughness}`),
       changeRow('Colors', capital(describeColors(player.colors)), capital(describeColors(after.colors))),
       changeRow('Mana cost', () => manaCostNode(player.manaCost), () => manaCostNode(after.manaCost), player.manaCost === after.manaCost),
-      changeRow('Type', typeLineOf(player), typeLineOf(after)),
+      changeRow('Type', typeLineOf(now), typeLineOf(then)),
     );
     if (spendsPoints()) {
       const left = player.start.points;
@@ -1366,10 +1448,10 @@ export async function initPlayerView() {
         item: 'You keep it with your Equipment. Sacrificing it only lasts the combat: it\u2019s back when combat is over.',
         aura: 'You enchant yourself with it, for good.',
       }[preview.kind];
-      const summary = describeGrants(preview.name);
+      const summary = describeGrants(preview.name, preview.chooseX ? preview.x : undefined);
       item.append(el('strong', null, summary ? `${preview.name}: ${summary}` : preview.name), ` \u2014 ${how}`);
       items.push(item);
-      for (const keyword of preview.grants.keywords || []) {
+      for (const keyword of grantedKeywords(preview.grants)) {
         const line = el('li');
         line.append(el('strong', null, keyword), ` \u2014 ${keywordRule(keyword) || 'Not defined yet.'}`);
         items.push(line);
@@ -1382,7 +1464,12 @@ export async function initPlayerView() {
     }
     if (preview.spell) {
       const item = el('li');
-      item.append(el('strong', null, 'It joins your spell list'), ' \u2014 Cast it once per combat; after that it\u2019s in the graveyard until combat is over.');
+      const recast = recastOf(preview.spell.name);
+      item.append(
+        el('strong', null, 'It joins your spell list'),
+        ' \u2014 Cast it once per combat; after that it\u2019s in the graveyard until combat is over.',
+        recast ? ` ${recast} lets you cast it once more from there; then it\u2019s exiled until combat is over.` : '',
+      );
       items.push(item);
       for (const line of preview.spell.text.split('\n')) {
         const text = el('li');
@@ -1491,9 +1578,10 @@ export async function initPlayerView() {
     // From here the animation owns the card, so nothing draws the new values early.
     animating = true;
 
-    // Each card absorbed is a chance to rename the player's card, and its other faces
-    // (cards that transform). The card is already saved, so a reload now loses nothing.
-    await askRename(absorbPreview(before, creature).name);
+    // A card that transforms: the player may name its other face (and give it art) now.
+    // The card is already saved, so a reload now loses nothing.
+    const hadTransforms = (before.transforms || []).length;
+    if ((player.transforms || []).length > hadTransforms) await openRename(hadTransforms);
 
     // Switch to the card-only page, then load the new values into the card.
     render();

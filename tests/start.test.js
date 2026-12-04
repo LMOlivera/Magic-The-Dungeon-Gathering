@@ -35,12 +35,12 @@ test('a card costs its mana value, and a picked X costs points too', () => {
   assert.equal(cardPoints(spell('Banefire')), 1, 'a spell X is paid when it is cast, not with points');
 });
 
-test('the spells offered share a color with the creature and fit the points left', () => {
+test('the spells offered are of the creature colors and fit the points left', () => {
   const player = pick(newPlayer('Ana'), creature('Thalia, Guardian of Thraben')); // {1}{W}
   assert.deepEqual(player.start, { points: 3, colors: ['W'] });
   const offered = startSpells(spells, player);
   assert.ok(offered.length);
-  for (const card of offered) assert.ok(card.colors.includes('W') && card.manaValue <= 3, card.name);
+  for (const card of offered) assert.ok(card.colors.every((color) => color === 'W') && card.manaValue <= 3, card.name);
   assert.ok(!offered.includes(spell('Banefire')), 'a red spell is not offered');
 });
 
