@@ -32,12 +32,12 @@ What each card gives the player is decided card by card, in `js/rules/`:
 
 ## Card pool
 
-Rebuilding the test card pool takes Scryfall's "Oracle Cards" file from [Scryfall bulk data](https://scryfall.com/docs/api/bulk-data), which is not in the repo:
+Rebuilding the card pools takes Scryfall's "Oracle Cards" file from [Scryfall bulk data](https://scryfall.com/docs/api/bulk-data), which is not in the repo:
 
 ```
-node scripts/build-pool.js level1.txt oracle-cards-YYYYMMDD.jsonl data/level1.json
 node scripts/build-pool.js akashicos.txt oracle-cards-YYYYMMDD.jsonl data/akashicos.json
 node scripts/build-pool.js akashicos_spells.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_spells.json
+node scripts/build-pool.js akashicos_artifacts_enchantments.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_artifacts_enchantments.json
 ```
 
 A new card spends 5 points (mana value) on a creature from `akashicos.txt`, then on spells from `akashicos_spells.txt` of its colors; after that, each level earns a booster (spells on even levels, creatures on odd ones).

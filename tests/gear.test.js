@@ -6,8 +6,9 @@ import { absorbCard, absorbPreview, isAbsorbable } from '../js/player/absorb.js'
 import { newPlayer, toCardData, upgradeSave, SAVE_VERSION } from '../js/player/model.js';
 import {
   kindOf, withoutAttachment, withDestroyed, withOff, putBackOn, withSpellCast, returnSpells, describeGrants,
-  spellText, recastOf, spellUses, withSpellRecast,
+  spellText, recastOf, spellUses, withSpellRecast, grantsOf,
 } from '../js/player/gear.js';
+import { typeLineOf } from '../js/player/absorb.js';
 import { SPELL_RULES } from '../js/rules/spells.js';
 
 const card = (name, typeLine, manaCost, colors, text = '') => ({ id: `id-${name}`, name, typeLine, manaCost, colors, text, faces: [] });
@@ -142,12 +143,13 @@ test('every spell of akashicos_spells.txt reads as this game plays it', () => {
   }
 });
 
-test('every Equipment and Aura of the pool either has rules or waits out of boosters', () => {
-  const { cards } = JSON.parse(readFileSync(new URL('../data/level1.json', import.meta.url), 'utf8'));
-  const waiting = cards.filter((poolCard) => ['equipment', 'aura'].includes(kindOf(poolCard)) && !isAbsorbable(poolCard)).map((poolCard) => poolCard.name);
-  assert.deepEqual(waiting, []);
-  const notAbsorbable = cards.filter((poolCard) => !isAbsorbable(poolCard)).map((poolCard) => poolCard.name);
-  assert.deepEqual(notAbsorbable, [], 'every card of the pool can come up in a booster');
+test('every Equipment and Aura of akashicos_artifacts_enchantments.txt has rules, but Genju of the Realm waits', () => {
+  const { cards } = JSON.parse(readFileSync(new URL('../data/akashicos_artifacts_enchantments.json', import.meta.url), 'utf8'));
+  const list = readFileSync(new URL('../akashicos_artifacts_enchantments.txt', import.meta.url), 'utf8').split('\n').filter((line) => line.trim());
+  assert.equal(cards.length, list.length, 'every card of the list is in the pool');
+  assert.deepEqual(cards.filter((poolCard) => !['equipment', 'aura'].includes(kindOf(poolCard))).map((poolCard) => poolCard.name), [], 'only Equipment and Auras');
+  const waiting = cards.filter((poolCard) => !isAbsorbable(poolCard)).map((poolCard) => poolCard.name);
+  assert.deepEqual(waiting, ['Genju of the Realm'], 'Enchant land: not decided yet');
 });
 
 test('every card of the first pick (akashicos.txt) can be absorbed', () => {
@@ -191,7 +193,7 @@ test('an item like Seal of Fire is kept with the Equipment, and sacrificing it l
 });
 
 test('absorbCard absorbs every creature of the pool as a creature', () => {
-  const { cards } = JSON.parse(readFileSync(new URL('../data/level1.json', import.meta.url), 'utf8'));
+  const { cards } = JSON.parse(readFileSync(new URL('../data/akashicos.json', import.meta.url), 'utf8'));
   for (const poolCard of cards.filter((c) => kindOf(c) === 'creature')) {
     assert.equal(absorbPreview(newPlayer('Ana'), poolCard).kind, 'creature', poolCard.name);
     const player = absorbCard(newPlayer('Ana'), poolCard, { power: 0, toughness: 0 });
@@ -214,4 +216,101 @@ test('upgradeSave keeps a v12 save as it was: nothing destroyed or removed', () 
   assert.deepEqual(player.auras, v12.auras);
   assert.deepEqual(player.absorbed, v12.absorbed);
   assert.equal(`${toCardData(player).power}/${toCardData(player).toughness}`, '4/4');
+});
+
+/* ----- The Equipment and Auras of akashicos_artifacts_enchantments.txt ----- */
+
+const attachmentCards = JSON.parse(readFileSync(new URL('../data/akashicos_artifacts_enchantments.json', import.meta.url), 'utf8')).cards;
+const pooled = (name) => attachmentCards.find((poolCard) => poolCard.name === name);
+const stats = (player) => `${toCardData(player).power}/${toCardData(player).toughness}`;
+const absorbAll = (player, ...names) => names.reduce((next, name) => absorbCard(next, pooled(name)), player);
+
+test('Equipment and Auras can lower toughness, and say so with a minus', () => {
+  assert.equal(stats(absorbAll(newPlayer('Ana'), 'Barbed Battlegear')), '5/0');
+  assert.equal(describeGrants('Barbed Battlegear'), '+4/-1');
+  assert.equal(describeGrants('Immolation'), '+2/-2');
+});
+
+test('a Runemark gives its keyword only while the player is one of its colors', () => {
+  // Jeskai Runemark is blue: alone, the player is only blue.
+  const blue = absorbAll(newPlayer('Ana'), 'Jeskai Runemark');
+  assert.equal(stats(blue), '3/3');
+  assert.deepEqual(toCardData(blue).keywords, []);
+  // A colorless Equipment doesn't help; a red one makes the player red, so they control
+  // a red permanent (themselves).
+  assert.deepEqual(toCardData(absorbAll(blue, 'Bone Saw')).keywords, []);
+  const withBoots = absorbAll(blue, 'Boots of Speed');
+  assert.deepEqual(toCardData(withBoots).keywords, ['Haste', 'Flying']);
+  assert.equal(describeGrants('Jeskai Runemark'), '+2/+2, flying as long as you\'re red or white');
+});
+
+test('Gift of Fangs helps Vampires and hurts everyone else', () => {
+  const human = absorbAll(newPlayer('Ana'), 'Gift of Fangs');
+  assert.equal(stats(human), '-1/-1');
+  const vampire = { ...human, types: ['Human', 'Vampire'] };
+  assert.equal(stats(vampire), '3/3');
+  assert.equal(describeGrants('Gift of Fangs'), '+2/+2 as long as you\'re a Vampire, otherwise -2/-2');
+  // Arachnoform makes the player every creature type, Vampire included.
+  assert.equal(stats(absorbAll(human, 'Arachnoform')), '5/5');
+});
+
+test('Edge of the Divinity is hybrid, so the player is white and black and gets both', () => {
+  const player = absorbAll(newPlayer('Ana'), 'Edge of the Divinity');
+  assert.deepEqual(player.colors, ['W', 'B']);
+  assert.equal(stats(player), '4/4');
+  assert.equal(stats({ ...player, colors: ['W'] }), '2/3');
+});
+
+test('Bladed Bracers give vigilance to a Human, which every player starts as', () => {
+  const player = absorbAll(newPlayer('Ana'), 'Bladed Bracers');
+  assert.deepEqual(toCardData(player).keywords, ['Vigilance']);
+  assert.deepEqual(toCardData({ ...player, types: ['Goblin'] }).keywords, []);
+});
+
+test('an Aura can add a creature type or make the player legendary, and that counts for others', () => {
+  const knight = absorbAll(newPlayer('Ana'), 'Dub');
+  assert.deepEqual(knight.types, ['Human'], 'the type comes from the Aura, so it goes if the Aura goes');
+  assert.equal(typeLineOf(toCardData(knight)), 'Creature — Human Knight');
+  assert.equal(typeLineOf(toCardData(withDestroyed(knight, 'auras', 0, true))), 'Creature — Human');
+  const helmed = absorbAll(newPlayer('Ana'), 'Champion\'s Helm');
+  assert.deepEqual(toCardData(helmed).keywords, []);
+  const legend = absorbAll(helmed, 'On Serra\'s Wings');
+  assert.equal(typeLineOf(toCardData(legend)), 'Legendary Creature — Human');
+  assert.deepEqual(toCardData(legend).keywords, ['Hexproof', 'Flying', 'Vigilance', 'Lifelink'], 'the Helm sees the Wings');
+  assert.equal(describeGrants('Dub'), '+2/+2, first strike, you\'re a Knight too');
+});
+
+test('Colossus Hammer takes flying away, whatever gives it', () => {
+  const flier = absorbAll(newPlayer('Ana'), 'Spectral Flight');
+  assert.deepEqual(toCardData(flier).keywords, ['Flying']);
+  const hammered = absorbAll(flier, 'Colossus Hammer');
+  assert.equal(stats(hammered), '13/13');
+  assert.deepEqual(toCardData(hammered).keywords, []);
+  assert.deepEqual(toCardData(withDestroyed(hammered, 'equipment', 0, true)).keywords, ['Flying']);
+});
+
+test('With Great Power counts every Aura and Equipment on the player, itself included', () => {
+  const alone = absorbAll(newPlayer('Ana'), 'With Great Power . . .');
+  assert.equal(stats(alone), '3/3');
+  const three = absorbAll(alone, 'Bone Saw', 'Holy Strength');
+  assert.equal(stats(three), `${1 + 6 + 1 + 1}/${1 + 6 + 2}`);
+  assert.equal(stats(withDestroyed(three, 'equipment', 0, true)), `${1 + 4 + 1}/${1 + 4 + 2}`);
+});
+
+test('Sigil of Distinction: the player picks X, pays it as mana and gets +X/+X', () => {
+  const sigil = pooled('Sigil of Distinction');
+  const preview = absorbPreview(newPlayer('Ana'), sigil, { x: 3 });
+  assert.equal(preview.chooseX, true);
+  assert.equal(preview.manaCost, '{3}');
+  const player = absorbCard(newPlayer('Ana'), sigil, { x: 3 });
+  assert.deepEqual(player.equipment, [{ id: sigil.id, name: 'Sigil of Distinction', x: 3 }]);
+  assert.equal(stats(player), '4/4');
+  assert.equal(describeGrants('Sigil of Distinction', 3), '+3/+3');
+  assert.equal(describeGrants('Sigil of Distinction'), '+1/+1 for each X');
+});
+
+test('an indestructible Equipment says so, and the rest can be destroyed', () => {
+  assert.equal(grantsOf('Darksteel Axe').indestructible, true);
+  assert.equal(grantsOf('Diamond Pick-Axe').indestructible, true);
+  assert.equal(grantsOf('Bonesplitter').indestructible, undefined);
 });

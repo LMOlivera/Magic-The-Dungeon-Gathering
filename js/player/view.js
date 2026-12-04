@@ -27,7 +27,7 @@ import {
   picksSpells, cardPoints, maxX, affordableCreatures, startSpells, withStartPick, withStartDone,
 } from './start.js';
 import {
-  describeGrants, grantsOf, withoutAttachment, withDestroyed, withOff, putBackOn, withSpellCast, returnSpells,
+  describeGrants, grantedKeywords, grantsOf, withoutAttachment, withDestroyed, withOff, putBackOn, withSpellCast, returnSpells,
   spellText, recastOf, spellUses, withSpellRecast,
 } from './gear.js';
 import {
@@ -55,9 +55,10 @@ const FLIP_MS = 600; // .card.is-flipping in css/player.css
 const FALLBACK_ART_RATIO = 1.37; // .card__art aspect-ratio in css/card.css
 const FIRST_POOL_URL = 'data/akashicos.json'; // the first card is picked from all of these
 const SPELLS_POOL_URL = 'data/akashicos_spells.json'; // then spells, with the points left (player/start.js)
-// Every pool in data/: for the board's images (older cards used level1.json), and for the
-// attachment booster. A new pool file goes here too.
-const DATA_POOL_URLS = [FIRST_POOL_URL, SPELLS_POOL_URL, 'data/level1.json'];
+const ATTACHMENTS_POOL_URL = 'data/akashicos_artifacts_enchantments.json'; // Equipment and Auras
+// Every pool in data/: for the board's images, and for the attachment booster.
+// A new pool file goes here too.
+const DATA_POOL_URLS = [FIRST_POOL_URL, SPELLS_POOL_URL, ATTACHMENTS_POOL_URL];
 
 export async function initPlayerView() {
   const card = $('pc-card');
@@ -328,7 +329,7 @@ export async function initPlayerView() {
         const data = toCardData(sheet);
         info.append(
           el('strong', 'roster__name', sheet.name),
-          el('span', 'roster__line', `${typeLineOf(sheet)} \u00b7 ${data.power}/${data.toughness}`),
+          el('span', 'roster__line', `${typeLineOf(data)} \u00b7 ${data.power}/${data.toughness}`),
           el('span', 'roster__line', `${(sheet.absorbed || []).length} cards absorbed`),
         );
         if (sheet.hasArt) {
@@ -824,12 +825,14 @@ export async function initPlayerView() {
     const { list, index, kind } = entry;
     const grants = grantsOf(entry.name) || {};
     const info = [el('p', 'detail__kind', KIND_LABELS[kind])];
-    const summary = describeGrants(entry.name);
+    const summary = describeGrants(entry.name, entry.x);
     if (summary) info.push(el('p', 'detail__summary', `Gives you ${summary}.`));
     for (const ability of grants.abilities || []) info.push(textLine(ability));
     if (entry.destroyed) info.push(el('p', 'detail__note', 'Destroyed until combat is over: it gives you nothing meanwhile.'));
     else if (entry.off && grants.toggle) info.push(el('p', 'detail__note', grants.toggle.note));
-    info.push(el('p', 'detail__note', '\u201cDestroy\u201d takes it away until combat is over. \u201cRemove\u201d takes it off your card for good.'));
+    info.push(el('p', 'detail__note', grants.indestructible
+      ? 'Indestructible: nothing can destroy it. \u201cRemove\u201d takes it off your card for good.'
+      : '\u201cDestroy\u201d takes it away until combat is over. \u201cRemove\u201d takes it off your card for good.'));
 
     const change = (next) => {
       player = next;
@@ -846,7 +849,7 @@ export async function initPlayerView() {
           change(withOff(player, list, index, !entry.off));
         }));
       }
-      actions.push(detailButton('Destroy', 'action', () => change(withDestroyed(player, list, index, true))));
+      if (!grants.indestructible) actions.push(detailButton('Destroy', 'action', () => change(withDestroyed(player, list, index, true))));
     }
     actions.push(detailButton('Remove', 'action action--quiet', () => {
       if (!confirm(`Remove ${entry.name} from your card for good? You lose what it gives you; the colors and cost it added stay.`)) return;
@@ -1399,7 +1402,7 @@ export async function initPlayerView() {
       changeRow('Power / toughness', `${now.power}/${now.toughness}`, `${then.power}/${then.toughness}`),
       changeRow('Colors', capital(describeColors(player.colors)), capital(describeColors(after.colors))),
       changeRow('Mana cost', () => manaCostNode(player.manaCost), () => manaCostNode(after.manaCost), player.manaCost === after.manaCost),
-      changeRow('Type', typeLineOf(player), typeLineOf(after)),
+      changeRow('Type', typeLineOf(now), typeLineOf(then)),
     );
     if (spendsPoints()) {
       const left = player.start.points;
@@ -1445,10 +1448,10 @@ export async function initPlayerView() {
         item: 'You keep it with your Equipment. Sacrificing it only lasts the combat: it\u2019s back when combat is over.',
         aura: 'You enchant yourself with it, for good.',
       }[preview.kind];
-      const summary = describeGrants(preview.name);
+      const summary = describeGrants(preview.name, preview.chooseX ? preview.x : undefined);
       item.append(el('strong', null, summary ? `${preview.name}: ${summary}` : preview.name), ` \u2014 ${how}`);
       items.push(item);
-      for (const keyword of preview.grants.keywords || []) {
+      for (const keyword of grantedKeywords(preview.grants)) {
         const line = el('li');
         line.append(el('strong', null, keyword), ` \u2014 ${keywordRule(keyword) || 'Not defined yet.'}`);
         items.push(line);

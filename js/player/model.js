@@ -1,5 +1,5 @@
 import { transformedFace, shownTransform } from './transform.js';
-import { attachedEffects } from './gear.js';
+import { attachedEffects, withoutKeywords } from './gear.js';
 import { addKeywords } from '../rules/keywords.js';
 import { devotionBonus } from './absorb.js';
 import { newStart, START_POINTS } from './start.js';
@@ -127,11 +127,13 @@ export function toCardData(player, artUrl, transformArt = []) {
     placeholderName: 'Human',
     cost: player.manaCost,
     colors: player.colors,
-    cardTypes: player.cardTypes,
-    types: player.types,
+    // An Aura can make the player legendary (On Serra's Wings) or add a creature type (Dub).
+    cardTypes: gear.legendary && !(player.cardTypes || []).includes('Legendary') ? ['Legendary', ...(player.cardTypes || [])] : player.cardTypes,
+    types: [...player.types, ...gear.types],
     power: player.power + (player.counters || 0) + (player.bonusPower || 0) + face.power + gear.power + devoted.power,
     toughness: player.toughness + (player.counters || 0) + (player.bonusToughness || 0) + face.toughness + gear.toughness + devoted.toughness,
-    keywords: addKeywords(face.keywords, gear.keywords),
+    // What an attachment takes away goes last, so nothing else gives it back (Colossus Hammer and flying).
+    keywords: withoutKeywords(addKeywords(face.keywords, gear.keywords), gear.loses),
     abilities: [...face.abilities, ...gear.abilities.filter((ability) => !face.abilities.includes(ability))],
     flavor: player.flavor,
     artUrl: (other && other.hasArt ? transformArt[shown] : artUrl) || null,

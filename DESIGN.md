@@ -102,6 +102,29 @@ The players apply these rules. The app doesn't run them; at most it offers count
 - [DECIDED] **Cartouche of Zeal:** gives its +1/+1 and Haste and starts on, like any Aura. "Target creature can't block this turn" is WIP (its tooltip says so).
 - [DECIDED] **Seal of Fire:** an item. Sacrificing it takes it away for the rest of the combat ("Sacrificed" in its details, under Attachments), and "Combat over" brings it back.
 - [DECIDED] **Bagel and Schmear** and **Desert** were taken out of the pool (`level1.txt` and `data/level1.json`).
+- [DECIDED] `data/level1.json` (the old test pool) was removed. Equipment and Auras now come from `akashicos_artifacts_enchantments.txt` (`data/akashicos_artifacts_enchantments.json`).
+  - Chosen while implementing, not confirmed: the rules of the old pool's cards stay in `js/rules/cards.js`, because cards saved before may have absorbed them (an Equipment or Aura is read from its rules every time the card is drawn). Nobody can get them anymore. Without their pool card, those cards show striped placeholders instead of their images on the board.
+
+Equipment and Auras (`akashicos_artifacts_enchantments.txt`), reviewed on my own with the rules above (Chosen while implementing, not confirmed):
+
+- Every card has an entry in `js/rules/cards.js`, except **Genju of the Realm** (Enchant land: the player isn't a land), which waits out of boosters until it's decided. Unless said below, a card gives its stats and keywords and keeps the rest of its text as printed, with "this creature" for the equipped or enchanted creature.
+- Left out, because the player equips or enchants themselves on absorbing it: Equip costs (also "Equip—Sacrifice a creature", "Equip Wizard"), "Enchant …" lines (also Armor of Thorns' "nonblack"), "attach it to target Dwarf/creature you control", Cloak and Dagger moving to a Rogue, and O-Naginata's "only to a creature with power 3 or greater". Living weapon (Batterskull) and Job select (Black Mage's Rod) go too: the player carries it, not a token.
+- Left out as text about the card itself: Flash and Cycling on Auras, Armor of Thorns' casting rule, and going back to the hand (Batterskull, Crown of Flames, Rancor, Mark of Fury). Mark of Fury's haste only counts when combat starts anyway.
+- **Conditions:** "as long as you control a red or white permanent" (the Runemarks) reads as "as long as you're red or white": absorbing a card adds its colors, so the player has every color of every permanent they control. Edge of the Divinity is hybrid, so absorbing it makes the player white and black, and it gives both bonuses. Bladed Bracers (Human or Angel), Gift of Fangs (Vampire) and Champion's Helm (legendary) look at the player's types; the app works them out.
+- **Types:** Dub makes the player a Knight and Black Mage's Rod a Wizard, while it's on; On Serra's Wings makes them legendary; Arachnoform makes them every creature type (so Gift of Fangs counts them as a Vampire). These don't stay if the attachment is destroyed or removed.
+- **Colossus Hammer:** +10/+10 and the player loses flying, whatever gives it.
+- **Darksteel Axe, Diamond Pick-Axe:** indestructible, so their details have no "Destroy" button.
+- **Sigil of Distinction:** the player picks X when absorbing it (like a creature with {X}: free from a booster), pays it as generic mana, and gets +X/+X. No Equip cost takes counters away.
+- **With Great Power . . .:** +2/+2 for each Aura and Equipment on the player, itself included. Its damage redirection is left out: "you" and the enchanted creature are both the player.
+- **Ancestral Mask:** every other enchantment counts, monsters' and other players' too, so it keeps its text and its bonus goes in the bonus power and toughness, like Archpriest of Iona. **Chainsaw:** its rev counters are kept at the table, and its +X/+0 goes in the bonus power.
+- **Umbra armor** (Boar, Eel, Hyena, Spider and Treefolk Umbra) reads like Carapace: "When you would die, you come back instead, with all your damage healed, and this Aura is destroyed until combat is over." The player taps "Destroy".
+- **Fungal Fortitude** works like Carapace, with "Revived": the player comes back tapped, without it, and it returns when combat is over. **Trollhide**'s regenerate: "{1}{G}: The next time you would die this round, you come back instead, tapped and with all your damage healed."
+- **Call of the Full Moon:** sacrificing it lasts the combat, like Seal of Fire ("Sacrificed").
+- **Genji Glove:** there are no combat phases, so its extra one is one more attack: "Whenever this creature attacks for the first time each turn, untap it. It can attack once more this turn."
+- **Benevolent Blessing:** it enters when combat starts, so the color is chosen again each combat.
+- "When this Aura/Equipment enters" (Chainsaw, The Black Arrow, Ragged Short Spear, the Runes, Feather of Flight) is when combat starts, like a creature entering, and has the same tooltip.
+- **Beamtown Beatstick:** "or battle" is left out; the dungeon has no battles. **Vorpal Sword:** a monster is a player too, so what "loses the game" means is up to the table.
+- Hexproof (Champion's Helm), Shroud (Cloak and Dagger) and Hexproof from monocolored (Dragonfire Blade) are WIP, like Menace (section 6).
 
 - [PROPOSED] When absorbing, the app adds up the stats, colors and types by itself and records the absorbed card on the sheet. The player can correct the result by hand.
 
@@ -127,7 +150,7 @@ General rules:
 - [DECIDED] Keywords aren't explained with Magic's text in parentheses (reminder text), because they work differently in this game. Each one has its own rule in `js/rules/keywords.js` (section 6):
   - The absorb screen explains what each keyword gained is for.
   - On the player's card, the keyword shows its rule in a tooltip: on mouse hover, on keyboard focus, or when tapped on the phone.
-- [DECIDED] Phrases that mean something particular in this game also show their rule in a tooltip, inside the card text and on the absorb screen, just like keywords. They're in `js/rules/terms.js`. So far: "When/Whenever this creature enters", "enters tapped", "at the beginning of your upkeep", "prepared", "you gain N life" / "gained life", "Sacrifice this creature", "your party" / "a full party", "artifacts you control", "transform it", "your life total", "your starting life total", "your end step" / "each end step", "opponent", "player", "until end of round" / "this round", the WIP words (draw, discard, hand, library, scry, mill, explores, graveyard, commander, block), and the {T} symbol.
+- [DECIDED] Phrases that mean something particular in this game also show their rule in a tooltip, inside the card text and on the absorb screen, just like keywords. They're in `js/rules/terms.js`. So far: "When/Whenever this creature enters" (also "this Aura" and "this Equipment"), "enters tapped", "at the beginning of your upkeep", "prepared", "you gain N life" / "gained life", "Sacrifice this creature", "your party" / "a full party", "artifacts you control", "transform it", "your life total", "your starting life total", "your end step" / "each end step", "opponent", "player", "until end of round" / "this round", the WIP words (draw, discard, hand, library, scry, mill, explores, graveyard, commander, block), and the {T} symbol.
 - [DECIDED] Keywords that appear inside an ability's text (like "gains flying") don't get a tooltip. Only the ones on the keyword line do.
 - [DECIDED] **Tapping ({T}):** the player always taps to attack, as in Magic. An ability with {T} taps them too, so using it ends their turn.
 - [DECIDED] **"When this creature enters"** on the player's card means when combat starts. If a card exiles the player and returns them to the battlefield, they enter again and the ability triggers again, so it can trigger several times.
@@ -287,6 +310,7 @@ Instants and sorceries are reviewed card by card too. The decisions are in `js/r
   - Chosen while implementing, not confirmed: its cost doesn't add up; if the player already has Madness, they keep the one they had.
 - [PENDING] **Defender:** in Magic it prevents attacking, and since absorbing is permanent, a player with Defender could never attack again. To be defined; meanwhile the tooltip says "WIP".
 - [PENDING] **Menace:** to be defined; meanwhile the tooltip says "WIP".
+- [PENDING] **Hexproof, Shroud, Hexproof from …:** to be defined; meanwhile the tooltip says "WIP". (Chosen while implementing, not confirmed, so the Equipment that grant them can be absorbed.)
 - [PENDING] What happens if two players have Vigilance at once.
 - [PENDING] The rest of the keywords.
 - The rules in this section are in `js/rules/keywords.js`, which is the text the player sees. If a rule changes here, change it there too.
@@ -374,9 +398,9 @@ js/
     terms.js      phrases in card text that mean something particular in this game, with their tooltip
   game/           doesn't exist yet; the Game part goes here
 data/
-  level1.json     test pool: the cards of level1.txt with their data and image links
   akashicos.json  the cards of akashicos.txt, which a new card picks its first card from
   akashicos_spells.json  the spells of akashicos_spells.txt, which a new card spends its other points on
+  akashicos_artifacts_enchantments.json  the Equipment and Auras of akashicos_artifacts_enchantments.txt (the attachment booster)
 scripts/
   build-pool.js   builds a pool JSON from a list and Scryfall's file
   serve.py        local server for development, without caching
@@ -439,6 +463,7 @@ The code is already split following the architecture in section 9.
   - Chosen while implementing, not confirmed: under the card go what's waiting (choosing spells, "Open your level N booster"), the transform buttons, "Read the card's text" and a discreet "Delete card".
   - [DECIDED] Boosters are earned by leveling up (section 4). The free "Open a booster" button that dealt from `level1.txt` was removed; under the card, "Open your level N booster" shows while one is waiting.
     - [DECIDED] **Attachment booster (placeholder):** under the card, "Open an attachment booster" opens a free booster of 3 cards from every pool in `data/`, keeping only the cards that are neither creatures nor instants or sorceries (Equipment, items and Auras). It's a placeholder, an exception to "boosters only come from leveling up".
+      - [DECIDED] Its cards are the Equipment and Auras of `akashicos_artifacts_enchantments.txt` (`data/akashicos_artifacts_enchantments.json`). (This replaces the old test pool, `data/level1.json`.)
       - Chosen while implementing, not confirmed: it leaves out what the player already absorbed, and the Equipment, items and Auras with no entry in `js/rules/cards.js`, like every booster. It's hidden while a new card is spending its starting points. It isn't saved: closing it deals new cards next time. Absorbing from it clears a level booster left open, which then deals new cards (the level booster itself still waits). The pools in `data/` are listed in `DATA_POOL_URLS` (`js/player/view.js`), since the browser can't list a folder.
   - [PENDING] Whether flavor text and art can be edited afterwards, since the character sheet doesn't have those controls.
   - An open booster stays saved until a card is absorbed. Closing it or reloading the page shows the same cards.
@@ -465,10 +490,10 @@ The code is already split following the architecture in section 9.
     - Version 13 lets any attachment be destroyed until combat is over (`destroyed` on Equipment and Auras) and removed for good (`removed` on its entry in `absorbed`). Nothing is converted: an Equipment destroyed by an older version was already off the player.
 - **Game:** empty screen marked "Not built yet".
 - **First card:** see Player Card above.
-- **Boosters:** a level booster deals 3 different random cards from `data/akashicos_spells.json` (even levels) or `data/akashicos.json` (odd levels); `data/level1.json` is no longer used by the Player Card. It shows their images from Scryfall and lets the player pick one and confirm it with "Confirm". Each card's name shows on mouse hover, even if the image hasn't loaded. (The `BoosterTest.html` proof of concept, which dealt from the whole pool, was removed.)
-  - `level1.txt` is the test card list (99 cards). The pool is rebuilt with `node scripts/build-pool.js level1.txt oracle-cards-YYYYMMDD.jsonl data/level1.json`.
-  - `akashicos.txt` is the list of first cards (111). Its pool is rebuilt the same way: `node scripts/build-pool.js akashicos.txt oracle-cards-YYYYMMDD.jsonl data/akashicos.json`.
+- **Boosters:** a level booster deals 3 different random cards from `data/akashicos_spells.json` (even levels) or `data/akashicos.json` (odd levels); the attachment booster deals from `data/akashicos_artifacts_enchantments.json`. It shows their images from Scryfall and lets the player pick one and confirm it with "Confirm". Each card's name shows on mouse hover, even if the image hasn't loaded. (The `BoosterTest.html` proof of concept, which dealt from the whole pool, was removed.)
+  - `akashicos.txt` is the list of first cards (111). Its pool is rebuilt with `node scripts/build-pool.js akashicos.txt oracle-cards-YYYYMMDD.jsonl data/akashicos.json`.
   - `akashicos_spells.txt` is the list of starting spells (150 instants and sorceries, with mana values from 1 to 9): `node scripts/build-pool.js akashicos_spells.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_spells.json`.
+  - `akashicos_artifacts_enchantments.txt` is the list of Equipment and Auras (101, all of them Equipment or Auras): `node scripts/build-pool.js akashicos_artifacts_enchantments.txt oracle-cards-YYYYMMDD.jsonl data/akashicos_artifacts_enchantments.json`. The old test list, `level1.txt`, and its pool are gone.
   - A marker after the collector number ("*F*", "*E*") is ignored. Printings sold under another name are looked up by their real name (`OTHER_NAMES` in `scripts/build-pool.js`): Benny, Platinum Thief is Tinybones, Trinket Thief, and Renfield, Delusional Minion is Eruth, Tormented Prophet.
   - Cards are looked up by name. Scryfall's file has a single printing per card, so the image may be from a different edition than the one in the list.
   - Images are requested from `cards.scryfall.io` with a plain `<img>` tag. No key is needed and no API calls, and Scryfall allows use from other sites.

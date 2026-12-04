@@ -21,7 +21,8 @@ export const SYMBOLS = {
 
 export const TERMS = [
   {
-    pattern: /\b(?:when|whenever) this creature enters\b/i,
+    // An Equipment or Aura the player has on enters with them, when combat starts.
+    pattern: /\b(?:when|whenever) this (?:creature|Aura|Equipment) enters\b/i,
     title: 'Enters',
     tip: 'This happens when combat starts, and again each time you come back to the battlefield (for example after being exiled).',
   },

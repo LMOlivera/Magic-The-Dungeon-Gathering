@@ -2,7 +2,7 @@
  * Builds a small card pool JSON from a deck list and Scryfall's "Oracle Cards" bulk file.
  *
  *   node scripts/build-pool.js <list.txt> <oracle-cards.jsonl> <out.json>
- *   node scripts/build-pool.js level1.txt oracle-cards-20261116100201.jsonl data/level1.json
+ *   node scripts/build-pool.js akashicos.txt oracle-cards-20261116100201.jsonl data/akashicos.json
  *
  * The list has one card per line: "1 Aegis Turtle (IKO) 39". Only the name is used
  * to find the card. The Oracle Cards file has one printing per card, so the image
